@@ -1,0 +1,56 @@
+Hibbard's mean comparison count
+7 December 2026
+
+Question. For a uniform random permutation, use every 2^k−1 below n in
+decreasing order, k≥1. Is the expected total number of key comparisons
+O(n^(5/4))? The question is also commonly phrased in shifts. They differ
+by at most n per pass and there are O(log n) passes, so the two upper
+bound questions are equivalent.
+
+Partial bound. Pang's Lemmas 3.2, 5.3 and 5.4 in arXiv:2612.04763v1
+imply an O(n^(4/3)) mean bound for this particular table in combination
+with its adjacent coprime pairs. Here are the details of the deduction.
+No priority claim is made.
+
+Let F be the sum of the absolute differences between positions and ranks.
+On any fixed prefix applied to uniform input, a complete h-pass leaves
+E F = O(n sqrt(nh)). Indeed, threshold independent uniform keys at t.
+The small-key indicators after the prefix are increasing functions of
+the original bits. Pairwise covariances are nonnegative, and their sum
+over all pairs is n t(1−t) by conservation. In particular the sum T_h
+of the variances of the h chain counts is at most n/4. The post-pass
+sum U of marginal bit variances is at most sqrt(h T_h/2) by (48).
+Equation (49) bounds E F by 4(n+1) times the integral of U over [0,1].
+This uses the distribution after the actual prefix. Replacing it with
+a fresh random input at each pass would require separate justification.
+
+Consider now a gap g with previous gap h=2g+1. Its mean charge is at
+most n+2 E F/g by (12), hence O(n sqrt(n/g)). The first gap alone
+costs O(n), since the next larger Hibbard gap is at least n.
+
+For small g there is also a deterministic O(ng) bound. The two previous
+gaps 2g+1 and 4g+3 exist if 4g+3<n. Their gcd is one and both sortedness
+relations hold, by preservation under passes. Every distance at least
+(2g)(4g+2) is a nonnegative combination of the two gaps by the two-coin
+Frobenius formula. Positions at these distances are ordered by chaining
+the relations. Each key therefore has O(g) possible earlier inversion
+partners within its g-chain. Count the shifts and add at most n stops.
+
+Sum O(ng) for g≤n^(1/3) and O(n sqrt(n/g)) for larger g.
+Each sum is dominated by a geometric series at the split, giving the
+claimed O(n^(4/3)). The two preceding gaps for the small range exist
+for all sufficiently large n. The finite exceptions affect only constants.
+
+One sufficient improvement. For the actual prefixes immediately after
+gaps h=2g+1 with g≥n^(1/4), it would suffice to show that the integral
+of U_h(t) is O(sqrt(n)+h). Equation (49) would give a large-gap sum
+O(n log n + n^(3/2)/n^(1/4)), and the smaller gaps already cost
+O(n^(5/4)). The h term allows order n uncertainty on the very first
+pass. This improvement remains unproved here.
+
+Sources
+M. A. Weiss, Empirical study of the expected running time of Shellsort.
+https://doi.org/10.1093/comjnl/34.1.88
+P. M. B. Vitányi, On the Average-Case Complexity of Shellsort, Corollary 2
+and its discussion of Hibbard, https://arxiv.org/pdf/1501.06461v4
+W. Pang, Average-Case Shellsort, https://arxiv.org/pdf/2612.04763v1

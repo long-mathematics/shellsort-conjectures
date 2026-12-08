@@ -1,0 +1,28 @@
+A finite sign certificate for the total linear term
+7 December 2026. This result is about a component of the conjecture, not the full nonlinear comparison.
+
+For coprime h>g>1, set n=mh+b, 0≤b<h, m≥1, p_d=d/g, q_d=floor(hd/g), N=h−1. Given t and a uniformly marked site, use the directional count Q_d of the other h−1 counters in the next d phases. Write
+  s_d=1−2 Pr{Bin(h−2,p_d)≤q_d−1},
+  L=Σ_{1≤d<g} s_d (E Q_d−Np_d).
+This is precisely the sum of the linear terms in the multilinear expansion of E|Q_d−q_d| about all unmarked Bernoulli parameters equal to p_d. The derivative in one parameter is the mean forward difference of |k−q_d| for k distributed as Bin(h−2,p_d).
+
+Define the centered function F on Z/g by R(0)=0, R(x)=Σ_{d=x}^{g−1}s_d for 1≤x<g, and F=R−mean(R). Then F(x)=F(1−x), since q_{g−d}=h−1−q_d and s_{g−d}=−s_d. For a tag i and unmarked column k, let v_i=i h^{-1} mod g. Their contribution to the linear term, before weighting the tag, is E F(v_k−v_i+Y_k−S_i), where Y_k and S_i are independent binomials of parameters t and trial counts M_k and M_i−1 respectively, M_i=m+1{i<b}. This follows by summing arc indicators and using mean(R)=Σ_d s_d p_d.
+
+Let A={0,...,h−1}, C={0,...,b−1}. For U,V among these put
+  H_{UV}(z)=Σ_{i∈U, k∈V, k≠i} F(v_k−v_i+z).
+Let a=t(1−t), Δf(z)=f(z−1)+f(z+1)−2f(z), T=I+aΔ. Then the exact identity is
+  n L = [T^{m−1} (m H_{AA} + ma ΔH_{CC} + T H_{CA})](0).       (1)
+
+To prove it, peel off the difference of two independent Bin(m−1,t) variables in every pair. Its expectation operator is T^{m−1}, which preserves the reflection symmetry F(x)=F(1−x). Temporarily call the smoothed function f. For two short columns, summing ordered pairs absorbs the extra Bernoulli in Y_k, since f(1+x)=f(−x). For two long columns, the residual is a difference of two Bernoulli variables plus one extra Bernoulli, giving T f under ordered summation. For a short tag and long partner, set x=v_long−v_short. The contribution is
+  (1−t)² f(x) + 2a f(x+1) + t² f(x+2).
+The reverse order has contribution T f(−x)=a f(x)+(1−2a)f(x+1)+a f(x+2). Their sum is (1−t)f(x)+f(x+1)+t f(x+2). Reflection within the two runs sends the long label i to b−1−i and the short label k to h+b−1−k, so x changes to −1−x and f(x+2) changes to f(x). Thus for the common weight m the two orders reduce under summation to f(x)+f(−x). The remaining unit of weight on each long tag contributes T f for every partner, after ordered summation within the long run. This establishes (1).
+
+The cyclic law of the difference of two iid Bin(m−1,t) variables is symmetric and nonincreasing with cyclic distance from zero. Indeed each step averages with weights (a,1−2a,a) and 0≤a≤1/4. Successive differences of a symmetric decreasing profile transform by the same averaging, with reflected boundary differences entering with coefficient −a at each end, or zero at the far end in the odd case. The resulting coefficients are nonnegative, including 1−4a for g=2. By peeling off level sets this law is a nonnegative linear combination of the uniform law and uniform laws on {−r,...,r} for 0≤r<floor(g/2). All H terms have mean zero.
+
+For each b,r let A0, C0 be the sums of H_AA and H_CA on that centered interval. Let D,E be the corresponding sums of ΔH_CC and ΔH_CA. The interval contribution in (1) is m(A0+aD)+C0+aE. It is nonpositive for all m≥1 and 0≤a≤1/4 if the following four integers, after a common positive scaling, are nonpositive:
+   4A0, 4A0+D, 4(A0+C0), 4(A0+C0)+D+E.
+The first two test the coefficient of m and the last two test the value at m=1. No limiting or numerical integration is needed.
+
+Run python3 bias_cert.py 3 100 to check these inequalities. F is stored scaled by g^{h−1}. For the prefix update at b, G(z) is Σ_{k≠b}F(z+(k−b)h^{-1}) and J(z)=Σ_{r=1}^b[F(z+rh^{-1})+F(z−rh^{-1})]. They update H_CA and H_CC respectively when site b is added. The sum of a discrete Laplacian on the centered interval is f(r+1)+f(−r−1)−f(r)−f(−r). The script also verifies H_CC=H_CA=H_AA when the prefix reaches length h. See bias_cert.log for the number of inequalities checked.
+
+This certificate establishes L≤0 throughout its tested range for every n≥h and t∈[0,1]. Controlling the higher-order remainder is a separate task. The separate check in ../../ranges/spot/bias_direct.py verifies (1) as a polynomial for selected parameters.

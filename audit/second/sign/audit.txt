@@ -1,0 +1,11 @@
+Adversarial check of the four JK notes, 7 December 2026
+
+I found no blocking mathematical issue in the versions checked. This is an internal review. The drafts still need external review.
+
+g3.tex. I checked the centering, the recursion for adding triples, the weights and the three representative classes. I verified why nonnegativity of the homogenized coefficients, including the limiting ray, suffices. Rerunning check_g3.py passed 12,353,540 coefficient slots. The independent check passed 1,020 cleared cost identities and 762 tagged counts. The reruns are in ../../check_g3.log and ../../check_g3_independent.log.
+
+g4.tex. I checked the translations by h inverse, the reflected sectors, endpoint substitutions and reduction to representatives 5 and 7. The check_g4.py rerun passed 188,160 coefficient slots. See ../../check_g4.log.
+
+threshold.tex. In the two-length coupling the full raw counters occupy a translate of h consecutive sites, and it is legitimate to remove the tag marginal afterwards. The median argument, Lipschitz bound for the beta density estimate, and integrated Fourier estimate check out. The width bound also covers m=0, and the endpoint reversal uses the right starting interval. At h=100,000 the concavity estimate is below 0.25 and the central binomial lower estimate is above 0.34. The final coefficient (0.000288−8π/100000)/2 exceeds 0.00001. No use of h>g is needed in this argument.
+
+fixed.tex. I checked the factor from reversal, Poisson generator sign, omitted-trial differentiation, centering, and the two contributions b/α and 2n/α². The centered residual and normalization in fixed_limit.py give certified enclosures. The rerun produced strictly positive lower bounds for all 31 pairs through h=11, see ../../fixed_limit.log. Positivity of each limit alone does not certify all finite sizes.

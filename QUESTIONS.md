@@ -1,12 +1,12 @@
-# Fourteen questions about ordinary Shellsort
+# Fifteen questions about ordinary Shellsort
 
-This is the research agenda as of 7 December 2026 in New York. The first six are ranked by potential impact. We fix strictly decreasing gaps below the input length before seeing a uniform random permutation, finish with 1, and charge every key comparison in straight insertion. Exceptions to the input model and worst-case questions are identified below. A **draft result** is a claim in this repository awaiting external review. See the [dated sources and their scope](LITERATURE.md).
+This is the research agenda as of 8 December 2026 in New York. The first six are ranked by potential impact. We fix strictly decreasing gaps below the input length before seeing a uniform random permutation, finish with 1, and charge every key comparison in straight insertion. Exceptions to the input model and worst-case questions are identified below. A **draft result** is a claim in this repository awaiting external review. See the [dated sources and their scope](LITERATURE.md).
 
 ## Major questions
 
-### 1. Is Pratt’s worst-case order optimal?
+### 1. Can any gap table improve on Pratt’s worst-case order?
 
-**Open.** Close the gap between $\Omega(n(\log n/\log\log n)^2)$ and $O(n\log^2 n)$. [Poonen, Section 11](https://math.mit.edu/~poonen/papers/shell.pdf) favors the upper order. Our [local obstruction](directions/worst.txt) forces a specific limiting density of log gaps if the smallest constant from that argument is attained. We also construct profiles satisfying that obstruction. A stronger lower bound needs more information about the actual exchanges.
+**Open.** Does some family of tables have worst-case cost $o(n\log^2 n)$? Close the gap between $\Omega(n(\log n/\log\log n)^2)$ and $O(n\log^2 n)$. [Poonen, Section 11](https://math.mit.edu/~poonen/papers/shell.pdf) favors the upper order. Our [local obstruction](directions/worst.txt) forces a specific limiting density of log gaps if the smallest constant from that argument is attained. We also construct profiles satisfying that obstruction. A stronger lower bound needs more information about the actual exchanges.
 
 ### 2. Can a single infinite list give optimal mean order at every length?
 
@@ -26,7 +26,7 @@ This is the research agenda as of 7 December 2026 in New York. The first six are
 
 ### 6. Is the second Janson–Knuth sign conjecture true?
 
-**Partial.** For coprime $h,g$, is $D_n=n\psi(h,g)-\mathbb{E} I_3\ge0$? The [supplement](reports/three-pass-audit.pdf) gives a coverage table, a counterexample to one stronger pointwise claim, and new uniform, congruence and small-gap results. The threshold $h\ge100000$ requires no decreasing-order restriction. In the decreasing model all $g=2,3$ and the pairs $(5,4),(7,4)$ are covered at every admissible length. The all-length results still miss, for instance, $(6,5)$ with $n\bmod 6=2$. See [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105).
+**Partial.** For coprime $h,g$, is $D_n=n\psi(h,g)-\mathbb{E} I_3\ge0$? For $n>h>g>1$ we have a [finite reduction](reports/sign-ranges.pdf). A counterexample must have $19\le h\le999$, $4\le g<h$, a nonzero remainder $n\bmod h$ and $n<h(1+45h^2g^4)$. The range remains far too large for a direct check. The [equal-column argument](reports/equal-columns.pdf) controls the nonlinear term when $h$ divides $n$. In unequal columns the uniform tag selects longer columns more often. The [linear certificate](audit/second/sign/bias.txt) through $h=100$ leaves that nonlinear issue open. For the broader formulation in [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105), the large-gap proof applies whenever the first gap satisfies $h\ge1000$ and $g\ge4$, including $g>h$.
 
 ## Other questions
 
@@ -52,7 +52,7 @@ This is the research agenda as of 7 December 2026 in New York. The first six are
 
 ### 12. For two interleaved sorted chains, is the optimum attained by a finite block?
 
-**Proposed negative answer to attainment.** In the odd-block formulation of [Pang Wei, Theorem 7.5](https://arxiv.org/pdf/2611.40195v1), repeat any block and change its odd radix by two. The [proof](notes/nonattainment.tex) shows that one choice strictly improves the ratio. The [integer witness](directions/check_block.py) gives $\gamma<25240/(6574\log 3287)$, approximately 0.474129 with natural logarithms. The exact infimum is still unknown here. This is a different input law from questions 2–6.
+**Proposed negative answer to attainment.** In the odd-block formulation of [Pang Wei, Theorem 7.5](https://arxiv.org/pdf/2611.40195v1), repeat any block and change its odd radix by two. The [proof](notes/nonattainment.tex) shows that one choice strictly improves the ratio. A [second audit](audit/second/two/audit.txt) checked both branches and reconstructed the witness by insertion on an explicit array. The [integer witness](directions/check_block.py) gives $\gamma<25240/(6574\log 3287)$, approximately 0.474129 with natural logarithms. The exact infimum is still unknown here. This is a different input law from questions 2–6.
 
 ### 13. How do periodic gap catalogues change construction and truncation?
 
@@ -60,4 +60,8 @@ This is the research agenda as of 7 December 2026 in New York. The first six are
 
 ### 14. Is the limiting three-pass deficit positive for every fixed coprime pair?
 
-**Partial.** For $h>g>1$ the [finite equation](notes/fixed.tex) gives a rational limit with an explicit $O_{h,g}(1/n)$ remainder. A strictly positive limit yields a computable cutoff. The [residual certificates](audit/fixed_limit.log) give positivity for all 31 pairs through $h=11$. Finite checks below the resulting conservative cutoffs were not completed. A general positivity argument would still need to handle those finite lengths.
+**Proposed positive answer for decreasing gaps.** The [finite equation](notes/fixed.tex) gives a rational limit with an explicit $O_{h,g}(1/n)$ remainder. [Theorem C](reports/sign-ranges.pdf) proves strict positivity for every fixed coprime $h>g>1$. For the smaller first gaps, the [equal-length comparison](reports/equal-columns.pdf) bounds the integrand everywhere and gives a strict saving near zero. Independence of the limit from the remainder transfers that saving to the whole sequence. Question 6 still requires control of finite lengths.
+
+### 15. What is the mean cost of Hibbard’s Shellsort?
+
+**Open in the literature checked.** Is the mean $O(n^{5/4})$? Use all gaps $2^k-1<n$ for positive integers $k$, in decreasing order. [Weiss’s experiments](https://doi.org/10.1093/comjnl/34.1.88) motivated the exponent. [Vitányi, Corollary 2 and its discussion](https://arxiv.org/pdf/1501.06461v4) records the conjecture for shifts. Comparisons add at most $O(n\log n)$ stopping tests, so the same upper-bound question applies. Our [partial bound](directions/hibbard.txt) gives $O(n^{4/3})$ by combining [Pang’s displacement and covariance estimates](https://arxiv.org/pdf/2612.04763v1) with consecutive coprime Hibbard gaps. Whether the exponent can be lowered to $5/4$, and whether that order is sharp, remain separate questions.

@@ -1,0 +1,23 @@
+The full paired nonlinear inequality for equal column lengths
+7 December 2026. This proof uses the two preceding lemmas in interlace.txt and nonlinear.txt.
+
+Theorem. Fix coprime h>g≥2, n=mh with m≥1, a key value t, and 1≤d≤g/2. Let Q be the equally weighted mixture of the d-direction count and the complement of the (g−d)-direction count. Write p=d/g, N=h−1, q=floor(hp), B(z)=E|Bin(N,z)−q|. Then
+  E|Q−q| ≤ B(p)+(E Q−Np) B'(p)/N.
+In particular, combined with the independent integer certificate bias_cert.py, the second Janson–Knuth conjecture holds for every such n at all h≤100. The faster equal-length checker linear.cpp extends this to h≤1000. The nonlinear inequality has no upper bound on h.
+
+Proof. Use the notation of interlace.txt, so P_v=Pr(v+Bin(m,t) in {1,...,d}), A_v=Pr(v+Bin(m−1,t)=0), B_v=Pr(v+Bin(m−1,t)=d). The respective full and paired marked monic characteristic polynomials are
+  F(X)=(1/g) Σ_j ∏_i(X−P_{v_i−j}),
+  D(X)=(1/(2h)) Σ_j Σ_i (A_{v_i−j}+B_{v_i−j}) ∏_{k≠i}(X−P_{v_k−j}).
+Here v_i=i h^{-1} mod g. By the hyperbolic derivative lemma, F has roots r_1,...,r_h in [0,1] with sum hp, and
+  D(X)/F(X)=Σ_i λ_i/(X−r_i),  λ_i≥0,  Σ_i λ_i=1.
+Repeated poles can have their weights split arbitrarily among repeated roots.
+
+The crucial extra fact is that any simple extreme root of F has weight at most g/(2h). Indeed the first g columns form a full cycle. Its polynomial C(X)=∏_{v mod g}(X−P_v) factors out of every summand of F, leaving a monic polynomial R with F=CR. The roots of R lie between min_v P_v and max_v P_v since each summand there has a common strict sign outside that interval, and all roots of F are real. An extreme root of F is therefore a root of C. If simple, it corresponds to exactly one phase v and is not a root of R. In D the terms marking columns outside this complete cycle have C as a factor. The terms marking the cycle give exactly
+  g/(2h) · R(X) Σ_v (A_v+B_v) ∏_{w≠v}(X−P_w).
+Thus the residue at the simple extreme is g(A_v+B_v)/(2h)≤g/(2h)<1/2, since the two endpoint events are disjoint.
+
+Let T be diagonal with entries r_i, and u the unit vector with components sqrt(λ_i). The compression of T to u perpendicular has characteristic polynomial D. Indeed the matrix cofactor in the u direction equals det(XI−T) u^T(XI−T)^{-1}u, by an orthonormal basis beginning with u. The trace of the compression gives E Q=sum_i r_i−u^T T u, so f=hp−E Q=u^T T u lies in [0,1].
+
+The largest eigenvalue of this compression is at least f. If the largest root repeats, its eigenspace meets u perpendicular. Otherwise let λ≤1/2 be its weight, R0 the largest root and μ the weighted mean of the remaining roots after normalizing their weights to sum one. The orthogonal projection of the extreme coordinate vector onto u perpendicular, normalized to length one, has Rayleigh quotient (1−λ)R0+λμ ≥ λR0+(1−λ)μ=f. The same argument at the minimum, reversing the inequality, proves the desired bracketing. Thus the parameters of the paired Poisson-binomial law D bracket f, condition (S) of nonlinear.txt. The general tangent theorem there proves the result.
+
+Limits. Equal lengths are needed in this proof for the marked derivative weights and the full-cycle extreme-root argument. The result controls the nonlinear remainder for each pair of directions. It does not assert a sign for the linear part of one pair. The aggregate linear sign is certified in linear.txt for h≤1000.

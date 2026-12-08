@@ -1,0 +1,5 @@
+B 3287 physical insertion shifts (2667, 3355, 3345, 2725) mean 12092/3287 endpoint 9/2 scaled interval 1e-12 474128790679 474128790680
+B 387 physical insertion shifts (315, 391, 321) mean 1027/387 endpoint 7/2 scaled interval 1e-12 474433013866 474433013867
+Checked physical endpoint and repetition identities for 511 blocks, including 42 on the expansion branch
+Two-chain model checked for 4706 interleavings and 57658 actual gap passes
+Uniform-input comparison accounting and biased transcript checks for 173870 runs

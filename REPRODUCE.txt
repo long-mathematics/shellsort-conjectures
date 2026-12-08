@@ -63,3 +63,38 @@ fixed_limit.py rounds a floating-point candidate to integers before checking
 the residual. Only the resulting interval is certified. Last digits of the
 numerical probes may depend on the platform. The block script checks both
 finite witnesses with integers. The Tokuda run is exploratory.
+
+SECOND AUDIT AND FINITE REDUCTION
+From the repository root, using TeX Live, build both new reports with
+    sh build-ranges.sh
+This produces reports/equal-columns.pdf and reports/sign-ranges.pdf.
+
+Equal lengths. Use Python 3.10+ and a C++17 compiler with 128-bit integers.
+Leave all assertions enabled. The following commands are run from the root.
+    python3 audit/second/sign/beta_cert.py
+    g++ -std=c++17 -O3 audit/second/sign/linear.cpp -o /tmp/shellsort-linear
+    /tmp/shellsort-linear 3 1000
+The saved logs are beta_cert.log and linear.log. The first verifies the
+rational inequality on the small-midpoint domain. The second checks
+303,192 pairs including 50,616,249 interval tests. A second build with
+-fsanitize=undefined -fno-sanitize-recover=all also completed.
+
+All lengths for 4<=g<h<=18. Python needs SciPy, the C++17 compiler needs
+OpenMP and unsigned 128-bit integers. Set the thread count for your machine.
+    OMP_NUM_THREADS=8 sh audit/ranges/run.sh
+The first two lines summarize the run. The remaining table has the format
+of audit/ranges/final.log. Because node generation uses SciPy, last digits
+can differ. All moment and covering checks use exact rational arithmetic.
+The C++ evaluator rounds the complementary cost downward. See Sections 5–7
+of the new sign report. A separate check at 60 nodes uses exact rationals.
+    python3 audit/ranges/spot/spot.py
+
+Further checks with Python's standard library
+    python3 audit/second/two/independent_two.py
+    python3 audit/second/other/verify.py
+    python3 audit/second/sign/bias_cert.py 3 100
+    python3 audit/ranges/spot/bias_direct.py
+    python3 audit/second/sign/obstruction.py
+The bias certificate covers just the linear term at unequal lengths. The
+obstruction concerns a stronger sufficient condition, not the conjecture.
+Logs are next to the scripts. The baseline reviews are in audit/second.

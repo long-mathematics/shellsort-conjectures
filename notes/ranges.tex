@@ -1,0 +1,492 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Bounds for the Janson--Knuth inequality}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}Bounds for the Janson--Knuth inequality}\par
+\medskip
+\noindent{\large A uniform estimate, an integer certificate and a finite reduction}\par
+\bigskip
+\noindent
+On a uniform permutation of $n$ distinct keys, let $I_3$ be the inversion
+count after passes at coprime gaps $h,g$. Set $N=h-1$ and
+\[
+ B=2\psi(h,g)=\sum_{d=1}^{g-1}\E|\Bin(N,d/g)-\lfloor hd/g\rfloor|,
+ \qquad D_n=nB/2-\E I_3 .
+\]
+The second conjecture of \href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}
+asks whether $D_n\ge0$. These are proposed partial results for review.
+\begin{itemize}
+\item \textbf{Theorem A.} If $h\ge1000$ and $g\ge4$, then $D_n>0$
+for every $n\ge1$, whether $h<g$ or $h>g$, with $h$ applied first.
+\item \textbf{Theorem B.} If $4\le g<h\le18$, then $D_n>0$ for all
+$n\ge h$. The proof includes an integer computation for 66 pairs.
+\end{itemize}
+In both ranges the fixed-pair deficit has positive lower limit.
+With the earlier proofs for $g=2,3$, the only first gaps left to consider
+in the decreasing model $n>h>g>1$ lie between 19 and 999. Other orderings
+remain a separate issue.
+
+\hd{1. The conditional experiment}
+\noindent
+Take independent uniform keys on $[0,1]$. Write $n=mh+b$, $0\le b<h$.
+Column $i$, indexed from zero, has $M_i=m+\ind_{i<b}$ sites. Tag a
+uniform site, say in column $r$, and condition on its key $t$. The independent
+phases of the columns are
+\[
+ C_i=ih^{-1}+\Bin(M_i-\ind_{i=r},t)\pmod g .
+\]
+For each $d$ put $p=d/g$, $q=\lfloor hp\rfloor$. Given $C_r=j$, let
+$Q$ count the other phases in $j+\{1,\ldots,d\}$. Define $F(t)$ to be
+the sum over $d$ of $\E|Q-q|$, averaging over tag and phase. Then
+\[
+ D_n=n\int_0^{1/2}(B-F(t))\,dt. \tag{1}
+\]
+Indeed in physical residues the arc runs from $J=hj\bmod g$ (excluded)
+to $J'=h(j+d)\bmod g$ in steps of $h$. In $[a,a+h)$ the count is
+$\lfloor(J+hd-a)/g\rfloor-\lfloor(J-a)/g\rfloor$, by telescoping.
+At $a=0$ this is $q+\ind_{J>J'}$. Each smaller key advances a counter,
+adding one on departure from $J$ and subtracting one on departure from $J'$.
+Thus $Q-q$ is slots before the tag in the $J'$ chain minus smaller keys
+there. Its magnitude counts inverted partners. Each inversion is counted
+twice. Reversal of positions and complementation of keys commute with both
+passes and give $F(t)=F(1-t)$.
+\newpage
+\hd{2. Cost above the benchmark}
+\noindent
+Fix $r,j,d,t$. Write $\mu=\E Q$, $V=\V Q$ and $T_m$ for total variation
+distance of $Y=\Bin(m,t)$ modulo $g$ from uniform. To sum marginal means,
+include a fresh full column at $r$ and use a common $Y$ and a common
+independent $Z\sim\mathrm{Bernoulli}(t)$ for the extra trials. Physical
+counters occupy $h$ consecutive sites starting at $hY+bZ$.
+The full arc count is $q$ or $q+1$, with mean $hp$ for a uniform shift.
+The removed marginal also has oscillation at most one, with uniform mean $p$.
+Hence
+\[
+ |\mu-q|\le1,\qquad |\mu-Np|\le2T_m.\tag{2}
+\]
+Return to independent unmarked columns. For $f(z)=\E|\Bin(N,z)-q|$,
+$\E|Q-q|\le f(\mu/N)$. Averaging two Bernoulli parameters at fixed sum
+increases a convex expectation by the sign of its second difference.
+Averaging extremes repeatedly converges to equal parameters by the decrease
+of the sum of squares.
+
+\sub{Slope estimate.}
+Put $A=hp(1-p)$. We claim $|f'(z)|/N\le\sqrt{2/A}$ whenever
+$|Nz-q|\le1$. The derivative divided by $N$ is
+$1-2\Pr(\Bin(N-1,z)\le q-1)$ and is increasing. By reflection
+($q$ goes to $N-q$), only the positive part at the top endpoint matters.
+If $k=q+1\ge N$ then $A\le2$ and the trivial slope bound 1 suffices.
+Otherwise set $l=N-k$, $z=k/N$, $X\sim\Bin(N,z)$,
+$Y'\sim\Bin(N-1,z)$, $v=Nz(1-z)$ and
+$a=\Pr(X=k)=\Pr(Y'=k)=\Pr(Y'=k-1)$.
+Stirling's bounds give $a\le1/\sqrt{2\pi v}$ since the upper log
+remainder $1/(12N)$ is less than $1/(12k+1)+1/(12l+1)$.
+Also $A\le v+2z$ since $hp\le k$ and $h(1-p)\le l+2$.
+
+For $k\ge l$, the ratio $\Pr(Y'=k+j)/\Pr(Y'=k-1-j)$ starts at 1
+and its successive multipliers are
+$[1-(j+1)^2/l^2]/[1-(j+1)^2/k^2]\le1$ while both next masses exist.
+Any unpaired mass is on the left. Thus $\Pr(Y'\ge k)\le1/2$ and the
+positive slope divided by $N$ is at most $2a$. As $v=lz\ge z$,
+$A(2a)^2\le6/\pi<2$.
+
+For $k\le l$, the ratio $\Pr(X=k+j)/\Pr(X=k-j)$ starts at 1 and
+its successive multipliers for $0\le j<k$ are
+\[
+ \frac{1+1/l-j(j+1)/l^2}{1+1/k-j(j+1)/k^2}.
+\]
+These cross 1 at most once from below, by subtraction. Hence right minus
+left masses at distance $j$ change sign at most once from minus to plus,
+including any unpaired right tail. Their $j$-weighted sum is zero by the
+mean, so their unweighted sum is nonpositive. Thus
+$\Pr(X>k)\le(1-a)/2$. Since $\Pr(Y'\ge k-1)=\Pr(X>k)+(2-z)a$,
+the positive slope divided by $N$ is at most $(3-2z)a$. Using also the
+bound 1, its square times $A$ is at most
+$2z+(3-2z)^2/(2\pi)<2$ by convexity on $[0,1/2]$.
+Both $p$ and $\mu/N$ satisfy the hypothesis. The excess above $f(p)$
+is therefore at most $2\sqrt2\,T_m/\sqrt A$.
+
+\sub{Averaging directions.}
+Let $a_g,b_g$ be the averages of $\sqrt{p(1-p)}$ and its reciprocal.
+For uniform $d$, $p$ is the conditional mean of the $d$th order statistic
+of $g-1$ uniforms. Their mixture is uniform, so Jensen gives
+$a_g\ge\pi/8$, $b_g\le\pi$. Direct summation for $4\le g\le9$
+gives $a_g>0.4245$, $b_g<2.431$.
+\newpage
+\hd{3. Savings near the endpoint}
+\noindent
+For $0\le t\le1/2$ use $R=g^2/(m+3)$ and $s=t/R$. We claim
+\[
+ V\le1+(h/g)\big(2\sqrt{mt(1-t)/3}+2t\big)
+ \le 1+h\sqrt{4s/3}.\tag{3}
+\]
+Each variance is half the probability of disagreement between independent
+copies. Sum these probabilities using two common shifts $(Y,Z),(Y',Z')$
+as in Section 2. All offsets in phase steps lie in an interval of width at
+most $W=|Y-Y'|+\ind_{Z+Z'>0}$. At either boundary, sites that could cross
+it lie in an arc of at most $W$ steps, containing at most $1+hW/g$ initial
+sites by telescoping (trivial if $W\ge g$). For the quantile function $y$
+of $Y$, integration over two uniforms gives
+$\E|Y-Y'|=2\int_0^1(2u-1)(y(u)-\E Y)\,du\le2\sqrt{\V Y/3}$.
+This proves (3) by Cauchy--Schwarz, using
+$\sqrt{m(1-t)}+\sqrt{3t}\le\sqrt{m+3}$.
+
+\sub{Upper bound for the actual cost.}
+We have $\E|Q-q|\le1+0.8\sqrt V$. For $V\le1$ use
+$\sqrt{1+V}$ from (2). Otherwise let $S=\operatorname{sign}(Q-q)$,
+with $\operatorname{sign}(0)=0$. The expectation is at most
+$|\E S|+\operatorname{Cov}(Q,S)$. For $|\E S|\ge0.6$ use Cauchy--Schwarz
+and $\V S\le0.64$. Otherwise write the covariance as
+\[
+ \sum_i a_i(1-a_i)\big[\Pr(Q_{-i}=q-1)+\Pr(Q_{-i}=q)\big],
+\]
+Here $a_i$ is the success probability and $Q_{-i}$ omits term $i$.
+The bracket is bounded by $\sqrt{2/\pi}/\sqrt{V-1/4}$.
+Fourier inversion bounds it by the integral over $[-\pi,\pi]$
+of $2\cos(\theta/2)e^{-2(V-1/4)\sin^2(\theta/2)}$ divided by $2\pi$.
+Set $u=2\sin(\theta/2)$ and extend the Gaussian integral to the line.
+For $V\ge1$, $V/\sqrt{V-1/4}\le\sqrt V+1/4$ by squaring, which suffices.
+
+\sub{Lower bound for the benchmark.}
+For integer $l$, $|l|=\pi^{-1}\int_0^\pi(1-\cos(l\theta))/(1-\cos\theta)\,d\theta$
+by integrating a squared geometric sum. Put $v=Np(1-p)$. The binomial
+characteristic function has modulus at most $e^{-v(1-\cos\theta)}$ by
+$1-x\le e^{-x}$. Replace the cosine expectation by this upper bound and
+integrate by parts with primitive $-\cot(\theta/2)$, then use the same $u$.
+This gives
+\[
+ f(p)\ge\frac{2v}{\pi}\int_0^2\sqrt{1-u^2/4}\,e^{-vu^2/2}\,du
+ \ge\sqrt{2/\pi}\left(\sqrt v-\frac1{4\sqrt v}\right).
+\]
+For the last inequality integrate $1-u^2/4$ against the Gaussian on
+$[0,\infty)$, where the extension beyond 2 is nonpositive.
+\newpage
+\hd{4. Integrating the estimates}
+\noindent
+Write $y=m/g^2$, $C=24$ if $4\le g\le9$ and $C=28.5$ if $g\ge10$.
+For $1\le j\le g/2$, $g^2\sin^2(\pi j/g)\ge Cj/3$.
+For $j=1,2$ use monotonicity in $g$ starting at 4 or 10 respectively
+for the two ranges. For $j\ge3$ use $4j^2$. Cauchy--Schwarz and Parseval
+give $T_m^2\le\tfrac14\sum_{j=1}^{g-1}|1-t+te^{2\pi i j/g}|^{2m}$.
+Bounding the squared moduli by $\exp(-4mt(1-t)\sin^2(\pi j/g))$,
+pairing frequencies and summing the geometric series gives
+\[
+ T_m\le U(t)=P(Cy\min(t,1/4)),\quad
+ P(x)=\min\{1,[2(e^x-1)]^{-1/2}\},\quad P(0)=1,
+\]
+using $t(1-t)\ge(3/4)\min(t,1/4)$ on this half interval. We claim
+\[
+ R^{-1}\int_0^{1/2}U(t)\,dt\le M_g,\qquad
+ M_g=0.14\ (g\le9),\quad M_g=0.08\ (g\ge10).\tag{4}
+\]
+Set $z=Cy/4$. For $z\le0.9$ and $g\ge5$ use $(y+3/g^2)/2$,
+at most $0.135$ or $0.079$ in the respective ranges. For $g=4$ this
+trivial bound works for $m\le1$. Otherwise $z\ge0.75$.
+Splitting at $\log(3/2)$ gives $\int_0^\infty P=\log(3/2)+
+\sqrt2\arctan\sqrt2<1.757$. Subtract at least $\sqrt2 e^{-z/2}$ for
+the tail after $z$ and add $zP(z)$ for the flat portion. The left side
+of (4) is at most
+\[
+ \frac{1+3C/(4g^2 z)}{C}
+ \left[1.757+\frac{e^{-z/2}}{\sqrt2}
+ \left(\frac{z}{\sqrt{1-e^{-z}}}-2\right)\right].
+\]
+For $0.9\le z\le2$ the increasing quotient in parentheses before
+subtracting 2 is at most $2.152$, so the bracket is below $1.826$.
+For $z\ge2$ maximize $(1.076z-2)e^{-z/2}$ at $2+2/1.076$ to bound the
+bracket by $1.98$. Substituting the lower ends of the two ranges in the
+prefactor proves (4) for $g\ge5$. For $g=4$, $m=2,3$ give bounds below
+$0.135,0.126$ directly, and $m\ge4$ gives $z\ge1.5$, sufficient above.
+
+\sub{Conclusion of Theorem A.}
+Take $\delta=1/80$, $u=\sqrt{4\delta/3}$ and average on
+$[0,\min(\delta R,1/2)]$. By Section 3 the mean of $(B-F)/((g-1)\sqrt h)$
+is at least
+\[
+ E=\sqrt{2/\pi}\left(a_g\sqrt{1-1/h}-\frac{b_g}{4\sqrt{h(h-1)}}\right)
+ -\frac1{\sqrt h}-0.8\left(0.8\sqrt u+\frac{2}{3h\sqrt u}\right).
+\]
+Indeed bound $\sqrt{u\sqrt x+1/h}$ by its tangent in $1/h$ at zero and
+integrate for $0<x<1$. At $h\ge1000$ this gives $E>0.0749$ or $0.0494$
+in the two ranges. If this covers the half interval we are done. Otherwise
+$U=1$ there since $Cy\delta R\le28.5/80<\log(3/2)$. By Section 2,
+\[
+ \frac{\sqrt h\,D_n}{n(g-1)R}\ge h\delta E-2\sqrt2\,b_g(M_g-\delta)>0.017 .
+\]
+This also gives positive lower limit since $nR\to hg^2$ for fixed gaps.
+\newpage
+\hd{5. A bounded window for arbitrarily many trials}
+\noindent
+For Theorem B set $k=m-1\ge0$, $A=N(g-1)$, $S=g^2/3$ and
+$\tau=\min(1/2,S/k)$, taking $\tau=1/2$ at zero. Keep $b$ fixed.
+With $F_k$ denoting $F$ for this choice of $n$, put
+\[
+ G_k=A-F_k,\qquad
+ I_k=\int_0^1 G_k(\tau x)\,dx-(A-B).
+\]
+This is the deficit on the first window, divided by its length.
+For $k<2S$, $D_n=n\tau I_k$. For $k\ge2S$ we claim
+\[
+ D_n/(n\tau)\ge I_k-(g-1)/110. \tag{5}
+\]
+Let $T=T_k$ and $s=kt$. For a fixed marked column and direction write
+$\eta_j=\mu-Np$ at phase $j$. By (2), $|\eta_j|\le2T$, since adding
+a trial contracts total variation. The uniform average in $j$ is zero
+by counting arc translations. The tag law also has distance at most $T$
+from uniform. Thus $|\E_j\eta_j|\le4T^2$. Taylor's formula for
+$f(p+\eta_j/N)$, with $|f'|\le N$ and $0\le f''\le2N(N-1)$ by finite
+differences, bounds the averaged excess by $8T^2$ per direction.
+Fourier inversion and the sine estimate from Section 4 give
+\[
+ T\le\sum_{a=1}^{\lfloor g/2\rfloor}
+ e^{-2kt(1-t)\sin^2(\pi a/g)}
+ \le\frac{e^{-8s/g^2}}{1-e^{-8s/g^2}} .
+\]
+Integrating the squared bound with denominator frozen at $s=S$ gives
+$S^{-1}\int_S^{k/2}8T^2\,ds\le1.5/(e^{8/3}-1)^2<1/110$,
+proving (5).
+
+\sub{Variation in reciprocal length.}
+For $k\ge\lceil2S\rceil\ge11$ set $\Delta=1/k-1/(k+1)$. Then
+\[
+ |I_{k+1}-I_k|\le H\Delta,\qquad H=A(3S+1/4).\tag{6}
+\]
+Compare at fixed $s=Sx$. Each column has a base of $k$ trials with
+parameter $s/k$. To pass to $k+1$ trials, insert one trial with parameter
+$u$ increasing from 0 to $s/(k+1)$, and give the original $k$ trials
+parameter $w=(s-u)/k$. For a test function $l$ of the sum, differentiation
+gives $(w-u)\E\Delta_+^2 l(\Bin(k-1,w))$, by subtracting the derivative
+for one old trial from that for the new one. Here $\Delta_+$ is the forward
+difference, including any modular wrap inside $l$.
+
+For $k+1$ independent Bernoulli variables of parameter $w$ set
+$Z=\sum_{i<j}(X_i-w)(X_j-w)$. Orthogonality and conditioning on each pair give
+\[
+ \V Z=\binom{k+1}2 [w(1-w)]^2,\qquad
+ \E[Zl(\textstyle\sum X_i)]=(\V Z)\E\Delta_+^2 l(\Bin(k-1,w)).
+\]
+\newpage
+\hd{6. Covering the lengths and checking the integrals}
+\noindent
+By Cauchy--Schwarz the absolute expected difference of order two is at most
+$\operatorname{osc}(l)\sqrt{2/(k(k+1))}/[w(1-w)]\le3\operatorname{osc}(l)/s$
+for $s>0$, using $s/(k+1)\le w\le1/2$. At $s=0$ the base law is constant.
+Since $\int(w-u)\,du=s^2\Delta/2$ over the path, the base changes cost
+at most $3As\Delta$ in total. Indeed at fixed tag the oscillations sum
+to at most $2A$, allowing $A$ for the tag and $g-1$ per unmarked column.
+This allows arbitrary phase changes.
+
+Each unmarked column has at most two extra trials, the tag at most one.
+Changing their parameters by $s\Delta$ costs at most $3As\Delta$ by
+coupling. Finally the tag belongs to a long column with probability
+$a(1+2y)/(1+(1+a)y)$ for $a=b/h$, $y=1/k$. Its derivative in $y$ is at
+most $a(1-a)\le1/4$. The within-group choices remain uniform. Integrating
+$A(6s+1/4)\Delta$ proves (6).
+
+\sub{Cover.}
+The generator \texttt{audit/ranges/grid.py} includes all integers up to
+$\lceil2S\rceil$. Thereafter each consecutive pair is adjacent or spaced
+by at most $2R_0$ in reciprocal length, where $R_0=(g-1)/(100H)$.
+The final reciprocal is at most $R_0$. All comparisons are rational.
+Telescoping (6) to a nearest sample loses at most $(g-1)/100$,
+including the unbounded final interval.
+
+\sub{Quadrature.}
+The function $G_k(\tau x)$ is an expectation with $n-1$ independent
+Bernoulli trials and payoffs in $[0,A]$. On the ellipse of parameter
+$\rho=5/4$ for $[0,1]$, $|x|+|1-x|=41/40$. Thus its modulus is bounded by
+\[
+ A(|\tau x|+|1-\tau x|)^{n-1}
+ \le A(1+\tau/40)^{n-1}\le M=Ae^{h(S+1)/40}
+\]
+since $(n-1)\tau\le h(S+1)$. Shifted Chebyshev coefficients at index $j$
+are at most $2A$ by cosine integration and $2M\rho^{-j}$ by Laurent
+coefficient estimation at $x=(2+z+z^{-1})/4$, $|z|=\rho$.
+
+Use $J$ rounded Gauss nodes with $0.44J\ge h(S+1)/40+22$. The generator
+verifies positive weights and interior nodes, then bounds the sum of
+absolute moment errors through degree $2J-1$ by $2^{-23}$ using exact
+rationals. For $T_j(2x-1)$ the integral is zero at odd $j$, otherwise
+$1/(1-j^2)$ by cosine substitution. Since $\log(5/4)>0.22$ and $A\le272$,
+the total quadrature error is at most
+\[
+ 2A\,2^{-23}+(2+2^{-23})10Ae^{-22}<0.001 .
+\]
+The second term bounds the omitted series for both the integral and rule.
+No accuracy assumption on the floating-point node generator enters the proof.
+\newpage
+\hd{7. The integer calculation}
+\noindent
+The evaluator \texttt{audit/ranges/all\_sizes.cpp} represents nonnegative
+numbers in units of $1/P$, $P=2^{46}$. It rounds both Bernoulli masses
+down separately, then builds cyclic distributions for $k,k+1,k+2$ trials
+by convolution, using binary exponentiation for $k$. For each arc of length
+$d\le g/2$ starting after phase $j$, let $p_i$ be the unmarked hit probability
+and $a_i$ the marked probability of phase $j$. If $2d<g$, add to $a_i$ the
+marked probability of phase $j+d$. This second case uses the complementary
+arc for direction $g-d$, with count $N-Q$ and threshold $N-q$.
+The two payoffs agree under this complementation.
+
+Use polynomials $U=1$, $W=0$, updating simultaneously at column $i$ by
+\[
+ U\gets U(1-p_i+p_i y),\qquad
+ W\gets W(1-p_i+p_i y)+U\frac{M_i}{k+1}a_i .
+\]
+Thus $W$ represents exactly one marked column. Multiply its degree-$r$
+coefficient by $N-|r-q|$, sum over $r$, multiply by $(k+1)/n$ and sum
+over arcs to obtain $G_k$. Hit and miss masses are sums over disjoint
+cells of the same lower distribution. In particular the miss calculation
+uses its rounded total. Subtracting a rounded hit from one would be unsafe.
+Every operation on these nonnegative contributions rounds downward.
+
+\sub{Widths and acceptance.}
+In integer units each probability distribution has mass at most $P$,
+$W$ has mass at most $2hP$, and the weighted sum before normalization
+is at most $2hNP$. The node result is at most $AP$. These fit in 64 bits.
+Products and weighted accumulations use unsigned 128-bit integers, with
+quadrature total at most $(1+2^{-23})AP^2$, recurrence numerators below
+$(2h+2)P^2$, and $k<10^8$ enforced. The code retains the leading unmarked
+coefficient until the final column, when it can be discarded.
+
+The lower quadrature score in integer units must strictly exceed
+$\lceil(A-B)P\rceil$ plus the ceiling of $P$ times
+\[
+ 0.001+\ind_{k\ge2S}(g-1)(1/110+1/100).
+\]
+All 66 pairs passed for every remainder $0\le b<h$ on a total of
+31,066 sampled $k$ values across pairs. The smallest excess over the
+required integer threshold was $724999778843$ units at
+$(h,g,k,b)=(5,4,11,4)$. See \texttt{audit/ranges/final.log}.
+Consequently $D_n/(n\tau)>0.010$ throughout the cover by (5)--(6) and
+the quadrature bound. Since $n\tau\to hS$, the fixed-gap lower limit is
+positive. This completes Theorem B.\hfill$\square$
+
+\sub{Reproduction.}
+Run \texttt{sh audit/ranges/run.sh} from the repository root. A separate
+rational computation in \texttt{audit/ranges/spot/} checks 60 node values
+by enumerating marks and both orientations individually. These checks
+test the implementation. The proof uses the full run and the analytic
+estimates above.
+
+\newpage
+\hd{8. Strict positivity of every fixed decreasing limit}
+\noindent
+\textbf{Theorem C.} For every fixed coprime $h>g>1$, the limit of
+$D_n$ exists and is strictly positive. Moreover, the sign holds at every
+multiple of $h$. These conclusions use the companion proof for equal
+column lengths and its two finite certificates.
+
+Existence, rationality and independence from the remainder $b$ follow
+from the finite Poisson equation in
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/notes/fixed.tex}{the fixed-gap note}.
+Theorem A gives both sign and strictly positive lower limit if $h\ge1000$
+and $g\ge4$. In the other cases we have $F(t)\le B$ for every $t$ at
+$n_0=mh$. For $h\le1000$ this follows from the
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/equal-columns.pdf}{equal-column proof}.
+For $g=2,3$ at arbitrary $h$, see the pointwise comparisons in
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/notes/cycles.tex}{the cycles note}
+and \href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/notes/g3.tex}{the three-residue note}.
+Their comparisons use only $m\ge1$, including $m=1$ when the marked
+column has no remaining trial.
+
+Write $A=(h-1)(g-1)$ and let $r=h\bmod g$. At $t=0$ the tag is the
+smallest key. Starting in column $i$, it finishes at position $i\bmod g$.
+Thus, denoting the equal-length cost by $F_0$,
+\[
+ F_0(0)=\frac{g-1}{2}-\frac{r(g-r)}{2h},\qquad
+ \eta=B-F_0(0)\ge\frac{r(g-r)}{2h}\ge\frac{g-1}{2h}>0 .
+\]
+Indeed $1\le q\le N-1$. The binomial atom at $q$ is maximized at $q/N$,
+where each neighboring mass is at least half that atom. Hence each term
+of $B$ is at least $1/2$. The probability any other trial succeeds is at most
+$n_0t$, giving $F_0(t)\le F_0(0)+A n_0t$. Integrate the resulting triangle
+up to $\eta/(A n_0)\le1/2$ and use the pointwise sign elsewhere. This gives
+$D_{n_0}\ge\eta^2/(2A)$, proving the strict limit assertion.
+
+\hd{9. An explicit finite reduction}
+\noindent
+Consider $4\le g<h<1000$ and $n=mh+b$, $m\ge2$. At fixed $t$ let
+$T=T_{m-1}$. Adding one Bernoulli trial to a column changes its residue
+law in total variation by at most $2tT$, by comparison with a unit translate.
+At fixed tag column the sum of the oscillations over all coordinates is
+at most $2A$ as in Section 6. Changing the $b$ columns one at a time
+therefore changes the cost by at most $4AtT$. Also the new tag law is the old uniform law with fraction
+$b/n$ replaced by the uniform law on long columns (omit this term if $b=0$).
+Each conditional cost is within $2AT$ of $B$ by coupling each phase to
+uniform and using the same oscillations. Thus $|F-F_0|\le4AT(t+b/n)$.
+
+\newpage
+\hd{10. Size and scope of the remaining search}
+\noindent
+Section 5 gives $T\le2e^{-8(m-1)t/g^2}$, by using $T\le1$ when the
+exponential exceeds $1/2$. Put $k=m-1$. Then
+\[
+ \begin{aligned}
+ \left|D_n-\frac n{mh}D_{mh}\right|
+ &\le 4A\int_0^{1/2} (nt+b)T\,dt\\
+ &\le 4A\left(\frac{ng^4}{32k^2}+\frac{bg^2}{4k}\right)
+ \le \frac{Ahg^4}{2k}.
+ \end{aligned}
+\]
+The last step uses $n\le3kh$ and $g\ge4$. Consequently
+\[
+ \boxed{\displaystyle D_n\ge\frac{\eta^2}{2A}-
+                    \frac{Ahg^4}{2(m-1)}.}
+\]
+This bound requires the equal-length theorem only at the single size $mh$.
+Thus strict positivity follows for $m-1>A^2hg^4/\eta^2$.
+For $h\ge19$ the averaged benchmark estimate of Sections 2--3 gives
+\[
+ \frac{\eta}{(g-1)\sqrt h}\ge
+ \sqrt{\frac{\pi}{32}}\sqrt{1-1/h}
+ -\frac{\sqrt{2/\pi}\,\pi}{4\sqrt{h(h-1)}}-\frac1{2\sqrt h}>0.15.
+\]
+Here $F_0(0)<(g-1)/2$ and the right side increases with $h$.
+Thus $A^2hg^4/\eta^2<45h^2g^4$. Since $m$ is integral, any remaining
+counterexample has $m\le45h^2g^4$, also true at $m=1$.
+
+\sub{Corollary.}
+In the model $n>h>g>1$ with coprime gaps, a counterexample to the
+Janson--Knuth sign conjecture would have to satisfy all of
+\[
+ \begin{gathered}
+ 19\le h\le999,\qquad 4\le g<h,\qquad 1\le n\bmod h<h,\\
+ n<h(1+45h^2g^4)<4.5\cdot10^{22}.
+ \end{gathered}
+\]
+The previous congruence results remove further cases. The bound is
+deliberately coarse. It gives a finite problem, far larger than a practical
+enumeration. We have not checked all those instances.
+
+\sub{Why a direct pointwise argument still needs work.}
+At equal lengths a uniformly chosen site selects a uniform column.
+The paired directional count then has a representation by independent
+Bernoulli variables whose parameters straddle a particular mean correction.
+The companion note proves this using interlacing and the presence of a
+complete cycle of initial phases. For unequal lengths, the site chooses
+column $i$ with weight $M_i/n$. A proof using weights $1/h$ would change the
+distribution being studied. The \href{https://github.com/long-mathematics/shellsort-conjectures/tree/main/audit/second/sign}{additional calculations}
+control the aggregate linear term up to $h=100$ with the correct weights,
+but leave the general nonlinear term unresolved.
+
+The original wording in Section 10 of Janson and Knuth also allows one
+to ask about $g>h$. Theorem A applies when the first gap is large. The
+finite reduction here explicitly assumes $h>g$ and does not cover the
+full unordered question.
+\end{document}

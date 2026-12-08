@@ -31,3 +31,9 @@ The list below gives the specific versions relevant to the conclusions. Later ve
 * [Ciura](https://doi.org/10.1007/3-540-44669-9_12) is the starting point for the finite prefix question. Empirical preference under one rule for filling in the larger gaps can reverse with a different rule.
 
 See the [original review and experiments](reports/shellsort-conjectures.pdf), [supplement](reports/three-pass-audit.pdf) and [question-by-question status](QUESTIONS.md). A reproducible search should rerun both primary catalogues and compare version numbers before relying on these status labels.
+
+## Follow-up on Pratt and Hibbard, 8 December 2026
+
+[Pratt’s optimality question](QUESTIONS.md) concerns the best possible worst-case order over all tables. The open gap in [Poonen, Section 11](https://math.mit.edu/~poonen/papers/shell.pdf) is distinct from average cost on a particular sequence.
+
+[Weiss, 1991](https://doi.org/10.1093/comjnl/34.1.88) presents empirical evidence. [Vitányi, Corollary 2 and the paragraph on Hibbard](https://arxiv.org/pdf/1501.06461v4) explicitly identifies the conjectured $O(n^{5/4})$ average inversion count for the gaps $2^k-1$. The follow-up arXiv query for Shellsort again returned 19 records, with no match for the conjunction with Hibbard. Hexagon returned two Shellsort works and no Hibbard match. [Liu, Section 3.2 and Table 2](https://arxiv.org/pdf/2609.29881v1) includes Hibbard as an experimental baseline. [Pang, Lemmas 3.2, 5.3 and 5.4](https://arxiv.org/pdf/2612.04763v1) supplies the estimates used in our [partial deduction](directions/hibbard.txt). I found no proof or disproof of the proposed Hibbard upper bound in these searches.

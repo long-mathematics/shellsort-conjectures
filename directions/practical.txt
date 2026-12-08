@@ -123,10 +123,10 @@ polynomial separation above. This proves the exclusions.
 
 Q11. A simple rule for an asymptotically optimal ending
 
-Prescribe the complete membership pattern in {n-L,...,n-1}, with
+For n>=3 prescribe the complete membership pattern in {n-L,...,n-1}, with
 1<=L<=n/2. Leave smaller gaps free. The new minimum lies between M(n)
 and M(n)+O(n L^2), so for L=o(sqrt(log n)) it is asymptotically equivalent
-to M(n). In particular one can always prescribe largest gaps n-1,n-2
+to M(n). In particular for n>=4 one can prescribe largest gaps n-1,n-2
 and still attain relative error o(1). This neither selects the best
 finite pattern nor covers a constant-fraction ending such as 0.6n.
 

@@ -9,8 +9,7 @@ for j in range(N+2):
     a[j]=(((x-1)>>(2*j))+1)//5
     x*=9
 assert a[:7]==[1,4,9,20,46,103,233],a[:7]
-# gcd(a,b) = gcd(a,4*b-9*a) only when a is odd.
-# For even a retain the factors of 2 explicitly by using ordinary gcd.
+# The carry shortcut is guaranteed when a is odd. Use ordinary gcd uniformly.
 records=[]
 longest_zero=0
 for t in range(0,N):

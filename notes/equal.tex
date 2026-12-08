@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Equal first-pass columns in the Janson--Knuth inequality}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\newcommand{\Ber}{\operatorname{Bernoulli}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}Equal first-pass columns in Shellsort}\par
+\medskip
+\noindent{\large A spectral comparison and a finite certificate for all column lengths}\par
+\bigskip
+\noindent
+Let $h>g\ge2$ be coprime and $n=mh$ with $m\ge1$. For a uniform permutation,
+write $I_3$ for the inversions after passes $h,g$. Put $N=h-1$, $A=N(g-1)$ and
+\[
+ B=2\psi(h,g)=\sum_{d=1}^{g-1}\E|\Bin(N,d/g)-\lfloor hd/g\rfloor|,
+ \qquad D_n=nB/2-\E I_3 .
+\]
+\textbf{Theorem.} For $h\le1000$ we have
+\[
+ \boxed{\quad D_n\ge (B-F(0))^2/(2A)>0,\qquad
+ F(0)=h^{-1}\sum_{i=0}^{h-1}(i\bmod g).\quad}
+\]
+This is a proposed result for the second conjecture of
+\href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}.
+The spectral and nonlinear parts have no upper bound on $h$.
+The finite computation in Section 6 checks the sum of the linear terms.
+
+\hd{1. A uniformly marked key}
+\noindent
+Use independent uniform $[0,1]$ keys. Condition a uniform tag on having value $t$.
+The independent first-pass column phases in $\mathbb Z/g\mathbb Z$ are
+\[
+ v_i+Y_i,\qquad v_i=ih^{-1}\bmod g,\qquad
+ Y_i\sim\Bin(m-\ind_{i=r},t),
+\]
+where $r$ is the uniform marked column. If the marked phase is $j$, let $Q_d$
+count the other phases in $j+\{1,\ldots,d\}$. Put
+$F(t)=\sum_d\E|Q_d-\lfloor hd/g\rfloor|$, averaging over tag and counts.
+Then
+\begin{equation}
+ D_n=n\int_0^{1/2}(B-F(t))\,dt.\label{deficit}
+\end{equation}
+Indeed in physical residues write $J=hj\bmod g$, $J'=h(j+d)\bmod g$.
+Initially the arc contains
+$\lfloor (J+hd)/g\rfloor=\lfloor hd/g\rfloor+\ind_{J>J'}$ columns,
+by telescoping the counts of its $d$ physical residues in $[0,h)$.
+Advancing each counter by $h$ in physical residues for every smaller key adds
+one on departure from $J$ and subtracts one on departure from $J'$.
+The marked phase ends outside the arc. Thus $Q_d-\lfloor hd/g\rfloor$
+equals the number of slots before the tag in the $J'$ chain minus the number
+of smaller keys there. Its magnitude counts inverted partners, since that
+chain is sorted. Each inversion is counted twice. Reversal of positions and
+complementation of keys commute with both passes and give $F(t)=F(1-t)$.
+\newpage
+\hd{2. A real-rooted polynomial for paired directions}
+\noindent
+Fix $1\le d\le g/2$, $p=d/g$, $q=\lfloor hp\rfloor$, $\alpha=hp-q$.
+Pair $Q_d$ with $N-Q_{g-d}$ by a fair coin, writing $Q$ for the result.
+The two thresholds agree after complementation by coprimality. For $2d=g$
+the two representations give the same absolute loss. Put $I=\{1,\ldots,d\}$,
+$Y\sim\Bin(m,t)$, $S\sim\Bin(m-1,t)$, and
+\[
+ P_v=\Pr(v+Y\in I),\quad L_v=\Pr(v+S=0),\quad R_v=\Pr(v+S=d),
+\]
+all events modulo $g$. Define monic polynomials
+\begin{align*}
+ G(X)&=\frac1g\sum_j\prod_i(X-P_{v_i-j}),\\
+ D(X)&=\frac1{2h}\sum_{j,i}(L_{v_i-j}+R_{v_i-j})
+                  \prod_{k\ne i}(X-P_{v_k-j}).
+\end{align*}
+In $D$, the first endpoint marks column $i$ at phase $j$, and the second
+marks it at $j+d$, since the complemented arc includes that endpoint.
+Thus the probability generating function of $Q$ is
+$(1-s)^N D(1/(1-s))$ by independence of the unmarked columns.
+
+\sub{Common interlacing.}
+Set $H(X,c,z)=g^{-1}\sum_j\prod_i(X-cP_{v_i-j}-zL_{v_i-j})$.
+For any real $c,z$ the list $cP_v+zL_v$ is obtained by $m-1$ adjacent
+averages with weights $1-t,t$ from the cyclic list having value $ct+z$
+at $0$, $c$ on $1,\ldots,d-1$, $c(1-t)$ at $d$, and zero elsewhere.
+Every strict superlevel set is a cyclic interval, allowing empty or full sets.
+This follows by inspecting the list, including negative $c$. An adjacent
+average preserves the property. For a given level, the new set lies between
+the intersection and union of the old interval and its shift by $-1$,
+so only its two ends are undecided. For a singleton the possible sites are adjacent.
+
+For any translated interval $\{a+1,\ldots,a+l\}$, its count among $v_i$
+is $\lfloor h(a+l)/g\rfloor-\lfloor ha/g\rfloor$ by telescoping.
+It varies by at most one as $a$ varies.
+Hence among the sorted lists for all $j$ the largest entry at each rank is
+at most the smallest entry at the next rank. All product polynomials
+have common interlacing points. Their sum has only real roots, by alternating
+signs at these points and at infinity. Ties follow by adding $\varepsilon$
+times the rank to each entry and taking a limit. This proves real-rootedness
+of $H$ in $X$ for every real $c,z$. In particular $G=H(X,1,0)$ has roots
+$r_1,\ldots,r_h$ between the smallest and largest $P_v$, of sum $hp$
+by its next-to-leading coefficient. The proof works unchanged with $R_v$
+in place of $L_v$, varying the endpoint at $d$.
+\newpage
+\hd{3. The omitted parameter and the extreme roots}
+\noindent
+We first prove the partial fraction representation
+\[
+ D(X)/G(X)=\sum_{i=1}^h\lambda_i/(X-r_i),
+ \qquad \lambda_i\ge0,\qquad\sum_i\lambda_i=1.
+\]
+Fix $\operatorname{Im}X>0$, $\varepsilon>0$. As $c$ runs from zero to one,
+$H(X+\varepsilon Z,c,-Z)$ has fixed nonzero leading coefficient
+$H(\varepsilon,0,-1)>0$ in $Z$, and no real zero by Section 2.
+At $c=0$ its zeros are $-X/(\varepsilon+a_i)$, where $a_i\ge0$ are
+the roots of $H(X,0,1)$, by homogeneity. Thus they remain strictly in
+the lower half-plane. Logarithmic differentiation in $Z$ at zero for $c=1$
+gives $\operatorname{Im}[(\varepsilon H_X-H_z)/G]\le0$, with derivatives
+at $(X,1,0)$. Let $\varepsilon$ decrease to zero. Using both endpoints
+and averaging gives $\operatorname{Im}(D/G)\le0$, since the normalizing
+factor $g/h$ is positive. A real rational function with this property
+has only simple real poles with nonnegative residues here. Indeed its poles
+are zeros of $G$, and approaching a pole along upper-half-plane rays
+excludes higher orders and negative residues. The ratio is asymptotic to
+$1/X$, proving the representation. Split weights arbitrarily over equal roots.
+
+\sub{Extreme weights.}
+The first $g$ columns form a full cycle. Hence
+$G=C U$ with $C(X)=\prod_v(X-P_v)$. The roots of $U$ lie in the range
+of $P_v$ by Section 2. The terms of $D$ marking this full cycle contribute
+\[
+ \frac{g}{2h}U(X)\sum_v(L_v+R_v)\prod_{w\ne v}(X-P_w).
+\]
+All other terms contain $C$. Thus a simple extreme root of $G$ has weight
+$g(L_v+R_v)/(2h)\le g/(2h)<1/2$, since the endpoint events are disjoint.
+
+\sub{Compression.}
+Let $T=\operatorname{diag}(r_i)$ and $u=(\sqrt{\lambda_i})_i$.
+The compression of $T$ to $u^\perp$ has characteristic polynomial $D$.
+Indeed its determinant polynomial is the cofactor of $XI-T$ in the
+$u$ direction, equal to $G(X)u^\top(XI-T)^{-1}u$. Its eigenvalues are
+therefore Bernoulli parameters for $Q$ by Section 2. By the trace identity
+$f=hp-\E Q=u^\top T u$.
+
+These eigenvalues bracket $f$. If the maximum root repeats, its
+eigenspace meets $u^\perp$. Otherwise let $\lambda$ be its weight,
+$M$ its value and $\mu$ the normalized weighted mean of the remaining
+roots. The normalized projection of the maximum coordinate vector onto
+$u^\perp$ has Rayleigh quotient
+$(1-\lambda)M+\lambda\mu\ge\lambda M+(1-\lambda)\mu=f$.
+The minimum follows by reversing the inequality.
+\newpage
+\hd{4. A binomial tangent for the paired count}
+\noindent
+Let $b(z)=\E|\Bin(N,z)-q|$. We claim
+\begin{equation}
+ \E|Q-q|\le b(p)+(p-f)b'(p)/N.\label{tangent}
+\end{equation}
+First, $f\le\alpha+1/2$. Restore a fresh unmarked column in place of the
+tag. For a fixed arc the full mean is at least $q$, by using a common $Y$
+for all marginals and the interval count in Section 2. In the two arcs
+relative to the mark, $\{1,\ldots,d\}$ and $\{1-d,\ldots,0\}$, the restored
+column contributes at most $1/2$ on average by disjointness. Thus
+$\E Q\ge q-1/2$. Also $0\le f\le1$ by Section 3.
+
+Average the two extreme Bernoulli parameters toward each other until one
+equals $f$, possible by bracketing. Equalize the remaining $N-1$ parameters
+to $x=(hp-2f)/(h-2)$. Each operation increases a convex expectation,
+since at fixed sum the coefficient of the pair's product is a nonnegative
+second difference. Repeated averaging of extremes converges to equality
+by the decrease of the sum of squares. Hence
+\[
+ \E|Q-q|\le\E|\Bin(N-1,x)+\Ber(f)-q|=b(x)+(f-x)b'(x)/N,
+\]
+by differentiating one parameter at a time, with independent summands.
+For $f=p$ this suffices, including $p=1/2$ by complement symmetry.
+Otherwise $h\ge4$, $p<1/2$. Since $f-x=-(N+1)(x-p)/2$, Taylor's
+formula with integral remainder reduces the claim to
+\begin{equation}
+ \int_0^1 \left(s-\frac{N-1}{2N}\right)w(s)\,ds\ge0,
+ \quad w(s)=W(p+s(x-p)),\quad W(z)=z^{q-1}(1-z)^{h-q-2}.\label{weight}
+\end{equation}
+Indeed $b''(z)=2N(N-1)\binom{N-2}{q-1}W(z)$.
+
+\sub{When $x>p$.}
+Put $y=hp/(h-2)$, so $x\le y\le h/(2(h-1))$ since
+$p\le1/2-1/(2g)$. The negative log derivative of $W$ is increasing.
+At $y$ its numerator $1-q+(h-3)y=1+\alpha-y$ is positive. Using $q\ge hp-1$ and $N\ge3$ gives
+\[
+ -w'(s)/w(s)\le (y-p)\frac{1-q+(h-3)y}{y(1-y)}
+ \le \frac{2(2-y)}{h(1-y)}\le\frac6N .
+\]
+Thus $w$ relative to $\exp(-6s/N)$ is increasing. Its mean is at least that
+of this exponential by nonnegative covariance of increasing functions.
+For $\lambda>0$ the mean under $\exp(-\lambda s)$ on $[0,1]$ is
+$1/2+1/\lambda-\coth(\lambda/2)/2\ge1/2-\lambda/12$.
+Indeed $\coth z\le1/z+z/3$ for $z>0$ by the nonnegative coefficients of
+$(1+z^2/3)\sinh z-z\cosh z$. This proves \eqref{weight} in this case.
+\newpage
+\hd{5. The other side of the tangent}
+\noindent
+Suppose $x<p$. For $q=1$ the weight is increasing, which suffices.
+Otherwise $x>0$ since $hp=q+\alpha>2$. Write
+\[
+ c=(x+p)/2,\quad u=(p-x)/2,\quad r=u/c,\quad J=q-1,\quad K=h-q-2 .
+\]
+Then
+\begin{align}
+ J&\le Nc+u-1/2,\qquad Nu\le1-c,\nonumber\\
+ c(1+r)+\frac{cr}{2(1-c)}&\le1/2,\qquad
+ 1-c\ge3r/2-cr^2,\qquad 0<r\le2/3.\label{domain}
+\end{align}
+The first line uses $f=c+Nu\le\min(1,\alpha+1/2)$.
+The second uses $p=c+u\le1/2-1/(2N)$ and $u/(1-c)\le1/N$ for the first
+inequality. The next follows from the first line and $J\ge1$.
+It implies $r\le2/3$ since $r<1$.
+
+On $0\le v\le u$ the maximum of $\log W(c+v)-\log W(c-v)$ occurs at an
+endpoint. Its derivative is $2Jc/(c^2-v^2)-2K(1-c)/((1-c)^2-v^2)$,
+whose sign can change only from negative to positive as $c\le1/2$.
+We prove
+\[
+ \tfrac12\log(W(p)/W(x))=J\atanh r-K\atanh(u/(1-c))\le1/N.
+\]
+By the series, $r\le\atanh r\le r+r^3(1-2r^2/5)/(3(1-r^2))$.
+Using $J+K=h-3$ the log ratio divided by two is therefore at most
+\[
+ \frac{u}{c(1-c)}
+ \left[2c+u-\tfrac12+\frac{J(1-c)r^2(1-2r^2/5)}{3(1-r^2)}\right].
+\]
+The bracket is at most $c$ by $Jr^2\le(1-c)r+cr^3-r^2/2$ and
+\begin{equation}
+ 3(1/2-c-cr)(1-r^2)\ge ((1-c)r+cr^3-r^2/2)(1-c)(1-2r^2/5).
+ \label{box}
+\end{equation}
+Indeed if $c\ge1/3$ then \eqref{domain} gives $r\le2/7$.
+After division by $r$ the left side of \eqref{box} is at least
+$3c(1-r^2)/(2(1-c))\ge(3/4)(1-4/49)$, the right side at most
+$(1-c)^2\le4/9$. For $0\le c\le1/3$, $0\le r\le2/3$, the rational
+checker \texttt{beta\_cert.py} subdivides into four congruent rectangles
+recursively. It excludes 65 boxes by the first two inequalities on the
+second line of \eqref{domain} and verifies \eqref{box} on the remaining
+71 by substituting interval endpoints into the indicated factors.
+
+Thus the half log ratio is at most $u/(1-c)\le1/N$.
+For $s\le1/2$, the endpoint maximum gives
+$w(s)-w(1-s)\le\tanh(1/N)(w(s)+w(1-s))$.
+Multiply by $1/2-s$ and integrate, using $\tanh(1/N)\le1/N$.
+This proves \eqref{weight} and hence \eqref{tangent}.
+\newpage
+\hd{6. A finite test for the linear terms}
+\noindent
+For each $1\le d<g$ use $p_d=d/g$, $q_d=\lfloor hp_d\rfloor$ and
+\[
+ s_d=1-2\Pr(\Bin(h-2,p_d)\le q_d-1),\qquad
+ L=\sum_d s_d(\E Q_d-Np_d).
+\]
+These slopes equal $b'(p_d)/N$ for the corresponding direction.
+Since $s_{g-d}=-s_d$, summing \eqref{tangent} with the two orientations
+counted at their original multiplicities gives $F(t)-B\le L$.
+Set $R(0)=0$, $R(z)=\sum_{d=z}^{g-1}s_d$ for $1\le z<g$,
+and let $V=R-g^{-1}\sum_z R(z)$. Thus $V(z)=V(1-z)$ by antisymmetry.
+Define
+\[
+ H(z)=\sum_{i\ne k}V(v_k-v_i+z),\qquad
+ a=t(1-t),\qquad T V(z)=aV(z-1)+(1-2a)V(z)+aV(z+1).
+\]
+We have $hL=(T^{m-1}H)(0)$. Indeed summing arc indicators gives $R$,
+with uniform average $\sum_d s_dp_d$. The difference of the two independent
+$\Bin(m-1,t)$ counts in an ordered pair has expectation operator $T^{m-1}$.
+The unmarked column has one extra Bernoulli trial, which leaves the ordered
+sum unchanged by $V(1-z)=V(z)$ and interchange of the indices. This
+reflection symmetry persists after applying $T$.
+
+The cyclic law of the difference is symmetric decreasing in cyclic distance
+from zero. Starting with a point mass, successive differences of the profile
+are updated by the same weights $a,1-2a,a$. At either end a missing difference
+is the negative of the boundary difference, or zero at the far end for odd
+$g$. The resulting coefficients are nonnegative, including $1-4a$ for $g=2$.
+By peeling off level sets, this law is a nonnegative combination of the
+uniform law and uniform laws on $\{-r,\ldots,r\}$ for $0\le r<\lfloor g/2\rfloor$.
+The full-cycle sum vanishes. It suffices to check
+\[
+ \sum_{z=-r}^r H(z)\le0 \qquad (0\le r<\lfloor g/2\rfloor).
+\]
+The integer certificate on the next page checks all these inequalities
+through $h=1000$. Thus $F(t)\le B$ for every $t$.
+
+\sub{Strictness at the endpoint.}
+At $t=0$ the cost of column $i$ is $i\bmod g$ by Section 1, so
+$F(0)<(g-1)/2$ by the nonempty incomplete cycle. Every binomial term of
+$B$ is at least $1/2$. Indeed $1\le q_d\le N-1$. The probability at $q_d$
+is maximized at $p=q_d/N$, where the neighboring masses divided by that
+mass are $(N-q_d)/(N-q_d+1)$ and $q_d/(q_d+1)$, each at least $1/2$.
+\newpage
+\hd{7. The uniform lower bound and certificate details}
+\noindent
+Write $\delta=B-F(0)>0$. The conditional cost is bounded by $A$ and agrees
+with its value at zero for the same tag if none of the remaining $n-1$
+keys lies below $t$. Hence $F(t)\le F(0)+A(n-1)t$ by the union bound.
+Since $\delta/(A(n-1))\le1/2$, integrating the resulting triangle in
+\eqref{deficit} and using $F(t)\le B$ elsewhere gives
+\[
+ D_n\ge \frac{n\delta^2}{2A(n-1)}\ge\frac{\delta^2}{2A}.
+\]
+
+\sub{Binomial recurrence.}
+The program \texttt{linear.cpp} uses $M=2^{48}$, $S=2^{30}$.
+For $d<g/2$, scale the binomial masses at $p_d$ to have mass $M$ at
+the mode $\lfloor(h-1)d/g\rfloor$. With $l=h-2$, the ratios outwards
+from index $k$ to $k-1$ or $k+1$ are respectively
+\[
+ \frac{k(g-d)}{(l-k+1)d},\qquad
+ \frac{(l-k)d}{(k+1)(g-d)}.
+\]
+Each used ratio is at most one. Floor each new term, stopping in a
+direction when the computed value reaches zero. Every error is at most
+the distance from the mode, so total absolute error is at most $h^2$.
+Subtract the mass below $q_d$ from the mass at or above it and divide
+by the total. This ratio changes by at most $2h^2/M$ as both denominators
+are at least $M$ and each numerator is bounded by its denominator in
+absolute value. Scaling by $S$ and truncating toward zero therefore
+approximates $S s_d$ with error at most $e=1+\lceil2h^2 S/M\rceil$.
+Use antisymmetry for the other half, including a zero slope for the midpoint.
+
+\sub{Circular summation.}
+Centering the integer suffix sums by multiplying by $g$ and subtracting
+their sum gives a vector $w$ approximating $gS V$ with error at most $2g^2e$
+per entry. For $u=h^{-1}\bmod g$, compute
+$C_u w(z)=\sum_{i=0}^{h-1}w(z+iu)$ using
+$C_u w(z+u)=C_u w(z)+w(z+hu)-w(z)$.
+Then $C_{-u}C_u w-hw$ approximates $gS H$ with error at most
+$2g^2e h(h-1)$ per entry. Multiply by $\min(2r+1,g-2r-1)$ for the interval,
+since both full-cycle sums vanish. The program checks that the negative of
+the computed interval sum covers this error, handling $g=2$ directly.
+
+Binomial mass sums are at most $1000M$. By antisymmetry the suffix sums
+are bounded by $gS/2$, so $|w|\le g^2S$ and the first sliding sum with
+intermediate additions is bounded by $(h+2)g^2S<2^{61}$. Products in
+the ratios, the second sum and the interval accumulations use signed
+128-bit arithmetic, with $4g^3h^2S<2^{83}$ bounding the latter.
+All 303,192 pairs and 50,616,249 intervals passed.\hfill$\square$
+
+\smallskip\noindent
+\textbf{Reproduction.} In \texttt{audit/second/sign} run
+\texttt{python3 beta\_cert.py}, compile \texttt{linear.cpp} with
+\texttt{g++ -std=c++17 -O3 linear.cpp -o linear}, then run
+\texttt{./linear 3 1000}.
+\end{document}

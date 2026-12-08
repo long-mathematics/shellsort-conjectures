@@ -1,0 +1,133 @@
+Independent adversarial review of four proposed Shellsort arguments
+7 December 2026
+
+Scope. Reviewed directions/worst.txt, directions/practical.txt,
+notes/infinite.tex, directions/construction.txt and the Tokuda diagnostic.
+This review refers to commit bf2a83d. I did not independently verify all external theorems,
+especially Yu's underlying large-sieve estimate and Pang's PRG construction.
+I did check the needed statements and parameters in the source papers.
+
+Verdict. I found no substantive mathematical error in these arguments.
+The following small clarification and edge-case edits would improve them.
+
+1. directions/tokuda_blocks.py, comment before records. The statement
+   gcd(a,b) = gcd(a,4*b-9*a) only when a is odd is false. Equality holds
+   also for e.g. a=4, b=8. Suggested replacement: "The carry shortcut is
+   guaranteed when a is odd. Use the ordinary gcd uniformly." The script
+   already uses the ordinary gcd, so the reported records are unaffected.
+2. Q11 should say n>=3, or n sufficiently large, when imposing arbitrary
+   patterns. At n=2 and L=1 the window contains the compulsory gap 1.
+   Likewise the specific simultaneous example n-1,n-2 assumes n>=4.
+3. In Q8's final paragraph, "sufficiently long" means longer than the
+   first nonzero carry index, in particular any block of length >=c t
+   for fixed c>0 and t large. Sublinear unbounded blocks do not necessarily
+   meet that threshold on the basis of Corvaja and Zannier alone.
+4. In Q1, the integer coverage example can specify p=1+floor(R^2+4R)
+   with R=log_B n, using that R directly for truncation of the points.
+   The last carry-over point bound is unchanged since F(u)<F(R)
+   throughout the integration interval. The example indeed uses 2B in
+   the window, harmless in the leading constant.
+
+Detailed checks
+
+Q1 and Q7. The integral on [Bn^a,n^b] counts only the stated gap range.
+The upper bound per gap is (log B)^2/2 + log D log B, giving the factor
+1/4. Counting at n/log n removes the pass-overhead ambiguity. I checked
+the point placement on both sides of the cutoff. For 1<=t<R, integrating
+the count above t-1 up to u produces integral t+4/3 before subtracting a
+unit rounding loss. Clipping all v>R-1 to R-1 cannot remove any contributing
+point because R-1>t-1. At t=R one needs the closed lower endpoint, as stated.
+In particular the triangle leaves more than enough product of box lengths
+after removing a smallest active exponent. For Q7 all repeated points are
+independent draws prior to sorting. A duplicate value is harmless when
+constructing the semigroup and need only be sorted once. The failure union
+bound over r active entries charges at most O((r+1)^2) requested lists,
+as w<t<r and clipped w never requires a list. Summing the geometric tail
+from r=2 is O(Z^(-1/3)) with the stated totient estimate. The divisor step
+correctly averages over an independent modulus and does not divide by
+the probability of the simultaneous gcd event. On the good event the
+diameter argument uses translates at alternate vertices on a shortest
+path, giving the required O(mP) factor. In the transition range
+R=sqrt(p+3)-2 gives B=(log n)^(1/sqrt(c)+o(1)), and p^(3/2)
+contributes a factor (log n)^(3+o(1)). The grid count fits by the stated
+three-unit margin and gives exponent 2+sqrt(2/c). The two upper curves
+cross at c=(sqrt(2)-1)^2. There is no proof that either exponent is optimal.
+
+Q8. The frequency size is obtained from ln(B^T/A^m) divided by
+log n, equivalently [log B - log A/(1+kappa)]/log R =
+-kappa/(1+kappa). The O(n/xi) oscillating sorted sum follows by partial
+summation. The common-divisor construction gives a constant proportion of
+quadratic ordinary inversions between different complete residue blocks
+because d=o(n). The finite-tail exception produces the quadratic exponent.
+Zang Theorem 3 has the same exponent, since with u=log_B A its extra power
+(u-1)/(2u-1) equals kappa/(1+kappa).
+
+Corvaja and Zannier, https://arxiv.org/pdf/math/0403522, Lemma 3, explicitly
+states the finiteness consequence in the rational field. Here u=R^(t+1) is
+an S-unit with H(u)=9^(t+1), the fixed factor alpha=9/5 produces a rational
+noninteger, and the lemma's q equals one. The trace excludes pseudo-Pisot.
+The required strictly positive distance and |alpha u|>1 hold. If ell/t is
+bounded below on a subsequence the exponentially small upper bound violates
+that lemma for a sufficiently small positive epsilon. This proves ell=o(t)
+without supplying any effective threshold. No conclusion on rho follows.
+
+Liu https://arxiv.org/pdf/2609.29881, Section 4.3, uses the same local
+carry vectors but adds a unit companion. The proposed replacement works:
+q_1=B^(m-1), q_m=A^(m-1) are relatively prime, and the lattice equation
+for z' requires just this gcd, not a positive representation. The real
+kernel is spanned by the adjacent carries by rank. Rounding coefficients
+to multiples of E preserves the coordinatewise congruence to z. The
+coordinate change is bounded by E(A+B)/2 and the b-weight error by
+(E/2) sum |e_i| plus O(d/B^(m-1)). The remaining weight is divisible
+by E, so the nonzero carry correction is integral and the two reserved
+coordinates suffice. Since m/t<=sigma+o(1), the first term divided by
+d is R^m<=d^(sigma+o(1)). Since m>=log_A d the second term divided by
+d is at most d^(kappa+o(1)). This suffices after the stated geometric split.
+No claim of a computed numerical Tokuda exponent is justified without
+bounding rho, and the text explicitly preserves that distinction.
+
+Q9, Q10 and Q11. The signed-movement encoding uses the labels of the
+moving keys, enabling inversion of each route. Conditioning on the exact
+unordered set of low values at good sites and all other initial keys
+leaves their assignment uniform. Their exclusion from all chains containing
+other low keys forces them to stay put as chain minima during the large-gap
+prefix. The forced low-indicator process is monotone and preserves total
+low-bit count, and the first position of each touching chain remains low.
+Thus the union bound in Q10 conditions on no unknown low-key ranks.
+Both endpoint cut arguments produce a polynomial separation in n for
+fixed K. The definition of a common interior limit implies the bounded-end
+exception statement used in that proof by taking a contrary subsequence.
+Q9's averaging does leave the correct unconstrained continuation. For Q11,
+before adjacent ranks share their first chain, comparisons against other
+ranks agree. In the first shared chain the earlier key's record status is
+unchanged. The later key's record status either is unchanged or cancels
+the inversion difference. The two runs then coalesce.
+
+Infinite sequence and law selection. Yu https://arxiv.org/pdf/2612.04444,
+Theorem 4.1, equations (4.1)-(4.3), gives the displayed alpha and beta
+orders uniformly over c and the entrance permutation with M=q/|R|,
+H=2 and R_parameter=4. Partial blocks have minimum gap >=n/4 and only
+boundedly many nonempty such blocks occur. The first complete c is indeed
+at least n/32. For the chosen D and l the bound is
+O((1+X)^(3/4) log(2+X))=O((1+X)^(7/8)). The log-square Lyapunov drift
+follows with exponent 2 eta log 64<1/16. Stopping the centered increments
+at the running maximum gives bound 64M in absolute value since both the
+value and its mean are in [0,64M] before stopping. Azuma's exponent is
+-sqrt(k)/8192. The exceptional fractions are summable over dyadic indices,
+also after the prescribed polylogarithmic multiplicity factor.
+The deterministic score increases on average by at most 2 C_r per law.
+The threshold M^r eventually dominates the final summed polynomial score.
+The product log is at least 3 lambda k/4 on the bad event since
+lambda (64M)^2=1/4. All estimates condition on already fixed choices only.
+Rational scores have polynomial bit size for explicitly listed laws.
+Pang https://arxiv.org/pdf/2612.04763, Theorems 1.2 and 2.8, gives the
+stated additive-one table-mean oracle and extraction for an enumerable
+support of size exp(O(log^2 n)) with polynomial working space. Neither
+application gives a polynomial-time oracle for the uniform law.
+
+Independent finite diagnostics in verify.py and verify.log
+Exact division reproduces every listed Tokuda block record through index
+20001, the maximum leading zero-carry run 5, and the strict carry range.
+The script checks 11,912 finite coverage endpoints numerically and 1,029,434
+directed adjacent-rank exchanges exhaustively through n=7 with every legal
+table. These are checks of formulas, not premises of the asymptotic proofs.

@@ -1,0 +1,4 @@
+Tokuda records using full integer division [(0, 2), (2, 3), (17, 11), (2809, 13), (4560, 14), (16972, 16)]
+Longest zero carry prefix 5
+Triangular coverage boundary checks 11912
+Adjacent rank Lipschitz checks, directed 1029434

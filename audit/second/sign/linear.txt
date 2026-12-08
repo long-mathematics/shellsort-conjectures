@@ -1,0 +1,18 @@
+Fast integer certificate for the equal-length total linear term, 3≤h≤1000
+7 December 2026
+
+Purpose. Use the centered interval reduction in bias.txt with b=0. Then C is empty and nL=m[T^{m−1}H_AA](0). For each coprime h>g≥2 it suffices to show that every centered interval of length k=2r+1<g has nonpositive sum of H_AA. The case g=2 vanishes identically by symmetry. There is no dependence on m or t in this check.
+
+Run g++ -std=c++17 -O3 linear.cpp -o linear followed by ./linear 3 1000. The full run is recorded in linear.log.
+
+Binomial recurrence. Set M=2^48 and S=2^30. For p=d/g, 1≤d<g/2, write n0=h−2 and q=floor(hd/g). Scale the mass of Bin(n0,p) at the mode floor((n0+1)p) to M. Going outwards from this mode, the ratio of each next mass to its predecessor is at most one, by the usual binomial ratio. The ratios are k(g−d)/((n0−k+1)d) on stepping from k to k−1, and (n0−k)d/((k+1)(g−d)) on stepping from k to k+1. The program floors every new entry and interprets the remainder in a direction as all zero after the first computed zero. Each error is bounded by the distance from the mode, in particular by h, by induction. Total absolute error is at most h².
+
+Let hi and lo sum these masses for k≥q and k<q respectively. Their ratios (hi−lo)/(hi+lo) with exact and computed masses differ by at most 2h²/M. Indeed the numerators and denominators differ by at most h², both denominators are at least M and each absolute numerator is at most its corresponding denominator. The computed ratio is scaled by S and truncated toward zero. Thus the integer slope differs from S s_d by at most e=1+ceil(2h²S/M). Use antisymmetry for g−d and set the midpoint to zero when present.
+
+Circular summation. From these slopes the program forms the suffix sum R of bias.txt and the centered integer vector f=gR−sum(R). It approximates g S F with error at most 2g²e per entry. If u=h^{-1} mod g, the operator B_u f(z)=Σ_{i=0}^{h−1}f(z+iu) can be evaluated on the cycle by the sliding update
+  B_u f(z+u)=B_u f(z)+f(z+hu)−f(z).
+The program computes c=B_{−u}B_u f−hf. This is the off-diagonal double sum approximating g S H_AA with entrywise error at most 2g²e h(h−1). Both computed and exact sums over the whole cycle vanish. Therefore the sum on a centered interval of length k has error at most 2g²e h(h−1) min(k,g−k). The code compares its negative to this bound, aborting on any failed test. For g>2 the true error is strictly less than this conservative integer allowance.
+
+Overflow bounds. In the stated range, h,g≤1000. Products in the binomial ratios are at most 10^6 before multiplication by a mass no larger than M. The two sums of masses are each at most 1000M. Products before division use signed 128-bit arithmetic. Suffix sums are at most gS/2 in absolute value by antisymmetry, so |f|≤g²S and the first sliding sum including intermediate additions is bounded by (h+2)g²S<2^61. The second sum and interval accumulators all use signed 128-bit integers, even the crude bound 4g³h²S<2^83 suffices. The 64-bit error numerator 2h²S+M−1 is below 2^52. Assertions restrict the accepted input range and are required at compile time.
+
+Combining this with equal.txt and the tangent certificate in nonlinear.txt proves the conjectured sign at every n divisible by h in this certified gap range. The aggregate linear sign follows from this integer certificate alone.

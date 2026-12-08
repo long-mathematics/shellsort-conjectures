@@ -1,0 +1,47 @@
+An unconditional binomial tangent and a sufficient spectral condition for the nonlinear JK remainder
+7 December 2026
+
+Fix h>g≥2 coprime, 1≤d≤g/2, p=d/g, N=h−1, q=floor(hp) and α=hp−q. Put B(z)=E|Bin(N,z)−q|. All summands in independent Bernoulli sums below are independent.
+
+Tangent theorem. Suppose 0≤f≤min(1, α+1/2), x=(hp−2f)/(h−2) lies in [0,1], and require f=p when p=1/2. Then
+  E|Bin(N−1,x)+Bernoulli(f)−q| ≤ B(p)+(p−f)B'(p)/N.               (T)
+There is no sign assumption on B'(p).
+
+Proof. The case p=f is immediate, so suppose p<1/2 and h≥4. The left side equals B(x)+(f−x)B'(x)/N. Since f−x=−(N+1)(x−p)/2, Taylor's formula reduces (T) exactly to
+  ∫_0^1 (s−(N−1)/(2N)) w(s) ds ≥ 0,
+where w(s)=W(p+s(x−p)), W(z)=z^{q−1}(1−z)^{h−q−2}, by differentiating B twice. Thus the mean under w should be at least 1/2−1/(2N).
+
+If x>p, put y=hp/(h−2), so x≤y≤h/(2(h−1)), using p≤1/2−1/(2g) and g≤h−1. The negative log derivative of W increases, and
+  −w'(s)/w(s) ≤ (y−p) max(0, (1−q+(h−3)y)/(y(1−y)))
+              ≤ 2(2−y)/(h(1−y)) ≤ 6/N.
+Indeed q≥hp−1 and N≥3. If the negative log derivative is negative along the entire segment the displayed positive upper bound is immediate. Hence the weight relative to exp(−6s/N) is increasing. Its mean is at least that of this exponential, by the nonnegative covariance of increasing functions. For λ>0 the exponential mean on [0,1] is 1/2+1/λ−coth(λ/2)/2≥1/2−λ/12. The last inequality follows from coth z≤1/z+z/3 for z>0 by expanding (1+z²/3)sinh z−z cosh z, whose coefficients are nonnegative.
+
+Now suppose x<p. For q=1 the weight increases, which suffices. Otherwise x>0, since hp=q+α>2. Put c=(x+p)/2, u=(p−x)/2, r=u/c, J=q−1 and K=h−q−2. Then
+  J≤Nc+u−1/2,   Nu≤1−c,   c(1+r)+cr/(2(1−c))≤1/2,
+  1−c≥3r/2−cr²,   0<r≤2/3.                                    (1)
+The first two follow by writing f=c+Nu and using f≤α+1/2, f≤1. The third uses p=c+u≤1/2−1/(2N) and u/(1−c)≤1/N. The fourth follows by combining the first two with J≥1. Since r<1, the fourth gives r≤2/3.
+
+For 0≤v≤u, the maximum of log W(c+v)−log W(c−v) occurs at one of the endpoints. Indeed its derivative is 2Jc/(c²−v²)−2K(1−c)/((1−c)²−v²), whose sign can change only from negative to positive since c≤1/2. We show
+  (1/2) log(W(p)/W(x)) = J atanh r − K atanh(u/(1−c)) ≤ 1/N.     (2)
+Use atanh r ≤ r+r³(1−2r²/5)/(3(1−r²)), by the power series, and atanh z≥z for z≥0. The left side in (2) is at most
+  u/[c(1−c)] · [2c+u−1/2 + J(1−c)r²(1−2r²/5)/(3(1−r²))].
+Indeed J+K=h−3 and J≤Nc+u−1/2. The bracket is at most c provided
+  3(1/2−c−cr)(1−r²) ≥ ((1−c)r+cr³−r²/2)(1−c)(1−2r²/5).          (3)
+This uses Jr²≤(1−c)r+cr³−r²/2, from (1). It then gives (2) by u/(1−c)≤1/N.
+
+Here are elementary details of the compact polynomial check (3). If c≥1/3, (1) implies r≤2/7 since c(1+r)+cr/(2(1−c)) increases in both variables. The left side, divided by r, is at least 3c(1−r²)/(2(1−c))≥(3/4)(1−4/49). The right side divided by r is at most (1−c)²≤4/9, as cr≤1/2. For 0≤c≤1/3, 0≤r≤2/3, the accompanying rational interval checker beta_cert.py proves (3) using only the last two inequality constraints of (1) before the bound on r. It recursively splits rectangles into four congruent subrectangles, eliminating 65 infeasible boxes and proving (3) on the remaining 71 boxes by substituting lower or upper endpoints into individual factors. No floating-point estimates are used.
+
+It follows that w(s)/w(1−s)≤exp(2/N) for 0≤s≤1/2. Thus
+  w(s)−w(1−s) ≤ tanh(1/N)(w(s)+w(1−s)) ≤ (w(s)+w(1−s))/N.
+Multiplying by 1/2−s and integrating proves the desired mean inequality. This proves (T).
+
+Application and remaining obstruction. Consider the unmarked count Q for one fair choice of the paired directions, after complementing the longer direction. Average over the marked site and its own smaller-key count, at a fixed key value t. Set f=hp−E Q. The quantity f≤α+1/2 follows directly. In fact, restore a fresh copy of the marked column. For either fixed arc, the complete marginal population is at least q by the shared-binomial coupling of the two column lengths and the telescoping initial arc count. In the average over the two arcs, the restored column belongs with probability at most 1/2 since the arcs are disjoint. For p=1/2 one has f=p by complement symmetry.
+
+It would therefore suffice to show the following property of this paired law:
+  Q is Poisson-binomial with parameters z_1,...,z_N and
+  min_i z_i ≤ hp−E Q ≤ max_i z_i.                                (S)
+Indeed (S) implies 0≤f≤1, x∈[0,1]. Average the two extreme probabilities toward one another until one equals f, and equalize the other N−1 parameters to x. Each operation increases the expectation of a convex test function by its nonnegative second difference. Applying (T) yields exactly the nonpositive nonlinear remainder, E|Q−q|−B(p)−(E Q−Np)B'(p)/N≤0. The aggregate linear term is separately certified for h≤100 in bias.txt and for equal lengths through h=1000 in linear.txt.
+
+Bracketing f by the second-smallest and second-largest parameters of the full h-variable law may fail. The companion equal.txt proves (S) when h divides n. The general unequal-length case remains unproved. Statement (T) itself is unconditional.
+
+Exact obstruction to the stronger full-law test. Take h=5, g=4, n=10, d=1 and t=1/10. The complete law is a cycle of all four phases and one independently averaged singleton, so its Bernoulli parameters are 0, 1/100, 9/50, 1/4, 81/100 in increasing order. Yet f=207/500>1/4, as computed by summing over all 20 pairs of marked column and translated arc in obstruction.py. Thus simple interlacing with the complete law does not imply (S) via its inner parameter range. This does not disprove (S).
