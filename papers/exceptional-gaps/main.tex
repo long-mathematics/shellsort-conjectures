@@ -1,0 +1,277 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{163D60}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\hypersetup{pdftitle={Sharp Coefficients for Shellsort with Exceptional Gaps},
+  pdfauthor={Christopher D. Long},
+  pdfkeywords={Shellsort, restricted gaps, average complexity, stochastic order}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{\vspace{-1.2cm}Sharp Coefficients for Shellsort\\with Exceptional Gaps}
+\author{Christopher D. Long}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Shellsort with an eventually periodic set of permitted gaps, suppose the
+period and the allowed residues have greatest common divisor $d>1$.
+Only finitely many permitted gaps fail to be multiples of $d$. Yu gave an
+attainable leading coefficient for each choice of these exceptional gaps.
+We prove a matching lower bound for every table making that choice, even when
+the exceptions occur among the other passes and the preceding chains are far
+from sorted. The proof uses stochastic ordering of the output at successive
+positions of a chain. A separate comparison count shows that the remainder
+after the leading term of order $n^{3/2}$ has order $n\log n$.
+\end{abstract}
+
+\section{The coefficient problem}
+
+We study Shellsort~\cite{shell} in the model of Yu~\cite{yu}. A table consists of decreasing positive
+gaps below $n$, with no repeats and final gap $1$. Each pass $S_h$ sorts the positions in each
+residue class modulo $h$ by straight insertion. The input is a uniform random
+permutation of $n$ distinct keys. A table can depend on $n$ and is fixed before
+the input is drawn. We count all key comparisons, including failed tests that
+stop an insertion.
+
+Fix a set $\A\subseteq\{2,3,\ldots\}$ of permitted nonfinal gaps. Above a
+fixed cutoff, membership is determined by a nonempty set $R$ of residues
+modulo $q$. Throughout, assume
+\[
+ d=\gcd\bigl(\{q\}\cup R\bigr)>1,
+ \qquad B=\{h\in\A:d\nmid h\}.
+\]
+The set $B$ of exceptions is finite. Write $m_n(\A)$ for the minimum expected
+cost among legal tables. Yu~\cite[Theorem~1.1 and Corollary~5.2]{yu}
+determined its order and the leading coefficient in several cases, including
+$d=2$ and nested divisor exceptions. For arbitrary exceptions, Yu constructed
+tables with a specified leading coefficient and asked whether minimizing it
+gives the true optimum~\cite[(5.1) and Section~6]{yu}. We answer this question
+affirmatively.
+
+Form $H=(h_1,\ldots,h_t)$ by listing any subset of $B$ in decreasing order
+and appending $1$. The empty subset gives $H=(1)$. For a table, its
+\emph{exception list} is the result of deleting all multiples of $d$. Thus
+$H$ records the exceptions and the compulsory final pass, even if they do
+not form a suffix. Put $D_0=d$ and $D_j=\gcd(D_{j-1},h_j)$. Yu's coefficient is
+\begin{equation}\label{eq:coefficient}
+ c(H)=\frac{\sqrt{\pi}}8\sum_{j=1}^t
+ \frac{D_{j-1}-D_j}{h_j\sqrt{D_{j-1}}},\qquad
+ c_*=\min_H c(H).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $m_n(\A,H)$ be the minimum expected cost among tables with exception
+list $H$. For all sufficiently large $n$, uniformly over these lists,
+\begin{equation}\label{eq:bounds}
+ \log_2(n!)-O_{\A}(n)
+ \ \le\ m_n(\A,H)-c(H)n^{3/2}
+ \ \le\ O_{\A}(n\log n).
+\end{equation}
+Consequently $m_n(\A)=c_* n^{3/2}+\Theta_{\A}(n\log n)$, and for all
+sufficiently large $n$ every exact minimizer has $c(H)=c_*$.
+\end{theorem}
+
+The upper bound is Yu's construction~\cite[Section~5, pp.~11--12]{yu}.
+It places a prefix of multiples of $d$ before the chosen suffix $H$.
+The difficulty in the converse is that a general table may leave substantial
+disorder inside a residue class before a pass that decreases $D_j$.
+Yu's transfer estimate~\cite[Lemma~5.1]{yu} controls the error in terms of
+the largest local displacement. We obtain a one-sided estimate in expectation
+that is uniform in this displacement. We also retain enough of the cost inside
+classes to bound the remainder in~\eqref{eq:bounds}.
+
+\section{Comparing residue classes}
+
+Number positions from zero. Use independent uniform keys in $(0,1)$, writing
+$X$ for this input array. Replacing the keys by their ranks preserves the
+comparisons and gives a uniform permutation. Independence between classes
+below refers to the original continuous-key model.
+
+\begin{lemma}\label{lem:order}
+Apply any fixed sequence of gap passes to $m$ independent, identically
+distributed continuous keys. If the output is $Z$, then
+$\Pr(Z_j>u)\le\Pr(Z_{j+1}>u)$ for every $u$ and $0\le j<m-1$.
+\end{lemma}
+\begin{proof}
+We adapt the padding argument in Poonen's proof of order preservation
+\cite[Propositions~1--2]{poonen} to two overlapping random inputs.
+Take independent keys $U_0,\ldots,U_m$ with the given law and run the same
+passes on the two arrays
+\[
+ (U_0,\ldots,U_{m-1},+\infty),\qquad
+ (-\infty,U_1,\ldots,U_m).
+\]
+The first dominates the second coordinatewise. Each pass preserves this
+inequality because every order statistic is nondecreasing in every input.
+The sentinels remain at the two ends. Deleting the sentinel in either array
+therefore gives the corresponding length-$m$ run, with residue classes
+relabelled by a shift in the second array. At common position $j+1$ the first
+output has the law of $Z_{j+1}$ and the second has the law of $Z_j$.
+\end{proof}
+
+Write $I_h(z)$ for the number of pairs $i<j$ with $z_i>z_j$ and
+$h\mid j-i$. The $h$-pass costs between $I_h(z)$ and $I_h(z)+n$
+comparisons. Indeed each successful shift accounts for one inversion
+within a chain, and each insertion makes at most one further test.
+
+\begin{proposition}\label{prop:transfer}
+Let $Z=PX$ for a fixed, possibly empty prefix $P$ whose gaps are all
+multiples of $D$. For $h\ge1$ put $e=\gcd(D,h)$, $b=h/e$ and
+$L=Db=\lcm(D,h)$. Then
+\begin{equation}\label{eq:transfer}
+ \E I_h(Z)\ \ge\ \E I_L(Z)+\frac1b\E I_e(S_D X)-n(D/e-1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The prefix preserves each class modulo $D$. On each class it acts by the
+sequence of gaps divided by $D$, with oversized gaps acting trivially. The
+outputs in distinct classes are independent. Within a class the marginals
+are stochastically ordered by Lemma~\ref{lem:order}.
+
+Let $T(z)=I_e(z)-I_D(z)$ count the $e$-inversions between distinct
+$D$-classes. Fix a position $i$ and another $D$-class $s$ with
+$s\equiv i\pmod e$. List the positions in $s$ after $i$ as
+$j_1<\cdots<j_a$. The probabilities $p_k=\Pr(Z_i>Z_{j_k})$ are
+nonincreasing in $k$ by independence and stochastic order. If $a>0$, the
+condition $h\mid j_k-i$ selects one residue class of $k$ modulo $b$,
+since $j_k=j_1+(k-1)D$ and $\gcd(D/e,b)=1$.
+
+For any residue $r$ modulo $b$,
+\[
+ \left|\sum_{\substack{1\le k\le a\\ k\equiv r\pmod b}}p_k
+       -\frac1b\sum_{k=1}^a p_k\right|\le1.
+\]
+Indeed, on any initial segment of length $v$, the count of selected indices
+differs from $v/b$ by at most one. Integrate over the initial segments
+$\{k:p_k>u\}$ for $0\le u\le1$. The empty list contributes zero.
+There are $D/e-1$ other compatible classes for each $i$. Summing and
+observing that the within-class $h$-inversions are exactly the $L$-inversions
+gives
+\[
+ \left|\E I_h(Z)-\E I_L(Z)-\frac1b\E T(Z)\right|\le n(D/e-1).
+\]
+
+Finally, sorting each $D$-class can only decrease $T$. When inverted keys
+$x>y$ in one class are exchanged, an intervening key in another compatible
+class removes two cross inversions if its value is between $y$ and $x$.
+Otherwise its contribution is unchanged. Keys outside the interval have
+unchanged total contribution. Since $S_D Z=S_D X$ and a $D$-sorted array
+has no $D$-inversions, $T(Z)\ge T(S_D Z)=I_e(S_D X)$. This proves
+\eqref{eq:transfer}.
+\end{proof}
+
+\section{Accounting for all passes}
+
+For fixed $a\ge2$ and an input $X_m$ of length $m$, the two-pass formula
+of Janson and Knuth~\cite[Theorem~2, (9.2)]{jk}, specialized to
+$(c,h,g)=(1,a,1)$, gives
+\[
+ \E I_1(S_a X_m)=\frac{\sqrt\pi(a-1)}{8\sqrt a}\,m^{3/2}+O_a(m).
+\]
+See also Yu~\cite[(5.2)]{yu} and the earlier analysis of Yao~\cite{yao}.
+For $a=1$ the count vanishes. In each of the $e$ residue classes,
+$S_D$ acts with gap $a=D/e$ and the relative ranks are uniform. Their
+lengths are $n/e+O(1)$. Thus for fixed $D,h$ as in Proposition~\ref{prop:transfer},
+\begin{equation}\label{eq:pass}
+ \frac1b\E I_e(S_D X)
+ =\frac eh\cdot e\cdot\frac{\sqrt\pi(D/e-1)}{8\sqrt{D/e}}
+    \left(\frac ne\right)^{3/2}+O_D(n)
+ =\frac{\sqrt\pi(D-e)}{8h\sqrt D}\,n^{3/2}+O_D(n).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take any table with exception list $H$. Before $h_j$, all earlier gaps
+are multiples of $D_{j-1}$, since this divisor divides $d$ and every
+earlier entry of $H$. At each strict decrease $D_{j-1}>D_j$, apply
+\eqref{eq:transfer} and~\eqref{eq:pass} with $D=D_{j-1}$ and $h=h_j$.
+The terms involving $I_e(S_D X)$, less the discrepancy errors, sum to
+at least $c(H)n^{3/2}-O_{\A}(n)$. The number of terms is bounded by
+$|B|+1$ and each $D$ divides $d$, so the error is uniform.
+
+At the first strict decrease, retain the additional term $\E I_L(Z)$
+in~\eqref{eq:transfer}. Such a decrease exists because $D_0=d>1$
+and $D_t=1$. Let $C_P$ be the number of comparisons in the entire prefix
+before this pass. No part of $C_P$ has entered the preceding sum.
+An auxiliary comparison sort runs $P$, insertion-sorts the $L$ classes,
+then merges them by repeatedly finding the least remaining head. The final
+two steps cost at most $I_L(Z)+n+(L-1)n$ comparisons. Here $L$ is bounded
+in terms of $\A$ because the first decreasing step uses a gap in
+$B\cup\{1\}$. Distinct input rankings need distinct leaves in the auxiliary
+sort's binary comparison tree, since the outcome path determines the
+permutation of the keys. For leaf depths $a_1,\ldots,a_{n!}$ the sum
+$\sum_i 2^{-a_i}$ is at most one, by splitting unit mass equally at each
+branch. Convexity gives mean depth at least $\log_2(n!)$. Hence
+\[
+ \E C_P+\E I_L(Z)\ge\log_2(n!)-O_{\A}(n).
+\]
+Adding proves the lower bound for every table with this list. The upper
+bound follows from Yu's fixed-suffix construction~\cite[(5.1)]{yu}.
+There are finitely many lists, so a coefficient strictly larger than $c_*$
+eventually loses to a minimizing one. Finally $\log_2(n!)=\Theta(n\log n)$.
+\end{proof}
+
+\section{An example with two exceptions}
+
+Allow all positive multiples of $6$ together with $14$ and $13$ as nonfinal
+gaps. The larger exception lowers the divisor from $6$ to $2$. Using the
+smaller one first lowers it directly to $1$. In units of~$\sqrt\pi/(8\sqrt6)$,
+formula~\eqref{eq:coefficient} gives the following costs.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Exception list $H$ & Divisors after the passes & $8\sqrt6\,c(H)/\sqrt\pi$ \\
+\midrule
+$(1)$       & $1$     & $5$ \\
+$(14,1)$    & $2,1$   & $2/7+\sqrt3$ \\
+$(13,1)$    & $1,1$   & $5/13$ \\
+$(14,13,1)$ & $2,1,1$ & $2/7+\sqrt3/13$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $\sqrt3>9/7$, the unique minimizing list is $(13,1)$. Every exact
+minimizer eventually omits $14$ and uses $13$. The theorem leaves open
+the coefficient of the $n\log n$ remainder, including whether that
+coefficient has a limit.
+
+\section*{Acknowledgment of AI assistance}
+OpenAI models were used extensively to develop the argument, draft the text,
+check the proof and verify references.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{jk}
+Svante Janson and Donald E. Knuth.
+\href{https://doi.org/10.1002/(SICI)1098-2418(199701/03)10:1/2\%3C125::AID-RSA6\%3E3.0.CO\%3B2-X}{Shellsort with three increments}.
+\emph{Random Structures \& Algorithms} \textbf{10} (1997), nos.~1--2,
+125--142. Numbering follows
+\href{https://arxiv.org/abs/cs/9608105v1}{arXiv:cs/9608105v1}.
+
+\bibitem{poonen}
+Bjorn Poonen.
+\href{https://math.mit.edu/~poonen/papers/shell.pdf}{The worst case in Shellsort and related algorithms}.
+\emph{Journal of Algorithms} \textbf{15} (1993), no.~1, 101--124.
+
+\bibitem{shell}
+D. L. Shell.
+\href{https://doi.org/10.1145/368370.368387}{A high-speed sorting procedure}.
+\emph{Communications of the ACM} \textbf{2} (1959), no.~7, 30--32.
+
+\bibitem{yao}
+Andrew Chi-Chih Yao.
+\href{https://doi.org/10.1016/0196-6774(80)90003-6}{An analysis of $(h,k,1)$-Shellsort}.
+\emph{Journal of Algorithms} \textbf{1} (1980), no.~1, 14--50.
+
+\bibitem{yu}
+Miaozhen Yu.
+\emph{Spectral Contraction for Shellsort with Restricted Gaps}.
+Preprint, \href{https://arxiv.org/abs/2612.04444v1}{arXiv:2612.04444v1}
+[cs.DS], submitted December 2, 2026.
+\end{thebibliography}
+\end{document}

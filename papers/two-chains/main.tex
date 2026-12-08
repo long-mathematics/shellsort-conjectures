@@ -1,0 +1,259 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{17385F}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\hypersetup{pdftitle={Nonattainment of the Optimal Two-Chain Shellsort Coefficient},
+  pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Nonattainment of the Optimal Two-Chain\\ Shellsort Coefficient}
+\author{Christopher D. Long}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pang Wei expressed the optimal leading coefficient for Shellsort on a uniform
+interleaving of two sorted chains as an infimum over finite blocks of odd gaps.
+We prove that every such block admits a strict improvement. Repetition preserves
+the coefficient and amplifies the difference between the endpoint cost and the
+mean cost. Depending on the sign of this difference, removing or adding the
+two outermost residues lowers the coefficient. We also give a four-gap block
+with coefficient approximately \(0.47412879\) for natural logarithms.
+\end{abstract}
+
+\section{The finite-block problem}
+
+Consider Shellsort \cite{shell} on \(n=2m\) distinct keys, uniformly distributed
+over the permutations increasing separately in the even and odd positions.
+A table of strictly decreasing positive gaps below \(n\), ending in \(1\), is
+chosen before the input is drawn. Each pass insertion-sorts the positions in
+each residue class modulo its gap. Let \(U_{2,m}\) be the minimum expected total
+number of key comparisons, including stopping comparisons, starting from this
+partially sorted input. The first gap can exceed two and there is no divisibility
+condition on successive gaps.
+
+Following Pang Wei \cite[\S7.1]{wei}, an \emph{odd block} consists of an odd
+integer \(B\ge3\) and a list \(H=(h_1,\ldots,h_p)\) of odd integers with
+\(B>h_1>\cdots>h_p=1\). For odd \(s\ge1\) put
+\[
+ \I_s=\{-(s-1)/2,\ldots,(s-1)/2\},
+ \qquad \rem_s(d)\in\I_s,\quad \rem_s(d)\equiv d\pmod{s}.
+\]
+For any \(d\in\Z\), start at \(d_0=d\) and set
+\[
+ b_j=\left\lfloor\frac{d_{j-1}+(h_j-1)/2}{h_j}\right\rfloor,\qquad
+ d_j=d_{j-1}-b_j h_j=\rem_{h_j}(d_{j-1})
+ \quad (1\le j\le p).
+\]
+Write
+\[
+ f_H(d)=\frac12\sum_{j=1}^p\abs{b_j},\qquad
+ \mu(B,H)=\frac1B\sum_{d\in\I_B}f_H(d),\qquad
+ R(B,H)=\frac{p+\mu(B,H)}{2\log B}.
+\]
+All logarithms are natural. The factor \(1/2\) in \(f_H\) accounts for the two
+keys involved in each shift \cite[proof of Theorem~7.3]{wei}.
+
+Pang Wei's Theorem~7.5 \cite[pp.~16--18]{wei} gives
+\begin{equation}\label{eq:gamma}
+ \lim_{m\to\infty}\frac{U_{2,m}}{n\log m}
+ =\gamma,\qquad \gamma=\inf_{(B,H)}R(B,H).
+\end{equation}
+The question immediately following that theorem asks whether some finite
+block attains the infimum. The following result answers this in the negative.
+
+\begin{theorem}\label{thm:main}
+For every odd block \((B,H)\) there is an odd block \((B',G)\) such that
+\(R(B',G)<R(B,H)\). In fact, for every sufficiently large integer \(k\) one
+can choose \(B'\) from \(\{B^k-2,B^k+2\}\) with
+\[
+ G=(B^{k-1}H,B^{k-2}H,\ldots,BH,H).
+\]
+Here \(tH\) multiplies each entry of \(H\) by \(t\), and the lists are concatenated.
+\end{theorem}
+
+Only the interpretation of \(\gamma\) as a sorting cost uses the limit
+in \eqref{eq:gamma}. The strict improvement is a finite statement.
+It leaves open the exact value of \(\gamma\) and allows the choice of block
+to vary with the input size.
+
+\section{Two estimates for the cost}
+
+\begin{lemma}\label{lem:end}
+The function \(f_H\) is even and
+\(\abs{f_H(d+1)-f_H(d)}=1/2\) for every integer \(d\).
+\end{lemma}
+\begin{proof}
+Negating the initial value negates each quotient and residue. For adjacent
+initial values, consider the first step with unequal quotients. Such a step
+exists since both final residues are zero. The incoming values still differ
+by one, so the quotients at that step are consecutive integers and the
+residues are opposite endpoints of the centered interval. This includes
+gap \(1\), when both residues are zero. By symmetry the remaining costs
+agree. The absolute values of the two consecutive quotients differ by one.
+\end{proof}
+
+\begin{lemma}\label{lem:size}
+Every odd block satisfies
+\(\log B<\mu(B,H)+2p\). In particular \(R(B,H)>1/4\).
+\end{lemma}
+\begin{proof}
+We use an exponential weight on integer displacements, as in the entropy
+argument of \cite[Corollary~7.2]{wei}. The \(B\) vectors of quotients obtained
+from \(\I_B\) are distinct since \(d=\sum_j b_jh_j\). By convexity,
+\[
+ B\exp(-\mu(B,H))\le \sum_{d\in\I_B}\exp(-f_H(d))
+ \le\left(\sum_{u\in\Z}\exp(-\abs{u}/2)\right)^p
+ =\left(1+\frac{2}{\sqrt e-1}\right)^p<e^{2p}.
+\]
+Indeed \(e>9/4\), so the base on the left of the last inequality is less
+than \(5<e^2\). Take logarithms and use \(\mu(B,H)\ge0\).
+\end{proof}
+
+\section{Repetition and the two endpoint changes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put \(L=B^k\) and form \(G\) as in the statement. Its entries decrease
+strictly even at a boundary between lists, since \(h_1<B\). We first
+evaluate its cost exactly. The centered scaling identity in the proof of
+\cite[Theorem~7.5]{wei} gives, for odd \(t,h\ge1\), \(u\in\Z\) and \(v\in\I_t\),
+\[
+ \rem_{th}(tu+v)=t\rem_h(u)+v.
+\]
+The right side is congruent to \(tu+v\) modulo \(th\) and has absolute value
+at most \(t(h-1)/2+(t-1)/2=(th-1)/2\). Thus the quotient at gap \(th\)
+is exactly the quotient for \(u\) at gap \(h\).
+
+We next compute the average cost and the endpoint cost of the repeated
+block. Each \(d\in\I_L\) has a unique expansion \(d=\sum_{i=0}^{k-1}B^ia_i\) with
+\(a_i\in\I_B\). Indeed, these sums lie in \(\I_L\), reduction modulo \(B\)
+recovers the lowest digit, and there are \(L\) choices. At level \(i\) the
+lower digits give an element of \(\I_{B^i}\). The scaling identity shows
+that \(B^iH\) processes \(a_i\) with those lower digits unchanged. Each
+list ends by reducing its digit to zero. Consequently
+\[
+ f_G(d)=\sum_{i=0}^{k-1} f_H(a_i).
+\]
+Set \(\mu=\mu(B,H)\) and \(F=f_H((B-1)/2)\). Averaging over digit vectors,
+then using the all-maximal digit vector at the right endpoint, gives
+\[
+ \mu(L,G)=k\mu,\qquad f_G((L-1)/2)=kF.
+\]
+In particular \(R(L,G)=R(B,H)\). For the two changes below, compare
+numerators against \(c\) times logarithms, where
+\[
+ c=2R(B,H)=\frac{p+\mu}{\log B}>\frac12,\qquad kp+k\mu=c\log L.
+\]
+
+\emph{Case \(F>\mu\).}
+Change \(L\) to \(L-2\). This is legal for \(k\ge2\), since
+\(L-B^{k-1}h_1\ge 2B^{k-1}>2\).
+The two deleted terms each cost \(kF\). Hence
+\[
+ k p+\mu(L-2,G)=c\log L-\frac{2k(F-\mu)}{L-2}.
+\]
+For \(k(F-\mu)>c\) the subtracted quantity exceeds
+\(c\log(L/(L-2))\), since \(\log(1+x)\le x\) for \(x\ge0\).
+Thus the new numerator is strictly below \(c\log(L-2)\).
+
+\emph{Case \(F\le\mu\).}
+Change \(L\) to \(L+2\). By Lemma~\ref{lem:end} each new endpoint costs at
+most \(kF+1/2\), giving
+\[
+ kp+\mu(L+2,G)
+ \le c\log L+\frac{2k(F-\mu)+1}{L+2}
+ \le c\log L+\frac{1}{L+2}.
+\]
+Since \(\log(1+2/L)\ge 2/(L+2)\) and \(c>1/2\), this is strictly below
+\(c\log(L+2)\). This also covers exact equality of \(F\) and \(\mu\).
+\end{proof}
+
+\section{A four-gap upper bound}
+
+Take \(B=3287\) and \(H=(503,59,7,1)\). For each gap, sum the absolute
+quotients over starting values \(d=1,\ldots,1643\). The resulting totals are
+\[
+ 2667,\quad 3355,\quad 3345,\quad 2725.
+\]
+These sums can be checked without enumerating all 1643 starting values.
+The magnitudes of both the quotient and the remainder depend only on the
+input magnitude. Record nonzero magnitudes with their multiplicities.
+Write \([M]\) for one copy of each positive integer through \(M\), with
+\([0]\) empty.
+At gap \(h\), write \(M=qh+r\) with \(0\le r\le (h-1)/2\) in the cases below.
+For \(u=(h-1)/2\), one copy of \([M]\) gives \(2q\) copies of \([u]\)
+and one of \([r]\) as outgoing magnitudes. Its quotient sum is
+\[
+ hq(q-1)/2+q(u+1+r).
+\]
+Indeed the \(q\) full periods each contain two copies of every nonzero
+magnitude. In period \(i\), starting at \(ih+1\), the quotients are \(i\)
+on \(u\) entries and \(i+1\) on the other \(u+1\). The final \(r\) quotients
+are \(q\). For example, \(1643=3\cdot503+134\), so the first
+pass leaves six copies of \([251]\) and one copy of \([134]\).
+The table records the inputs and totals for all four passes.
+\[
+\begin{array}{rlr}
+\toprule
+ h & \text{Incoming magnitudes with multiplicity} & \text{Absolute quotient sum}\\
+\midrule
+ 503 & [1643] & 2667\\
+ 59 & 6[251]+[134] & 3355\\
+ 7 & 52[29]+6[15]+[16] & 3345\\
+ 1 & 444[3]+58[1]+[2] & 2725\\
+\bottomrule
+\end{array}
+\]
+Evenness cancels the factor \(1/2\) in \(f_H\) when summing over both
+signs, so \(\mu(B,H)=12092/3287\). By Theorem~\ref{thm:main},
+\[
+ \gamma<\frac{25240}{6574\log 3287}
+ <\frac{1094}{387\log387},
+\]
+improving the block from \cite[Corollary~7.4]{wei}. The middle quantity is
+approximately \(0.47412879\). The second inequality follows by integer
+arithmetic from \(387^{53}<3287^{39}\) and
+\(53\cdot6574\cdot1094>39\cdot25240\cdot387\).
+
+\begin{corollary}
+If \(R(B_i,H_i)\to\gamma\), then \(B_i\to\infty\) and the number \(p_i\)
+of gaps in \(H_i\) is \(\Theta(\log B_i)\).
+\end{corollary}
+\begin{proof}
+Bounded radices allow only finitely many blocks, all strictly above
+\(\gamma\). By Lemma~\ref{lem:size}, writing \(R_i=R(B_i,H_i)\),
+\[
+ (1-2R_i)\log B_i<p_i\le 2R_i\log B_i.
+\]
+The upper bound for \(\gamma\) is strictly below \(1/2\), as is seen for
+example from \(3287>(11/4)^8>e^8\) and \(25240<8\cdot3287\).
+\end{proof}
+
+\section*{Acknowledgment of AI assistance}
+OpenAI models were used extensively to develop the arguments, draft the
+manuscript, check the proofs and references, and verify the arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{shell}
+D.~L. Shell.
+A high-speed sorting procedure.
+\emph{Communications of the ACM} \textbf{2} (7), 30--32, 1959.
+\href{https://doi.org/10.1145/368370.368387}{doi:10.1145/368370.368387}.
+
+\bibitem{wei}
+Pang Wei.
+\emph{Shellsort on Random Interleavings of Sorted Chains Optimal Divisibility
+Tables and Unrestricted Bounds}.
+\href{https://arxiv.org/abs/2611.40195v1}{arXiv:2611.40195v1}, November 30, 2026.
+\end{thebibliography}
+\end{document}

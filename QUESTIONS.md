@@ -18,7 +18,7 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 ### 4. What is the optimal mean for each pass budget?
 
-**Partial.** Four passes are the next test for our three-pass methods. Let $r=\min(p,\lceil\log n\rceil)\ge2$. The [route entropy argument](directions/mean.txt) gives a proposed lower bound $\Omega(nr\cdot n^{1/(r-1/2)})$. For four passes this is $\Omega(n^{9/7})$. A three-pass table remains eligible for a budget of four, giving $O(n^{3/2})$ from the [three-pass draft](notes/three.tex). The [recent pass tradeoff](https://arxiv.org/abs/2612.04763v1) is important for larger budgets. For four passes the remaining counters share an intermediate state, so an independence assumption at that step would need proof.
+**Partial.** Four passes are the next test for our three-pass methods. Let $r=\min(p,\lceil\log n\rceil)\ge2$. The [route entropy argument](directions/mean.txt) gives a proposed lower bound $\Omega(nr\cdot n^{1/(r-1/2)})$. For four passes this is $\Omega(n^{9/7})$. A three-pass table remains eligible for a budget of four, giving $O(n^{3/2})$ from the [three-pass paper](papers/three-pass/three-pass.pdf). The [recent pass tradeoff](https://arxiv.org/abs/2612.04763v1) is important for larger budgets. For four passes the remaining counters share an intermediate state, so an independence assumption at that step would need proof.
 
 ### 5. Does the optimal mean divided by n log₂ n converge, and can it approach 1?
 
@@ -54,11 +54,11 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 ### 12. For two interleaved sorted chains, is the optimum attained by a finite block?
 
-**Proposed negative answer to attainment.** In the odd-block formulation of [Pang Wei, Theorem 7.5](https://arxiv.org/pdf/2611.40195v1), repeat any block and change its odd radix by two. The [proof](notes/nonattainment.tex) shows that one choice strictly improves the ratio. A [second audit](audit/second/two/audit.txt) checked both branches and reconstructed the witness by insertion on an explicit array. The [integer witness](directions/check_block.py) gives $\gamma<25240/(6574\log 3287)$, approximately 0.474129 with natural logarithms. The exact infimum is still unknown here. This is a different input law from questions 2–6.
+**Proposed negative answer to attainment.** In the odd-block formulation of [Pang Wei, Theorem 7.5](https://arxiv.org/pdf/2611.40195v1), repeat any block and change its odd radix by two. The [proof](papers/two-chains/two-chains.pdf) shows that one choice strictly improves the ratio. A [second audit](audit/second/two/audit.txt) checked both branches and reconstructed the witness by insertion on an explicit array. The [integer witness](directions/check_block.py) gives $\gamma<25240/(6574\log 3287)$, approximately 0.474129 with natural logarithms. The exact infimum is still unknown here. This is a different input law from questions 2–6.
 
 ### 13. How do periodic gap catalogues change construction and truncation?
 
-**Partial.** For primitive periodic tails our [concentration](notes/infinite.tex) and [deterministic selection](directions/construction.txt) arguments apply. Combining [Yu’s menus](https://arxiv.org/pdf/2612.04444v1) with Pang’s support extraction gives a subexponential deterministic construction. Polynomial-time uniform selection and a truncation guarantee for every length remain open. For nonprimitive tails our [earlier draft](notes/yu.tex) addresses the separate mixed-exception coefficient.
+**Partial.** For primitive periodic tails our [concentration](notes/infinite.tex) and [deterministic selection](directions/construction.txt) arguments apply. Combining [Yu’s menus](https://arxiv.org/pdf/2612.04444v1) with Pang’s support extraction gives a subexponential deterministic construction. Polynomial-time uniform selection and a truncation guarantee for every length remain open. For nonprimitive tails our [standalone paper](papers/exceptional-gaps/exceptional-gaps.pdf) gives a proposed sharp coefficient for arbitrary finite exceptions.
 
 ### 14. Is the limiting three-pass deficit positive for every fixed coprime pair with both gaps greater than one?
 

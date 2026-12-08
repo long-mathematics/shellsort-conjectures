@@ -1,5 +1,7 @@
 # Shellsort conjectures
 
+[Three standalone preprints, source archives and audits](papers/README.md) · [Two sorted chains](papers/two-chains/two-chains.pdf) · [Exceptional gaps](papers/exceptional-gaps/exceptional-gaps.pdf) · [Optimal three-pass mean](papers/three-pass/three-pass.pdf)
+
 [Decreasing gaps](reports/decreasing-gaps.pdf) · [Increasing gaps](reports/increasing-gaps.pdf) · [Report guide](reports/README.md) · [Fifteen research questions](QUESTIONS.md) · [Literature](LITERATURE.md) · [Reproduction instructions](REPRODUCE.txt)
 
 Our proposed computer-assisted proof of the second Janson–Knuth conjecture covers **both orders of every coprime gap pair**, including unequal column lengths. It also gives the equality cases and a positive limiting deficit for fixed nonunit gaps.
@@ -16,7 +18,7 @@ $$
 
 [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) ask two questions about the difference $D_n=n\psi(h,g)-\mathbb{E} I_3$.
 
-* **Size of the error.** For $n>h>g>1$ the [original argument](notes/three.tex) gives $|D_n|=O(g^3h^{3/2})$. A common random shift evaluates a sum of marginal expectations. Independent columns then give the variance bound. The [audit](audit/) found no substantive defect.
+* **Size of the error.** For every positive coprime pair in either order, [Theorem 2 of the standalone paper](papers/three-pass/three-pass.pdf) gives $|D_n|=O(g^3h^{3/2})$. A common random shift evaluates a sum of marginal expectations. Independent columns then give the variance bound. The [audit](audit/) found no substantive defect.
 * **Sign of the error.** For coprime $h,g>1$ the [decreasing](reports/decreasing-gaps.pdf) and [increasing](reports/increasing-gaps.pdf) arguments give $D_n\ge0$ for every $n\ge1$, with equality exactly at $(n,h,g)=(2,3,2)$. A unit gap always gives equality.
 
 ### How the decreasing-gap argument works
@@ -50,11 +52,12 @@ The [companion paper](reports/increasing-gaps.pdf) treats the order $g>h$. Secti
 
 For fixed coprime gaps $h,g>1$, the [finite equation](notes/fixed.tex) gives a rational limit for $D_n$ with error $O_{h,g}(1/n)$. [Section 9 for decreasing gaps](reports/decreasing-gaps.pdf) and [Section 8 for increasing gaps](reports/increasing-gaps.pdf) give strict positivity in both orders.
 
-The [leading cost](notes/full.tex) and [separation argument](notes/separation.tex) concern optimization over all decreasing triples. The approximate constant 0.60827 is numerical. The [400-cell certificate](checks/certify.py) addresses coprimality. Older reports record the state of the research when written.
+The [leading cost](notes/full.tex) and [separation argument](notes/separation.tex) concern optimization over all decreasing triples. The approximate constant 0.60827 is numerical. Section 7 of the [standalone paper](papers/three-pass/three-pass.pdf) proves eventual coprimality with three elementary bounds and a polynomial inequality. The [400-cell certificate](checks/certify.py) is an alternative check. Older reports record the state of the research when written.
 
 ## Further results and open problems
 
-* [Two interleaved sorted chains](notes/nonattainment.tex) gives a proposed proof that every finite odd block can be improved. The [second audit](audit/second/two/audit.txt) checked both perturbation cases and [reproduced the witness](audit/second/two/independent_two.log) by direct insertion passes. The exact infimum remains unknown here.
+* [Exceptional gaps](papers/exceptional-gaps/exceptional-gaps.pdf) gives a matching lower bound for Yu’s coefficient for every fixed exception list.
+* [Two interleaved sorted chains](papers/two-chains/two-chains.pdf) gives a proposed proof that every finite odd block can be improved. The [second audit](audit/second/two/audit.txt) checked both perturbation cases and [reproduced the witness](audit/second/two/independent_two.log) by direct insertion passes. The exact infimum remains unknown here.
 * [One infinite sequence](notes/infinite.tex) gives optimal mean order at a density-one set of lengths under Yu’s spectral theorem. [Deterministic selection](directions/construction.txt) covers several explicitly supplied input laws.
 * [Average comparisons](directions/mean.txt), [worst cases and Tokuda gaps](directions/worst.txt), and [practical gap choices](directions/practical.txt) record additional attempts. See the [second audit](audit/second/) for checks and limitations. The [Hibbard note](directions/hibbard.txt) gives a partial mean bound using Pang’s lemmas.
 * The [paired experiment](experiment/) compares 644 and 701 with the larger gaps held fixed, using continuations from [Dokken’s tables](https://hexagonmath.org/2612.00739v1). All trial data come from our own runs.
