@@ -1,0 +1,134 @@
+A finite Fourier window for all column lengths
+8 December 2026
+
+Claim. For 4<=h<=48 and 101<=g<=500 coprime to h, every length has
+strictly positive deficit. For n<=g use Section 8 of notes/sign.tex.
+For n>g write n=mh+b, 0<=b<h, M_i=m+e_i with e_i=[i<b], N=h-1.
+Use F(t) and B as in notes/sign.tex. Set a=t(1-t), sigma=(m-1)a/g^2.
+We consider the half interval 0<=t<=1/2.
+
+1. The initial interval
+
+Let t0 be the largest t with sigma<=s=.00045. Since g>=101, on writing
+t=x t0 we have
+
+  ma/g^2 <= (s+1/(4*101^2)) x(2-x).
+
+Indeed t(1-t)/(t0(1-t0))<=x(2-x). By the quantile bound of ranges.tex
+Section 3, the expected absolute difference of independent Bin(m,t)
+variables is at most L(t)=2 sqrt(ma/3). Consequently the average of
+L(t)/g on [0,t0] is below X=.01976, using the integral pi/4 of
+sqrt(x(2-x)) from zero to one. We give two upper bounds for the mean
+of F(t)/g on this interval.
+
+Matching. Fix a tag in column i. Write u=h^(-1) mod g, v_i=iu mod g,
+l_i=(hv_i-i)/g, so that the l_i permute 0,...,h-1. For j!=i let l be
+the representative of l_j-l_i in 1,...,h-1. Its initial relative phase
+is c_l-[j<i] modulo g, where c_l=ceil(lg/h), because
+v_j-v_i=(l_j-l_i)g/h+(j-i)/h. Couple the trials as in circle/circle.txt
+Section 3 with independent Z_j~Bin(m,t), final trials R_j and extra
+independent trials J_j. The actual distance in {1,...,g} equals
+
+  c_l + U_ij + W_ij  modulo g,
+  U_ij=Z_j-Z_i,  W_ij=(1-e_i)R_i+e_j J_j-[j<i].
+
+Since the long columns precede all short columns, |W_ij|<=1. For a
+pair of equal lengths the two mean absolute corrections sum to one.
+In a mixed pair only the short tag contributes, with conditional mean
+(1-t)^2+t^2. Thus the average sum of |W_ij| with tag weights M_i/n
+is at most (h-1)/2. The sum over directions of the absolute count
+discrepancy is the ordered matching cost to c_1,...,c_N. Indeed the
+cumulative counts of those targets at integer d are floor(hd/g).
+Matching to the original sites instead only increases this bound.
+
+Before reduction the mean cost of this matching is at most
+(h-1)(L(t)+1/2), averaged over tags. Charge at most g for each distance
+requiring reduction. For U_ij>0 a wrap requires (h-l)g/h<U_ij+1.
+For U_ij<0 it requires lg/h<=|U_ij|+1. For U_ij=0 no wrap is possible
+because g/h>2. These necessary conditions depend only on U_ij, so in
+summing their probabilities at fixed tag we may use one common random
+variable U with the correct marginal law. At most h(|U|+1)/g indices
+satisfy them. Hence the initial mean of F(t)/g is at most
+
+  (2h-1)X+(3h-1)/(2*101).                                      (1)
+
+Variance. Average d over 0,...,g-1, adding the zero loss at d=0.
+Condition on the tag column and its phase. The conditional mean of Q_d
+is within one of q_d by the common-shift calculation. For the conditional
+variance sum the individual disagreements of two independent copies,
+then divide by two. For this sum use the same pair of common shifts Y,Y'
+with law Bin(m,t) and independent extra bits Z,Z' in the two copies.
+The offsets in phase steps all lie in one interval of length at most
+W=|Y-Y'|+[Z+Z'>0]. Each disagreement requires crossing the start or end
+of the arc. For fixed shifts the initial phases crossing the start lie
+in W consecutive positions, containing at most 1+hW/g columns by the
+telescoping count. For the other boundary, averaging over d gives at
+most hW/g by counting incidences. Both estimates hold also if W>=g.
+Summing over all h columns can only enlarge this bound. Thus the
+conditional variance averaged over d is at most
+
+  1/2 + (h/g)(L(t)+2t-t^2).
+
+The mean of 2t-t^2 on the initial interval is t0-t0^2/3<=5/12.
+Cauchy–Schwarz over directions, tag, time and counts gives the alternative
+
+  sqrt(3/2+h(X+5/(12*101))).                                   (2)
+
+At least one of (1) and (2) is strictly below B/g for every h here.
+The benchmark lower bound used is (100/101)sqrt(pi/32)(h-3)/sqrt(h-1)
+from convex.tex Section 2. For h=4 use (13/30)(1-1/101^2) from sign.tex
+Section 8 instead. constants.py checks these 45 comparisons rationally.
+In particular the initial mean deficit divided by g is bounded below by
+a positive number depending only on h. This suffices when t0=1/2.
+
+2. After the initial interval
+
+Use the exact expansion of orbits/proof.txt with its linear term (A).
+In both the linear and quadratic terms retain all frequencies of radius
+at most 49, requiring all three radii to qualify in the quadratic term.
+Each retained triple has all its permutations retained. For the affine
+variable x=1/m use endpoints 0 and 1/m0, with m0=floor((g-b)/h)+1,
+since n>g. The exterior power is held fixed as before. The two original
+endpoint coefficients are combined as c0+(c1-c0)/m0, before any upper
+modulus or transfer. The extra division costs less than two lattice
+units per group. In the linear expression divide the x coefficient
+by m0 before applying its Laplacian factor. Both errors fit within
+the 256(h+1)^3 allowance. The compact residue indices in orbits.cpp
+are 0,...,49 for these residues and 50,...,98 for g-49,...,g-1.
+The width bounds in the full proof continue to hold. In particular the
+arc transform and subsequent averages accumulate at most 500 terms
+before their division by g. See review.txt for an arithmetic check.
+
+For the omitted terms let w be the largest radius. The other two radii
+sum to at least w by the triangle inequality on the cycle. Lowering
+them to sum to w and using the cosine addition formula shows their
+squared sines sum to at least 2 sin^2(pi w/(2g)), since w<=g/2.
+By monotonicity in w and in g at fixed w, for w>=50 we obtain
+
+  g^2 sum_{j in triple} sin^2(pi j/g)
+     >= 101^2 (sin^2(50 pi/101)+2 sin^2(25 pi/101)) > 20000.
+
+A linear term corresponds to (k,-k,0). Every omitted multiplier has
+modulus <= exp(-40000 sigma), by 1-x<=exp(-x). Also W_1>=exp(-40 sigma),
+using -log(1-x)<=x/(1-x) and g^2 tan^2(pi/g)<10. Hence each omitted
+multiplier is at most W_1/60000000 in modulus when sigma>=.00045.
+
+For any d, sum_{k!=0}|T_dk|<=H_250<7 by the sine chord inequality.
+The matrix weights M+c/N and c are at most one. With tag factors at
+most two, deleted sums bounded by N and the deleted product sum by N,
+the absolute sum of the quadratic coefficients is at most
+2h(N^2+N)*49<=98h^3. The linear expression (A) costs at most
+4h(h-1)*7<=7h^3, since |a D_k|<=1 and |1+a D_k|<=1.
+These are bounds at the actual t and x. They bound the omitted part by
+
+  h^3 W_1 / 400000.
+
+Add the outward-rounded factor h^3/400000 to every retained prefix.
+By summation by parts with the weight after radius 49 set to zero,
+this charges exactly the required multiple of W_1, or more. The code
+verifies 166,687,416 strict prefixes across 10,911 pairs. The largest
+upper bound including the tail is -162521223167/2^39 at (4,103,2),
+in (h,g,b) order. This proves the sign on the rest of the interval.
+The integral is strictly positive by Section 1. At fixed gaps it even
+has positive limiting deficit since n t0 has positive limit h g^2 s
+and the initial mean lower bound is uniform in m and b.

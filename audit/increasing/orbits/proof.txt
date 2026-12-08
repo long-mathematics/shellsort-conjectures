@@ -1,0 +1,231 @@
+A signed comparison for unordered triples of frequencies
+8 December 2026
+
+Claim. Let 4 <= h <= 59 and h < g <= 100 be coprime. For n >= h
+and every 0 <= t <= 1/2 the conditional loss F(t) of notes/sign.tex
+satisfies
+
+  B-F(t) >= (mg/n) epsilon (1-4t(1-t)sin^2(pi/g))^(m-1),
+  epsilon = 31249598883 / 2^39,       m = floor(n/h).
+
+In particular D_n >= mg epsilon / (2(2m-1)) > g epsilon / 4.
+Together with the shorter-input argument of sign.tex Section 8 this
+proves the strict sign at every positive length for these pairs. The
+set includes all 217 inconclusive rows of the original survey. The new
+test can be checked without assuming any results from that survey or
+the separate finite linear-sign calculation.
+
+1. Conditional scalar inequality
+
+Use sign.tex Sections 2–4 with N=h-1, q=floor(hd/g), p=d/g. In particular
+the marginal coupling and deletion give |mu-q|<=1, in either gap order.
+For q=0 or N the cost is affine on the support. Keep the linear term
+with slope 1 or -1 respectively, and set the two quadratic constants
+to zero. For other directions use (1) of sign.tex. By complementation
+work with d<=g/2 in choosing M,c. Then 1<=q<=N/2. Use the same c table
+for 19<=h<=59 and the identical scalar.py procedure for 4<=h<=18,
+with the one exception below. For q>=2 use M from that paper. For q=1,
+
+  f(x) = E|Bin(N,x)-1| = Nx-1+2(1-x)^N,
+  M = 2(1-(1-p)^N-Np(1-p)^(N-1))/(Np)^2.
+
+Indeed [f(u)-f(p)-f'(p)(u-p)]/[N^2(u-p)^2] has integral representation
+N^(-2) times the integral over 0<=v<=1 of (1-v) f''(p+v(u-p)).
+Since f'' decreases, its maximum over u in [0,1] occurs at u=0.
+This proves the sharper mean-shift budget including u=p by continuity.
+
+For (h,g)=(4,7), q=1, use c=1/5. Here the mean and spread budgets
+are checked together. Let z be a vector of three success probabilities
+with sum mu in [0,2]. For fixed mu the expression
+
+  E|Q-1| + c G,    G = sum z_i^2 - mu^2/3
+
+has a maximizer consisting of a ones, s equal coordinates and zeros.
+This is the pair-product argument of sign.tex Section 3. The case s=3
+follows from the preceding Taylor bound. With s<3 it suffices to use
+(a,s)=(0,1),(0,2),(1,1),(1,2), including deterministic points at the
+ends. A vector with two fixed ones must have the remaining entry zero
+and is already included. For a<=mu<=min(a+s,2) subtract
+
+  mu-1+2(1-a)(1-(mu-a)/s)^s + (a+(mu-a)^2/s-mu^2/3)/5
+
+from f(p)+f'(p)(mu-3p)/3+M(mu-3p)^2. This is a quadratic or lower.
+Its three Bernstein coefficients on that interval are as follows.
+The middle coefficient equals twice the midpoint value minus half
+the sum of the endpoint values.
+
+  (a,s)             d=2                         d=3
+  (0,1)       0, 4/147, 1016/2205          0, 3/49, 114/245
+  (0,2)       0, 8/147, 296/2205           0, 6/49, 4/245
+  (1,1)       1016/2205, 208/2205, 296/2205   114/245, 17/245, 4/245
+  (1,2)       1016/2205, 208/2205, 1033/4410  114/245, 17/245, 57/490
+
+All entries are nonnegative. Directions 1 and 6 are affine, while
+directions 4 and 5 follow from 3 and 2 by complementation.
+
+2. Restoring the linear contribution
+
+Use omega=exp(2 pi i/g), Z_k=1-t+t omega^k, a=t(1-t), x=1/m,
+lambda_j=|Z_j|^2, W_j=lambda_j^(m-1). Write |k|_g=min(k,g-k) on
+representatives 0,...,g-1. The proof of (1) in notes/unequal.tex uses
+only coprimality, including in the reflection of mixed pairs. Its slopes
+
+  s_d = 1-2 Pr(Bin(h-2,d/g)<floor(hd/g))
+
+are correct also at the two affine thresholds. Define
+
+  L_k = (1/g) sum_d s_d T_dk,   T_dk = (1/g) sum_{j=1}^d omega^(-kj),
+  E_k = sum_{i<h} omega^(k v_i),  B_k = sum_{i<b} omega^(k v_i),
+  D_k = omega^k + omega^(-k) - 2,
+
+where v_i=i h^(-1) modulo g and n=mh+b. The normalized linear term
+nL/(mg) is the sum over k!=0 of W_|k|_g times the real part of
+
+  L_k [ |E_k|^2-h + a D_k (|B_k|^2-b)
+           + x(1+a D_k)(E_k conjugate(B_k)-b) ].                   (A)
+
+Indeed the centered suffix vector in unequal.tex is the sum of the
+centered arc indicators times the slopes. Its nonzero Fourier coefficients
+divided by g are L_k. The three omitted diagonals have lengths h,b,b.
+The cyclic difference operator has multiplier D_k. The degree-five
+Bernstein coefficients of a on 0<=t<=1/2 are i(9-i)/80, 0<=i<=5, since
+the variable of that basis is 2t. This proves the linear update in
+orbits.cpp, including the factors of g and the actual unequal tag weights.
+
+3. Grouping and a signed estimate
+
+Section 4 of sign.tex bounds n(F-B)/(mg) by (A) summed as specified
+plus the real part of the sum over ordered nonzero k,l of
+
+  (Z_k Z_l Z_r)^(m-1) H_kl(t,x),      r=-k-l modulo g.              (B)
+
+The matrix normalizations of sign.tex are used throughout. Group terms
+in (B) with the same unordered triple of residues {k,l,r}, with
+multiplicities. Every term in a group has the same external power.
+For each endpoint x=0,1 and each degree-five Bernstein index i let beta
+be the sum of its coefficients in the group. Only k,l are required
+nonzero. Compute k<=l and count twice when k<l by interchange symmetry.
+The two smallest residues determine the third by the zero-sum condition.
+
+Let u<=v<=w be the three radii of this triple and xi=Z_k Z_l Z_r.
+If u=0 the multiplier is W_w, so add Re beta to row w. Otherwise one
+may always use the bound
+
+  Re(beta xi^(m-1)) <= |beta| (W_v + W_w)/2                         (C)
+
+by discarding the smallest radius and using the arithmetic-geometric
+mean inequality. The following alternative retains the sign. Choose
+j=max(1,floor(v/2)) and require j<w. Put S0=omega^k+omega^l+omega^r.
+Expanding xi, using k+l+r=0 modulo g, gives
+
+  xi = 1+a[Re S0-3 + i(1-2t) Im S0].
+
+Thus |xi-lambda_w| <= rho (lambda_j-lambda_w), where
+
+  rho = |S0-1-2 cos(2 pi w/g)| / (2 cos(2 pi j/g)-2 cos(2 pi w/g)).
+
+The denominator is positive. Also |xi|<=lambda_v<=lambda_j. Factor
+the difference of powers, bounding each factor by its modulus. Then
+
+  |xi^(m-1)-W_w| <= rho (W_j-W_w).
+
+This holds even for m=1 and t=0, without division by a vanishing factor.
+In place of (C), we may therefore add rho |beta| to row j and
+Re beta - rho |beta| to row w. More generally any upper bound T on
+rho |beta| can be used in both places since W_j-W_w>=0. The test
+chooses this option when its rounded T and upper real part are each
+less than three quarters of the upper modulus. Either choice is valid.
+
+Add (A) to the same rows. If P_z denotes the sum through row z, the
+weighted upper bound is sum_z (W_z-W_(z+1)) P_z, with the weight
+after floor(g/2) set to zero. Each difference is nonnegative. The
+endpoint and Bernstein averages preserve the common upper bound
+-epsilon W_1 since at fixed t,m the external multipliers are the same
+for every coefficient. Reversing the normalization proves the claim.
+Finally W_1 >= (1-2t)^(2m-2) gives the integrated result.
+
+4. Rounding
+
+Use units 1/S, S=2^39. data.py encloses pi by alternating arctangent
+bounds with Machin's identity. Rounding the argument first at scale
+2^120 adds at most 2^-121. The reduced arguments have modulus below
+four, and the sine and cosine remainders are bounded by 4^50/50!<2^-90
+using the Taylor polynomials through degree 49. Intermediate component
+rounding at 2^80 and final rounding at S give a complex error below
+one unit, using sqrt(2)/2<0.71. The rational weights and slopes have
+error at most one unit as well.
+
+For clarity let K=h+1, 5<=K<=60, and use B to bound both true and stored
+moduli in real units. Let E be the absolute error in units of 1/S.
+Complex multiplication has error at most E1 B2 + E2 B1 + 2. Division
+by a positive integer d costs at most E/d+2. Addition and multiplication
+by an integer are exact. In each row below B follows by bounding the
+true modulus and adding the stated error divided by S.
+
+  Quantity                                  B                  E
+  roots, slopes, scalar weights            1.01                1
+  T                                         .51                3
+  T T                                       .27                6
+  A,C                                       .26               11
+  L                                         .51                8
+  e_0,e_1,E_k,B_k                           K                  K
+  p,q,U in the three-bit expansion          K                2.1 K
+  A p, C U                                  .26 K            12 K
+  (A p) q                                   .26 K^2        12.7 K^2
+  base                                      .32 K^2          16 K^2
+  e base                                    .32 K^3          17 K^3
+  e x q or e y p                            K^2             4.3 K^2
+  A times two such terms                    .52 K^2          25 K^2
+  (A+C)xy b or (A+C)(h-b)                   .52 K            25 K
+  f or v                                    .45 K^3          23 K^3
+  longtag                                   .46 K^3          24 K^3
+  one contribution to poly                 1.37 K^3          71 K^3
+
+Here |T_dk|<=1/2 from the geometric sum and the sine chord bound. The
+first two class sums involve disjoint sets of h-b and b roots, so each
+p,q,U error is at most (h-b)+2.01b+2 <= 2.1K. The expansion follows
+the deletion identity in audit/third/moments/implementation.txt.
+For the last two bits, the factors have norms at most 1,2.02,1.01
+and errors 0,2,1. Count the middle factor as two choices. For each
+unnormalized degree-five entry this gives B<=1.4 binom(5,i) K^3 and
+E<=74 binom(5,i) K^3, by summing over the bit patterns. Division by
+binom(5,i) and at most five midpoint averages give E<76 K^3. The
+linear products with L in (A) have B<=.62 K^2 and E<=11 K^2 each,
+since a pair of character sums has error <=2.1 K^2. Using B<=4.01
+and E<=2 for D gives total linear coefficient error below 46 K^2.
+The code allows 256 K^3 units for every ordered entry, multiplied by
+the group count before taking a real part or a modulus.
+
+The numerator of rho uses three roots and twice one real component, so
+the additional six units suffice. Four units are subtracted from the
+denominator, with positivity checked. Upper square roots in the code
+are proposals from double precision verified by exact integer squaring.
+The resulting positive product is divided with upward rounding.
+
+5. Widths and reproduction
+
+The largest unnormalized polynomial entry is at most 14 K^3 in real
+units. Grouping sums at most six normalized entries. Both are below
+2^22, and midpoint sums fit within this bound too. Each stored complex
+component has absolute value below 2^61, so products and squared norms
+fit in signed 128 bits. The linear factor i(9-i)<=20 is harmless at
+the bounds above. An accepted transfer is at most the upper modulus,
+so even its difference from the upper real part fits signed 64 bits.
+Before acceptance, the proposal uses signed 128 bits, with numerator
+less than 2^62 times 2^43 plus 2^43. Row entries and partial sums use
+signed 128 bits throughout. Fewer than 100,000 terms of magnitude
+below 2^63 occur per test. The reported maximum is converted back to
+64 bits with an upper check and only if above its current value.
+
+Use Python 3.10 or later and a C++17 compiler with OpenMP and signed
+128-bit integers. From this directory run
+
+    bash run.sh /path/to/audit/third/moments
+
+The script regenerates both scalar tables and all.tsv. It stops if any
+pair has a nonnegative upper bound or any log differs. In the recorded
+run 2,336 pairs passed, with 26,402,688 prefix inequalities. The largest
+upper bound was -31249598883 / 2^39 at (h,g,b)=(4,7,1). The older
+19<=h<g<=59 subrange has largest upper bound -2986928255071 / 2^39
+at (19,37,18). All maxima concern sufficient upper bounds on Fourier
+prefixes, not measured inversion counts.

@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={The second Janson--Knuth inequality for increasing gaps}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\newcommand{\rep}[2]{\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/#1.pdf}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/#1}{#2}}
+\newcommand{\partnote}[2]{\src{audit/increasing/#1}{#2}}
+\noindent{\LARGE\bfseries\color{navy}The sign inequality for increasing gaps}\par
+\medskip
+\noindent{\large A proposed completion of the second Janson--Knuth conjecture}\par
+\bigskip
+\noindent
+For a uniform permutation of $n$ distinct keys, let $I_3$ be the inversion
+count after sorting the residue classes modulo $h$, then modulo $g$.
+The pass at gap one takes exactly this many exchanges. Put
+\[
+ B=2\psi(h,g)=\sum_{d=1}^{g-1}\E|\Bin(h-1,d/g)-\lfloor hd/g\rfloor|,
+ \qquad D_n=nB/2-\E I_3 .
+\]
+\sub{Theorem.} For $n\ge1$ and coprime integers $1<h<g$,
+\[
+ \boxed{\qquad D_n>0.\qquad}
+\]
+Together with the \rep{decreasing-gaps}{decreasing-gap paper}, this gives
+the sign proposed in \href{https://arxiv.org/pdf/cs/9608105}{Janson and
+Knuth, Section 10} in either order. For nonunit coprime gaps the only
+equality is $(n,h,g)=(2,3,2)$. A unit gap gives equality at every length.
+
+\hd{1. Proof map}
+\noindent
+The proof is computer assisted. The linked derivations and integer
+certificates are part of the argument. This research draft has had
+internal AI-assisted checks and needs external review.
+
+For $n\le g$ use Section 8 of the decreasing-gap paper. First gaps
+\rep{remainders}{two} and \src{audit/third/h3/three.txt}{three} have
+separate proofs. For $h\ge1000$ use Theorem A of the
+\rep{sign-ranges}{ranges paper}. For $n>g$, the remaining cases are
+partitioned as follows.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+First gap & Second gap & Argument \\ \hline
+$4\le h\le48$ & $h<g\le100$ & Signed Fourier sums, p.\ 3 \\
+$4\le h\le48$ & $101\le g\le500$ & Initial interval and tail, p.\ 4 \\
+$4\le h\le48$ & $g\ge501$ & Circle comparison, pp.\ 5--6 \\
+$49\le h\le999$ & $g>h$ & Dispersion, p.\ 7 \\ \hline
+\end{tabular}
+\end{center}
+The first calculation also covers $49\le h\le59$ up to $g=100$.
+All 217 inconclusive pairs in the earlier survey pass its stronger test.
+Page 8 gives reproduction instructions and the fixed-gap consequence.
+\newpage
+\hd{2. The common conditional experiment}
+\noindent
+Use independent uniform keys and condition a uniform tag to have value
+$t$. Write $n=mh+b$, $0\le b<h$, and index columns from zero.
+Put $N=h-1$, $e_i=\ind_{i<b}$, $M_i=m+e_i$, $v_i=ih^{-1}\bmod g$.
+The tag belongs to column $i$ with probability $M_i/n$. Its phase is
+$J=v_i+\Bin(M_i-1,t)$. The other phases are independent
+$v_j+\Bin(M_j,t)$, all modulo $g$.
+
+For each $1\le d<g$ let $Q_d$ count the other phases in
+$J+\{1,\ldots,d\}$, and put $p=d/g$, $q=\lfloor hp\rfloor$.
+Section 1 of the ranges paper gives
+\[
+ F(t)=\sum_d\E|Q_d-q|,\qquad D_n=n\int_0^{1/2}(B-F(t))\,dt .
+\]
+Indeed each absolute difference counts partners in one sorted chain.
+Each inversion has two ends, and reversal of positions together with
+complementation of keys identifies the two halves of the integral.
+
+\sub{Conditional mean.}
+Fix $i,J,d$. Let $z_j$ be the individual hit probabilities, $j\ne i$.
+Write
+\[
+ \mu=\sum_{j\ne i}z_j,\qquad \delta=\mu-Np,\qquad
+ G=\sum_{j\ne i}(z_j-\mu/N)^2 .
+\]
+Then $|\mu-q|\le1$. Restore a fresh full column at $i$. To sum the
+marginals use a shared $Y\sim\Bin(m,t)$ and a shared independent
+$Z\sim\operatorname{Bernoulli}(t)$ for the extra trials. In physical
+residues the full set becomes a run of $h$ consecutive sites starting
+at $hY+bZ$. Each arc contains $q$ or $q+1$ sites by telescoping.
+Deleting one marginal proves the assertion. For the actual loss the
+other columns are independent given the tag.
+
+\sub{Scalar comparison.}
+For $f(x)=\E|\Bin(N,x)-q|$ and $s_d=f'(p)/N$, the comparison used
+on pages 3, 4 and 7 is
+\[
+ \E[|Q_d-q|\mid i,J,t]\le f(p)+s_d\delta+M_d\delta^2-c_dG.
+\]
+At $q=0,N$ the loss is affine and $M_d=c_d=0$. Else complement to
+$d\le g/2$. Sections 3--4 of the decreasing-gap paper and Section 4 of
+the \rep{quantitative-equalization}{quantitative paper} give sufficient
+constants. The next page specifies the refinements for small first gaps.
+\newpage
+\hd{3. Keeping the sign of the Fourier terms}
+\noindent
+See the \partnote{orbits/proof.txt}{full derivation and rounding proof}.
+For $q=1$, $f(x)=Nx-1+2(1-x)^N$ has decreasing second derivative.
+The quadratic Taylor remainder divided by the squared change in mean
+is largest at new mean zero. Thus take
+\[
+ M_d=2\big(1-(1-p)^N-Np(1-p)^{N-1}\big)/(Np)^2 .
+\]
+For $(h,g)=(4,7)$ the stronger value $c_d=1/5$ at $q=1$ uses the
+\emph{combined} inequality on page 2. The four quadratic tests in
+the linked proof establish it. Other entries use the fixed-mean table.
+
+Write $\omega=e^{2\pi\mathrm i/g}$, $Z_k=1-t+t\omega^k$, $a=t(1-t)$,
+$\lambda_j=|Z_j|^2$, $W_j=\lambda_j^{m-1}$. Normalize the summed
+excess by multiplying by $n/(mg)$. Section 4 of the decreasing-gap paper
+expands its quadratic bound in products
+$(Z_kZ_lZ_r)^{m-1}H_{kl}(t,1/m)$ with $k,l\ne0$, $r=-k-l$ modulo $g$.
+We keep the linear term in the same sum using the
+\rep{unequal-linear}{unequal-column identity}. Its multipliers are $W_j$.
+The coefficients have degree at most five in $t$ and are affine in $1/m$.
+
+\sub{Common powers.}
+Group all terms having the same unordered triple of residues before
+bounding them. At each affine endpoint and Bernstein index on $[0,1/2]$
+let $\beta$ be their combined coefficient. Write $u\le v\le w$ for the
+radii, $\xi=Z_kZ_lZ_r$, $S=\omega^k+\omega^l+\omega^r$.
+For $u=0$ the multiplier is $W_w$. Otherwise let $j=\max(1,\lfloor v/2\rfloor)$.
+When $j<w$ expansion gives
+\[
+ |\xi-\lambda_w|\le\rho(\lambda_j-\lambda_w),\qquad
+ \rho=\frac{|S-1-2\Re\omega^w|}{2\Re\omega^j-2\Re\omega^w}.
+\]
+Since $|\xi|\le\lambda_v\le\lambda_j$, factoring a difference of powers gives
+\[
+ \Re(\beta\xi^{m-1})\le (\Re\beta)W_w+\rho|\beta|(W_j-W_w).
+\]
+We may also use $|\beta|(W_v+W_w)/2$. The program selects a valid bound
+per group. Summation by parts against the decreasing $W_j$ now suffices.
+Every prefix is strictly negative in the
+\partnote{orbits/all.tsv}{2,336-pair calculation} for $4\le h\le59$,
+$h<g\le100$. Both affine endpoints and all six Bernstein indices pass,
+so interpolation preserves the sign for every $m$ and $t$.
+\newpage
+\hd{4. Restricting the spectrum for $101\le g\le500$}
+\noindent
+Here $4\le h\le48$. See the \partnote{window/proof.txt}{window proof}
+and \partnote{window/review.txt}{arithmetic review}. Set
+$\sigma=(m-1)t(1-t)/g^2$, $s=0.00045$. Let $t_0$ be the largest
+$t\le1/2$ with $\sigma\le s$.
+
+\sub{Initial interval.}
+The average of $2\sqrt{mt(1-t)/3}/g$ on $[0,t_0]$ is less than
+$X=0.01976$, using $t=xt_0$ and $\int_0^1\sqrt{x(2-x)}\,dx=\pi/4$.
+We have two bounds on the average of $F/g$,
+\[
+ (2h-1)X+\frac{3h-1}{202},\qquad
+ \sqrt{\frac32+h\left(X+\frac5{12\cdot101}\right)}.
+\]
+For the first, match each other phase to its initial target
+$\lceil lg/h\rceil$ as on page 6. The displacement is a difference
+of independent $\Bin(m,t)$ variables plus a correction of size at most
+one. Summed over tags the corrections cost at most $(h-1)/2$ on average.
+For a common difference $U$, at most $h(|U|+1)/g$ targets can require
+wrapping. This common variable is used only to sum marginal bounds.
+For the second, add $d=0$ of cost zero. In the variance estimate of
+the ranges paper the moving boundary now contributes exactly its
+average incidence bound, saving $1/2$ in the variance estimate.
+Cauchy--Schwarz and $|\mu-q|\le1$ give the result. At least one bound
+is strictly below $B/g$ at each $h$, as checked by
+\partnote{window/constants.py}{rational arithmetic}.
+
+\sub{Remaining interval.}
+Keep triples with all radii at most 49. For a discarded triple the two
+smaller radii sum to at least the largest. The sine addition formula gives
+\[
+ g^2\sum_{j\in(k,l,r)}\sin^2(\pi j/g)\ge
+ 101^2\big(\sin^2(50\pi/101)+2\sin^2(25\pi/101)\big)>20000 .
+\]
+The same applies to discarded linear modes $(k,-k,0)$. Each omitted
+multiplier is at most $W_1 e^{-39960\sigma}<W_1/60000000$ in modulus.
+The absolute coefficient sum is at most $105h^3$ by the harmonic sum
+bound in the window proof. Charge $h^3/400000$ to every retained prefix.
+Since $n>g$, interpolate at $0$ and $1/(1+\lfloor(g-b)/h\rfloor)$.
+All \partnote{window/all.tsv}{166,687,416 prefix tests} pass including
+this allowance. Thus the remainder of the integral is nonnegative.
+\newpage
+\hd{5. A circle identity for arbitrarily large second gaps}
+\noindent
+Here $4\le h\le48$ and $g\ge501$. The
+\partnote{circle/circle.txt}{circle proof} includes all transfer and
+integration estimates. The key step uses points on a continuous circle
+of circumference one. Mark one of $h$ distinct points uniformly and
+list clockwise distances to the other points as $X_1<\cdots<X_{h-1}$.
+Let $H(y,p)$ count all points in $(y,y+p]$ for uniform $y$. Then
+\[
+ h\,\E\sum_{l=1}^{h-1}|X_l-l/h|=
+ \sum_{q=1}^{h-1}\E|H(y,q/h)-q| .
+\]
+Indeed define $\Phi_q(0)=0$ and
+$\Phi_q(r+1)-\Phi_q(r)=|r-q|$. Increase the arc length $p$ with its
+right endpoint fixed. When a point enters, the jump in $\Phi_q$ equals
+its marked cost against the points already present. Average over the
+right endpoint and integrate on each interval $[q/h,(q+1)/h]$.
+The internal differences $\Phi_{q-1}(r)-\Phi_q(r)=|r-q|-q$
+telescope with the endpoint contribution. For each mark, integrating
+the absolute count discrepancy gives its ordered matching cost.
+
+\sub{Integer means.}
+Apply the identity to the regular $h$-point lattice with independent
+shifts $\Bin(m,t)/g$. Coprimality keeps the points distinct. At length
+$q/h$ and fixed $y$ the mean count is exactly $q$, by a common shift
+in the sum of marginals. If $p_i$ are the actual independent hit
+probabilities and $A_q=\Pr(\Bin(h,q/h)=q)$, then
+\[
+ \E|H-q|\le\E|\Bin(h,q/h)-q|-A_q\sum_i(p_i-q/h)^2 .
+\]
+At a maximizer of the left side plus the penalty with most boundary
+coordinates, all other probabilities are equal by variation of a pair.
+For a binomial of integer mean the mean absolute loss is twice its
+variance times the central atom. The circle proof shows that this
+loss divided by the standard deviation increases in both the number
+of successes and the number of failures at the mean. This proves the
+display by $\sqrt{1-u}\le1-u/2$.
+
+Let $F_*$ be the mean ordered matching cost in this model and $B_*$
+the cost for independent uniform points. Keeping the first harmonic
+pair in the variance over $y$ gives
+\[
+ B_*-F_*\ge C_h|Z_1|^{2m},\qquad
+ C_h=\frac2{\pi^2}\sum_{q=1}^{h-1}A_q\sin^2(\pi q/h).
+\]
+\newpage
+\hd{6. Transferring the circle comparison}
+\noindent
+Write $l_i=(hv_i-i)/g$, a permutation of $0,\ldots,h-1$.
+Let $Y_i\sim\Bin(m,t)$ be independent with last trials $R_i$,
+and $J_i$ independent extra Bernoulli trials. In units of one step
+the ideal displacement from mark $i$ to $j$ is
+$x_j=(l_j-l_i)g/h+Y_j-Y_i\bmod g$ in $(0,g)$.
+The actual displacement in $\{1,\ldots,g\}$ equals
+$\lceil x_j\rceil+W_{ij}$ modulo $g$, where
+\[
+ W_{ij}=(1-e_i)R_i+e_jJ_j-\ind_{j<i}.
+\]
+Thus $|W_{ij}|\le1$ and
+$M_i\E|W_{ij}|+M_j\E|W_{ji}|\le(M_i+M_j)/2$.
+The expected ideal cost is independent of the marked index by rotation.
+
+\sub{Rounding and wrapping.}
+Match to the ranks of the ideal displacements. The two lists of ceiling
+errors, for displacements and targets, each permute $1/h,\ldots,(h-1)/h$.
+Their total difference is at most $R=2\sum_{j=1}^{h-1}|j/h-1/2|$.
+The weighted corrections cost at most $(h-1)/2$.
+Condition on the last and extra bits. A wrap at lattice distance $l$
+requires one specified residue of the remaining symmetric binomial
+difference at radius at least $l\lfloor g/h\rfloor-1$.
+Cyclic unimodality and disjoint blocks of $\lfloor g/h\rfloor-1$ radii
+bound the mean number of wraps by $1/(2(\lfloor g/h\rfloor-1))$.
+
+\sub{Integrating two bounds.}
+For $501\le g\le1000$ use $G_0=501$, and otherwise $G_0=1001$.
+The circle proof estimates the benchmark quadrature at its jumps
+and gives explicit $C,E,\beta$ such that, with $s=(m-1)t(1-t)/g^2$,
+\[
+ \frac{B-F(t)}g\ge\max\left\{Ce^{-39.5s}-E,\,
+                         \frac{-\beta}{e^{39s}-1}\right\}.
+\]
+Use only the first bound at zero. The second follows from total
+variation and Parseval, using the
+\src{audit/third/reverse/reverse.txt}{reverse linear certificate}
+through $g=1000$ and $\beta=4$ above it.
+Set $y=(m-1)/(2g^2)$ and $x=2yt$. For $y\le1$ use a grid in $(y,x/y)$.
+For $y\ge1$ cover $0\le x\le1$ directly and integrate the remaining
+exponential tail. All \partnote{circle/cutoff.log}{90 threshold checks}
+are positive, also with a \partnote{circle/fixed-circle.txt}{second
+calculation} on a different grid. This proves the integral sign.
+\newpage
+\hd{7. Dispersion when $49\le h\le999$}
+\noindent
+See the \partnote{dispersion/dispersion.txt}{complete estimates}
+and \partnote{dispersion/audit.txt}{alternative calculation}.
+Put $\alpha=|Z_1|^m$. For $\alpha>0.985$, the conditional variance
+estimate in the ranges paper gives $\V Q_d\le1.75+0.0321h$.
+The benchmark satisfies
+\[
+ B/(g-1)\ge\sqrt{\pi/32}\,(h-3)/\sqrt{h-1}>
+ \sqrt{2.75+0.0321h}.
+\]
+Thus $F(t)<B$ by the mean bound on page 2.
+
+For $\alpha\le0.985$, let $K_l$ be the law of $\Bin(l,t)$ modulo $g$
+and $J(f)=\frac12\sum_v|f(v+1)-f(v)|$. The dispersion proof gives
+$J(K_l)\le27\alpha/g$ for $l=m-1,m$. An initial physical run of $h$
+sites has discrepancy less than one on every phase interval. Summing
+by parts against its centered counting function bounds the error
+against $f$ by $J(f)$. This controls the tag density even when $h<g$.
+
+Pair complementary directions, using the smaller $p$. With
+$V=\{hp\}(1-\{hp\})$ and $K=1+34/h$, put
+\[
+ \xi=\begin{cases}\sqrt V&g\le1000,\\ \min(1/2,3h/1000)&g>1000,\end{cases}
+ \quad D=(\sqrt K\xi+0.722)^2,\qquad A=2\sin^2(\pi p)/\pi^2 .
+\]
+The full arc discrepancy has normalized $L^2$ norm at most $\xi\alpha$.
+The improvement above $1000$ follows by summing the geometric progression
+of the initial phases before estimating its low frequencies.
+Deletion and recentering now give
+\[
+ \E\delta^2\le D\alpha^2,\qquad
+ \E G\ge\max(0,hA-2.59-D/N)\alpha^2.
+\]
+The constant $2.59$ allows $1.57$ for the variation of a squared arc
+deviation, $0.5$ for extra trials and $0.52$ for the deleted column.
+
+Through $g=1000$ the summed linear term is nonpositive by the reverse
+certificate. Above it the proof bounds the mean discrepancy and the
+signed deletion directly. Grouping directions by $\lfloor hd/g\rfloor$
+leaves a test uniform in all larger gaps. All
+\partnote{dispersion/dispersion.log}{275,474 finite pairs and 951
+unbounded ranges} have positive margin. This gives $F(t)<B$ throughout.
+\newpage
+\hd{8. Consequences and reproduction}
+\noindent
+The cases on page 1 exhaust the increasing pairs. Each argument includes
+every remainder $b$. The integral on page 2 is strictly positive in each
+case, completing the proposed proof.\hfill$\square$
+
+\sub{Fixed gaps.}
+For any fixed coprime $h,g>1$ the limit of $D_n$ is rational, with error
+$O_{h,g}(1/n)$, by the \src{notes/fixed.tex}{centered finite equation}
+as extended in Section 9 of the decreasing-gap paper. It is strictly
+positive for all pairs covered here.
+\begin{itemize}
+\item On page 3 every prefix is bounded above by $-\epsilon$, with
+$\epsilon=31249598883/2^{39}$. Therefore
+$D_n\ge mg\epsilon/(2(2m-1))>g\epsilon/4$ by integrating
+$W_1\ge(1-2t)^{2m-2}$.
+\item On page 4 the initial mean deficit has a positive uniform lower
+bound at each fixed pair and $nt_0\to0.00045hg^2$. The rest is nonnegative.
+\item On page 6 the last grid row gives a positive lower bound in the
+$x$ variable for all $y\ge1$, and $ng^3/(m-1)\to hg^3$.
+\item On page 7 use the subsequence $n=mh$. Then $F(0)=(h-1)/2<B$.
+With $\eta=B-F(0)$ and $A_0=(h-1)(g-1)$, a union bound gives
+$F(t)\le F(0)+A_0nt$. The integral up to $\eta/(A_0 n)$ gives
+$D_n\ge\eta^2/(2A_0)$, sufficient since the limit exists.
+\end{itemize}
+The earlier papers cover $h=2,3$, $h\ge1000$ and decreasing pairs.
+
+\sub{Reproduction.}
+From the repository root run
+\begin{verbatim}
+bash audit/verify-sign.sh
+\end{verbatim}
+The \partnote{README.txt}{certificate guide} lists the mathematical
+dependencies, the separate checks and the transcript formats.
+The calculations use exact integers or outward allowances. Floating
+square roots in the certificates propose integers checked by squaring.
+The earlier quadrature uses exact moment tests on rounded nodes.
+
+These checks address the arithmetic. The conditional identities,
+uniform analytic estimates and the correspondence between the proofs
+and the programs remain matters for independent review.
+\end{document}

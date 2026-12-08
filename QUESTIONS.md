@@ -28,7 +28,7 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 **Draft result for decreasing gaps.** For coprime $h>g>1$ the [new argument](reports/decreasing-gaps.pdf) gives $D_n=n\psi(h,g)-\mathbb{E} I_3\ge0$ at every input length, with equality only at $(n,h,g)=(2,3,2)$. It accounts for the different chances of tagging long and short columns. The proof combines [a linear estimate](reports/unequal-linear.pdf), [Fourier prefix sums](audit/third/moments/), [quantitative equalization](reports/quantitative-equalization.pdf) and the [earlier ranges](reports/sign-ranges.pdf). It awaits independent review.
 
-**Open in the wider formulation.** [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) impose coprimality without specifying the gap order. The remaining case here is $n>g>h$ with $4\le h\le999$, excluding the [305 certified pairs](audit/third/moments/survey.tsv) in $19\le h<g\le59$. The other 217 rows are inconclusive. The [reverse-order argument](audit/third/reverse/reverse.txt) controls the linear term for every $g>h$ when $h\le18$, and through $g=1000$ for the other first gaps in this range. A general nonlinear comparison is missing. The [bracketing example](reports/remainders.pdf) shows why directly extending an equal-column proof can fail.
+**Draft result for increasing gaps.** [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) impose coprimality without specifying the gap order. The [companion argument](reports/increasing-gaps.pdf) proposes strict positivity for every $1<h<g$. The [stronger Fourier test](audit/increasing/orbits/all.tsv) covers all 217 inconclusive rows from the earlier survey. A [bounded frequency calculation](audit/increasing/window/proof.txt), a [circle identity](audit/increasing/circle/circle.txt) and a [dispersion bound](audit/increasing/dispersion/dispersion.txt) treat the other ranges. A natural next question is whether a single analytic inequality can replace the finite certificates.
 
 ## Other questions
 
@@ -62,7 +62,7 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 ### 14. Is the limiting three-pass deficit positive for every fixed coprime pair with both gaps greater than one?
 
-**Partial.** For either order, the [finite equation](notes/fixed.tex) gives a rational limit with error $O_{h,g}(1/n)$. [Theorem C](reports/sign-ranges.pdf) proves strict positivity for every fixed coprime $h>g>1$. [Section 9 of the main report](reports/decreasing-gaps.pdf) extends positivity to the increasing pairs covered for every length in Question 6. For the 305 certified pairs in the [table](audit/third/moments/survey.tsv), the strict Fourier margins give a positive lower bound independent of $n$ once $n\ge h$. For the other increasing pairs, strict positivity of the limit would reduce Question 6 to a finite check for each fixed pair. A unit gap always gives zero deficit.
+**Draft result.** The [finite equation](notes/fixed.tex) gives a rational limit with error $O_{h,g}(1/n)$. [Section 9 for decreasing gaps](reports/decreasing-gaps.pdf) and [Section 8 for increasing gaps](reports/increasing-gaps.pdf) give strictly positive lower limits for every coprime nonunit pair. A unit gap always gives zero deficit. The sharp dependence of the limit on the two gaps remains to be determined here.
 
 ### 15. What is the mean cost of Hibbard’s Shellsort?
 

@@ -56,5 +56,9 @@ if [[ $mode != decreasing ]]; then
     python3 third/moments/inputs.py --survey | "$work/fourier" --survey > "$work/survey.tsv"
     python3 third/moments/check_survey.py "$work/survey.tsv"
     compare third/moments/survey.tsv < "$work/survey.tsv"
+    if [[ $mode == increasing ]]; then
+        python3 third/convex/envelope.py | compare third/convex/envelope.log
+    fi
+    bash increasing/run.sh
 fi
 echo "Completed the selected checks ($mode)."

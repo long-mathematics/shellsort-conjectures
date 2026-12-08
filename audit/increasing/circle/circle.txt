@@ -1,0 +1,269 @@
+A circle comparison for large second gaps
+8 December 2026. Proposed proof for review.
+
+Theorem. For 4 <= h <= 48 and every coprime g >= 501 the deficit
+D_n is strictly positive at every n >= 1. We use the reverse linear
+certificate at 501 <= g <= 1000. The argument above 1000 needs no
+linear certificate.
+
+We use the notation of notes/sign.tex. The case n<=g is proved there
+in Section 8. Assume n>g, and put n=mh+b, e_i=[i<b], M_i=m+e_i,
+0<=i<h and k=m-1. Take t in [0,1/2]. For a tag in column i let the
+tagged phase be v_i+Bin(M_i-1,t) and the others v_j+Bin(M_j,t) on
+the g-cycle, independently, where v_i=i h^(-1) mod g. The tag weight
+is M_i/n. Put q_d=floor(hd/g) and let Q_d count other phases at
+distances 1,...,d ahead of the tag modulo g. Write
+
+ F(t)=sum_{1<=d<g} E|Q_d-q_d|,
+ B=sum_{1<=d<g} E|Bin(h-1,d/g)-q_d|.
+
+We must show that the integral of (B-F(t))/g on [0,1/2] is positive,
+by the counter identity of notes/ranges.tex, Section 1.
+
+1. A continuous benchmark identity
+
+On a circle of circumference one take h equally spaced sites, adding
+independent shifts with any common law. Assume the resulting points are
+almost surely distinct. Mark one point uniformly. Let X_1<...<X_{h-1}
+be the clockwise distances to the others. The expected cost
+
+ F_* = E sum_{l=1}^{h-1} |X_l-l/h|
+
+is the same for each choice of marked index by rotational symmetry.
+Let B_* be the same expectation for h independent uniform points. Thus
+B_* is the integral from 0 to 1 of E|Bin(h-1,p)-floor(hp)| dp.
+Indeed for either configuration the sum of ordered distances to the
+targets equals the integral of the absolute difference of cumulative
+counts. Each level l contributes the interval between X_l and l/h.
+
+For y uniform on the circle, let H(y,p) count all h points in (y,y+p].
+Then
+                    h F_* = sum_{q=1}^{h-1} E|H(y,q/h)-q|.         (1)
+
+To see this, put Phi_q(0)=0 and Phi_q(s+1)-Phi_q(s)=|s-q|. Fix the
+configuration and vary p at fixed right endpoint z=y+p. Each time the
+left boundary passes a point, the count increases by one. The jump in
+Phi_q equals the cost from this point as mark against those already in
+the arc. Integrate over z. For each marked point x, its entry occurs
+at p=z-x mod 1, uniformly distributed as z varies. Hence on any length
+interval (a,b) with q fixed, the increment of E_y Phi_q(H(y,p))
+is the integral in p of the sum of the h marked costs. Endpoint ties
+have measure zero in z. Take a=q/h, b=(q+1)/h and sum over q. At each
+interior boundary Phi_{q-1}(s)-Phi_q(s)=|s-q|-q, and the endpoint
+Phi_{h-1}(h)=h(h-1)/2 cancels the constants. This proves (1), even
+before averaging the configuration. For independent uniform points
+each count in (1) is Bin(h,q/h).
+
+2. A quantitative gain at integer means
+
+Let h independent Bernoulli trials with probabilities p_i have total
+mean q, an integer with 1<=q<h. Put p=q/h, V=hp(1-p),
+A_q=Pr(Bin(h,p)=q), and G=sum_i (p_i-p)^2. Their sum Y satisfies
+
+                 E|Y-q| <= E|Bin(h,p)-q| - A_q G.                (2)
+
+Maximize the left side plus A_q G at the given mean, choosing among
+maximizers one with the most boundary coordinates. For two distinct
+interior coordinates the objective is affine in their product at fixed
+sum, since both the expectation and sum of squares are. Their current
+product is strictly interior to its range, forcing constancy. Moving
+to the smallest product gives another boundary coordinate. Thus all
+remaining nondeterministic trials have a common probability.
+
+For integers a,b>=1 write V(a,b)=ab/(a+b) and
+f(a,b)=E|Bin(a+b,a/(a+b))-a|. Summing the upper half of the centered
+first moment by the binomial recurrence gives f(a,b)=2V(a,b) times
+the atom at a. For a>=2 the ratio f(a-1,b)/f(a,b) equals
+(1-1/a)^a / (1-1/(a+b))^(a+b). This is at most
+sqrt(V(a-1,b)/V(a,b)). Indeed x log(1-1/x) has derivative
+sum_{j>=2}(1-1/j)x^(-j) >= 1/(2x(x-1)) for x>1. Integrate from a
+to a+b. The same comparison holds when decreasing b.
+
+At the chosen maximizer, after deleting fixed trials, the remaining
+mean a and mean number b of failures satisfy a<=q and b<=h-q.
+The variance is V-G. Consequently the cost is at most
+f(q,h-q) sqrt(1-G/V), also valid for a deterministic maximizer.
+Apply sqrt(1-u)<=1-u/2 and f(q,h-q)=2V A_q to get (2).
+
+Now take common shifts Z/g with Z distributed as Bin(m,t). Distinct
+grid indices stay distinct by coprimality. At p=q/h the sum of the
+h hit probabilities conditional on y is exactly q, by using the same
+shift on the regular lattice to evaluate their sum. The actual hits
+are independent given y. The variance over y of each hit probability
+is at least the contribution of the first two Fourier modes,
+
+      2 sin^2(pi q/h) |1-t+t exp(2 pi i/g)|^(2m) / pi^2.
+
+This follows by integrating the arc indicator against the two unit
+characters and averaging the shift. Equations (1) and (2) therefore give
+
+ B_*-F_* >= C_h |1-t+t exp(2 pi i/g)|^(2m),
+ C_h = 2/pi^2 sum_{q=1}^{h-1} A_q sin^2(pi q/h).                 (3)
+
+3. Transfer to the actual phases
+
+Fix a tag i. Use the regular sites l_i/h, where l_i=(h v_i-i)/g
+with 0<=v_i<g. These l_i permute 0,...,h-1 because g>h is coprime
+to h and l_i g=-i modulo h. Use independent Z_j distributed as Bin(m,t)
+with final Bernoulli trial R_j, and independent extra trials J_j of the
+same parameter. In units of one g-cycle step the ideal relative position
+of column j other than i is
+
+       x_j=(l_j-l_i)g/h + Z_j-Z_i mod g,       0<x_j<g.
+
+These x_j are distinct nonintegers. Their ceiling errors are
+theta_ij=ceil(x_j)-x_j=((j-i) mod h)/h. In the real experiment the
+tagged trial count is Z_i-(1-e_i)R_i, and the other counts are
+Z_j+e_j J_j. The actual relative position is thus
+
+ d_j=ceil(x_j)+W_ij mod g, represented in {1,...,g},
+ W_ij=(1-e_i)R_i + e_j J_j - [j<i].
+
+Every W_ij is -1, 0 or 1 since all long columns precede the short ones.
+Write c_l=ceil(lg/h) and delta_l=c_l-lg/h. The actual cost is the sum
+of distances of the ordered d_j to c_l, by the same cumulative count
+argument as in Section 1, now on integer sites 1,...,g. Matching d_j
+to the rank l of x_j gives an upper bound, since the ordered matching
+minimizes absolute distances. In each summand the added cost is at most
+
+ |theta_ij+W_ij-1/2| + |delta_l-1/2| + g [wrap],
+
+where wrap means ceil(x_j)+W_ij lies outside 1,...,g. The two centered
+sums with W omitted contribute exactly
+   R = 2 sum_{j=1}^{h-1}|j/h-1/2|,
+since each list contains all h-1 fractions once.
+
+By the triangle inequality the additional cost is at most |W_ij|.
+In each unordered pair
+   M_i E|W_ij|+M_j E|W_ji| <= (M_i+M_j)/2.
+For equal lengths the two probabilities of a unit displacement are
+t and 1-t. In a mixed pair the long tag contributes zero and the short
+tag contributes m((1-t)^2+t^2). Summing over pairs and dividing by n
+gives at most (h-1)/2.
+
+For the wrap probability let r=floor(g/h)>=3 and let L be the cyclic
+law of the difference of two independent Bin(k,t), k=m-1. It is
+symmetric decreasing in cyclic distance by the adjacent-difference
+argument of notes/unequal.tex, Section 3. Condition on R_i,R_j,J_j.
+When |W_ij|=1 exactly one residue of the remaining difference can wrap.
+Let l be the cyclic distance of l_j-l_i from zero modulo h. A wrap
+requires x_j within one of an endpoint of (0,g). The final trials
+R_j-R_i shift by at most one, so the required residue is at distance
+strictly greater than lg/h-2, hence at least lr-1. The conditional
+probability is bounded by |W_ij| L(lr-1).
+
+Since L(lr-1) is symmetric in the two indices, the preceding weighted
+pair bound, after summation and division by n, bounds the expected
+number of wraps by half the sum
+over the h-1 other lattice sites of L(lr-1) from any fixed lattice site.
+This latter sum is at most 1/(r-1). Indeed at each of the distances
+l=1,...,floor(h/2) use the r-1 radii (l-1)r+1,...,lr-1 with both
+signs. They are disjoint and strictly below g/2, and each probability
+is at least L(lr-1). There are at most two lattice sites per distance.
+The total mass available is at most one. Hence
+
+ F(t)/g <= F_* + (R+(h-1)/2)/g + 1/(2(r-1)),                 (4)
+
+using m>=r. The ideal expectation is independent of the tag column,
+so the weighting M_i/n causes no further change.
+
+4. Benchmark comparison
+
+On each interval of constant q=floor(hp), the function
+f(p)=E|Bin(h-1,p)-q| is convex and has slopes bounded by h-1 in
+absolute value. B/g is the trapezoidal rule with spacing 1/g,
+including zero endpoint values. Every cell without a jump overestimates
+the integral. Each of the h-1 jumps is interior to a separate cell.
+For a jump splitting one cell into lengths a and b, integrate the
+two convex chord bounds on the pieces. The excess over the single
+trapezoid is at most |a-b| times half the absolute jump plus (h-1)ab,
+by the slope bound on each piece. Thus
+
+ B/g >= B_* - J/(2g) - (h-1)^2/(4g^2),
+ J = sum_{q=1}^{h-1} |1-2 Pr(Bin(h-1,q/h)<=q-1)|.                (5)
+
+5. Two bounds for the same integrand
+
+Fix a proposed lower threshold G>=150, G>=3h, and g>=G. Use r_0=floor(G/h).
+Write s=k t(1-t)/g^2. The extra factor in (3) after removing k powers
+of the squared modulus is at least 1-(pi/G)^2. Also
+4 pi^2/(1-(pi/G)^2)<39.5. Applying log(1-z)>=-z/(1-z) to the other
+k factors and combining (3)–(5) gives
+
+ (B-F(t))/g >= C exp(-39.5s)-E,
+ C = C_h(1-(pi/G)^2),
+ E = (R+(h-1)/2)/G + 1/(2(r_0-1)) + J/(2G) + (h-1)^2/(4G^2).
+
+For the other bound, let T be the total variation distance of Bin(k,t)
+mod g from uniform. For each tag and direction, condition on the tag
+phase j. Let mu be the mean of the remaining hits and put p=d/g and
+delta=mu-(h-1)p. Section 2 of notes/ranges.tex gives |delta|<=2T by
+the common full shift and deletion. The uniform average of delta over
+j vanishes, and the tag law has total variation distance at most T.
+Hence |E delta|<=4 T^2. Equalizing the independent hits at this fixed
+mean and expanding the binomial loss at p gives an upper bound on
+the conditional excess of s_q(p) delta + M_q delta^2, where
+
+ s_q(p)=1-2 Pr(Bin(h-2,p)<=q-1),
+ M_q=(h-2)/(h-1) Pr(Bin(h-3,(q-1)/(h-3))=q-1) for 1<=q<=h-2,
+ M_0=M_{h-1}=0.
+
+Indeed the second derivative in the mean is twice (h-2)/(h-1)
+times the q-1 atom on h-3 trials, maximal at the parameter shown.
+The endpoint losses are affine. For 501<=g<=1000 put G=501 and
+M=sum_q M_q. The sum of the linear terms is nonpositive by
+audit/third/reverse/reverse.txt. Each q occurs at most g/h+1 times,
+so the normalized excess is at most 4(1/h+1/G)M T^2.
+For g>1000 put G=1001. The absolute slopes and M_q are at most one.
+Using |E delta|<=4T^2 and E delta^2<=4T^2 gives at most 8T^2 in total
+after normalization.
+
+Parseval and Cauchy–Schwarz give T^2 <= 1/(2(exp(39s)-1)) at s>0.
+Indeed each pair of frequencies of distance j contributes at most
+exp(-4s g^2 sin^2(pi j/g))/2 to this upper bound before summation.
+For j=1,2 use monotonicity of g sin(pi j/g) starting at g=100,
+and for j>=3 use g sin(pi j/g)>=2j, to get 4g^2 sin^2(pi j/g)>=39j.
+It follows that
+
+ (B-F(t))/g >= -beta/(exp(39s)-1),  beta=2(1/h+1/G)M or 4, respectively.         (6)
+
+6. An integer integral certificate
+
+Put y=k/(2g^2)>0, x=kt/g^2, so 0<=x<=y and s=x(1-x/(2y)).
+For y<=1 set x=yu, 0<=u<=1. Cover both y and u by N=400 equal cells
+on [0,1]. Since s=yu(1-u/2) increases in both, on each rectangle use
+the upper corner for C exp(-39.5s)-E and the lower corner for (6).
+Take the larger lower bound. For each y cell the sum over u divided
+by N bounds the mean integrand from below.
+
+For y>=1 on 0<=x<=1, x(1-x/2)<=s<=x. Use the same two bounds on
+the N cells in x with these lower and upper arguments. For x>=1,
+s>=x/2, so by (6) the remaining integral costs at most
+2 beta/(39(exp(39/2)-1)) < 10^(-8), using beta<6.
+These checks also give a positive lower limit of D_n at fixed gaps,
+since n g^3/k tends to h g^3 and the last row has positive margin.
+
+Run python3 cutoff.py with NumPy and assertions. The program uses
+exact fractions for J, M, R and the comparison constants.
+Machin's formula with alternating series bounds gives pi between
+3.14159265 and 3.14159266. A degree 11 sine lower bound on [0,pi/2]
+at the lower argument and the upper pi in the denominator lower bound
+C_h. With P0=10^6 round C down and E,beta up at this scale.
+For K=2^17, round the lower and upper s arguments outward to multiples
+of 1/K. Lower bound exp(-39.5j/K) by (1-39.5/K)^j, rounding down at
+every multiplication on the 2^48 lattice. Upper bound exp(-39j/K) by
+(1+39/K)^(-j), rounding up on the same lattice. The map v/(1-v)
+is increasing. Round the two final table entries down for the positive
+term and up for the magnitude in (6), at scale P0. At a zero lower
+argument use the constant -3, weaker than the first bound as E<2.
+
+The powers and fractions use arbitrary precision. For NumPy int64,
+the largest grid numerator before division is at most 2N^3 K+2N^3.
+The negative table entries have magnitude below 10^10 and the scaled
+beta is below 6 P0. The maximum with the first bound is in [-2,1]
+in real units, so summing N cells at scale P0^2 is safe. Each printed
+margin is the smallest of these 401 row sums, with the tail allowance
+already subtracted in the last row. Divide by N P0^2 for real units.
+
+The columns of cutoff.log give the margins at G=501 and G=1001,
+respectively. The bounds using each G are uniform in its stated range.

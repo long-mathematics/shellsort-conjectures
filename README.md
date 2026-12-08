@@ -1,10 +1,10 @@
 # Shellsort conjectures
 
-[Main proof, 9 pages](reports/decreasing-gaps.pdf) · [Report guide](reports/README.md) · [Fifteen research questions](QUESTIONS.md) · [Literature](LITERATURE.md) · [Reproduction instructions](REPRODUCE.txt)
+[Decreasing gaps](reports/decreasing-gaps.pdf) · [Increasing gaps](reports/increasing-gaps.pdf) · [Report guide](reports/README.md) · [Fifteen research questions](QUESTIONS.md) · [Literature](LITERATURE.md) · [Reproduction instructions](REPRODUCE.txt)
 
-Our proposed proof of the second Janson–Knuth conjecture covers **every decreasing coprime gap pair**, including unequal column lengths. For increasing gaps the general question remains open. The [complete increasing-gap table](audit/third/moments/survey.tsv) records 305 certified pairs and 217 inconclusive outcomes in the range tested.
+Our proposed computer-assisted proof of the second Janson–Knuth conjecture covers **both orders of every coprime gap pair**, including unequal column lengths. It also gives the equality cases and a positive limiting deficit for fixed nonunit gaps.
 
-The [latest internal audit](audit/decreasing/README.txt) covers the decreasing-gap proof. These AI-assisted drafts still need independent review. We make no priority claim.
+These AI-assisted research drafts need external review. See the [decreasing-gap audit](audit/decreasing/README.txt) and [increasing-gap proof and verification guide](audit/increasing/README.txt) for the scope of the internal checks. We make no priority claim.
 
 ## Three passes
 
@@ -17,7 +17,7 @@ $$
 [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) ask two questions about the difference $D_n=n\psi(h,g)-\mathbb{E} I_3$.
 
 * **Size of the error.** For $n>h>g>1$ the [original argument](notes/three.tex) gives $|D_n|=O(g^3h^{3/2})$. A common random shift evaluates a sum of marginal expectations. Independent columns then give the variance bound. The [audit](audit/) found no substantive defect.
-* **Sign of the error.** For $h>g>1$ the [computer-assisted argument](reports/decreasing-gaps.pdf) gives $D_n\ge0$ for every $n\ge1$, with equality exactly at $(n,h,g)=(2,3,2)$.
+* **Sign of the error.** For coprime $h,g>1$ the [decreasing](reports/decreasing-gaps.pdf) and [increasing](reports/increasing-gaps.pdf) arguments give $D_n\ge0$ for every $n\ge1$, with equality exactly at $(n,h,g)=(2,3,2)$. A unit gap always gives equality.
 
 ### How the decreasing-gap argument works
 
@@ -35,15 +35,20 @@ For $n<h$ a [two-chain calculation](audit/third/analytic/below.txt) reduces the 
 
 The [cycle argument](reports/remainders.pdf) gives another proof for several remainder classes and an exact obstruction at $(h,g,n)=(13,12,23)$. The restored parameter can lie outside the entire root interval of the marked polynomial. The sign inequality holds in that example. The [third audit](audit/third/README.txt) distinguishes the checks of existing results from the new proofs.
 
-### What remains when $g>h$
+### How the increasing-gap argument works
 
-[Janson and Knuth](https://arxiv.org/pdf/cs/9608105) specify coprimality without imposing the gap order. A unit gap gives equality. [Section 8](reports/decreasing-gaps.pdf) covers all $n\le g$ and, for every length, the cases [first gap two](reports/remainders.pdf), [first gap three](audit/third/h3/three.txt) and $h\ge1000$.
+The [companion paper](reports/increasing-gaps.pdf) treats the order $g>h$. Section 8 of the [decreasing-gap paper](reports/decreasing-gaps.pdf) supplies the case $n\le g$. Earlier arguments cover [first gap two](reports/remainders.pdf), [first gap three](audit/third/h3/three.txt) and [first gaps at least 1000](reports/sign-ranges.pdf).
 
-The [Fourier calculation](audit/third/moments/implementation.txt) tests all 522 coprime pairs with $19\le h<g\le59$. It proves strict positivity at every length for 305 pairs, including all 213 in the original calculation. For the other 217, the upper bound does not determine the sign. **Any counterexample would require $n>g>h$ with $4\le h\le999$, outside the 305 certified pairs.** The [linear estimates](audit/third/reverse/reverse.txt) cover a wider range.
+| Remaining range for $n>g>h$ | Proof |
+|---|---|
+| $4\le h\le48$, $g\le100$ | [Group frequencies before taking absolute values](audit/increasing/orbits/proof.txt). The [new table](audit/increasing/orbits/all.tsv) also covers first gaps up to 59, including all 217 inconclusive pairs from the [old survey](audit/third/moments/survey.tsv). |
+| $4\le h\le48$, $101\le g\le500$ | [Initial interval and Fourier tail](audit/increasing/window/proof.txt). All [10,911 pairs](audit/increasing/window/all.tsv) pass with the omitted terms charged to the first frequency. |
+| $4\le h\le48$, $g\ge501$ | [Circle comparison](audit/increasing/circle/circle.txt). A counting identity gives an estimate uniform in the second gap and column length. |
+| $49\le h\le999$, $g>h$ | [Dispersion estimate](audit/increasing/dispersion/dispersion.txt). A separate [arithmetic check](audit/increasing/dispersion/audit.txt) recomputes the bounds. |
 
 ### Fixed gaps and optimal cost
 
-For fixed coprime gaps $h,g>1$, the [finite equation](notes/fixed.tex) gives a rational limit for $D_n$. [Section 9](reports/decreasing-gaps.pdf) proves strict positivity of this limit for every decreasing pair and every increasing pair for which we prove the sign at all lengths. In particular, the 305 increasing pairs satisfy $D_n\ge g\epsilon/4$ for $n\ge h$, where $\epsilon=8165417549\cdot2^{-38}$.
+For fixed coprime gaps $h,g>1$, the [finite equation](notes/fixed.tex) gives a rational limit for $D_n$ with error $O_{h,g}(1/n)$. [Section 9 for decreasing gaps](reports/decreasing-gaps.pdf) and [Section 8 for increasing gaps](reports/increasing-gaps.pdf) give strict positivity in both orders.
 
 The [leading cost](notes/full.tex) and [separation argument](notes/separation.tex) concern optimization over all decreasing triples. The approximate constant 0.60827 is numerical. The [400-cell certificate](checks/certify.py) addresses coprimality. Older reports record the state of the research when written.
 

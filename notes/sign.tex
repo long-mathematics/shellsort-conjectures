@@ -40,7 +40,7 @@ For coprime integers $h>g>1$ and $n\ge h$,
 \]
 This proves the proposed sign in the usual decreasing order. The wording
 in \href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}
-only specifies coprimality. Sections 8--9 give partial results for $g>h$
+only specifies coprimality. Sections 8--9 give inputs for the \rep{increasing-gaps}{companion proof} for $g>h$
 and a positive limiting deficit for every nonunit pair covered here.
 This draft and its computations have had internal checks. Independent
 review is needed.
@@ -285,7 +285,7 @@ test is below $6{,}500{,}000$ in real units. The stored values fit signed
 64-bit integers and products use 128 bits. An independent rebuild with
 undefined-behavior checks gave the same largest prefix.
 \newpage
-\hd{7. Shorter inputs and the remaining question}
+\hd{7. Shorter inputs and equality}
 \noindent
 \textbf{Corollary.} For every coprime $h>g>1$ and every $n\ge1$,
 $\E I_3\le n\psi(h,g)$. Equality holds exactly when
@@ -326,7 +326,7 @@ if $h>3$. Thus each loss exceeds $1/2$ for $h>3$, giving strictness at
 $n=g$. Interior chord points are strict by the positive second differences.
 For $h=3$, $g=n=2$ both sides equal $1/2$.\hfill$\square$
 \newpage
-\hd{8. What remains for increasing gaps}
+\hd{8. Earlier estimates for increasing gaps}
 \noindent
 A unit gap gives zero deficit. For $g>h>1$ the cases $h=2$ and $h=3$
 are treated in the \rep{remainders}{cycle note} and the
@@ -373,11 +373,11 @@ $2g\le3h-12$ checked separately by \texttt{--reverse}. For the other
 217 pairs the test is inconclusive. A positive upper bound cannot show
 that the original deficit is negative.
 
-\sub{Open range.}
-A counterexample would require $n>g>h$ with $4\le h\le999$,
-outside the 305 certified pairs. The linear term alone is controlled
-for $h\le18$ at every larger gap and through $g=1000$ for the remaining
-first gaps. A uniform nonlinear comparison is still missing.
+\sub{Subsequent work.}
+These estimates leave $n>g>h$, $4\le h\le999$, outside the 305 pairs.
+The \rep{increasing-gaps}{companion proof for increasing gaps} treats
+that range by a stronger signed Fourier comparison, a circle identity
+and a dispersion bound. It includes every inconclusive survey row.
 \newpage
 \hd{9. What the certificates imply for fixed gaps}
 \noindent

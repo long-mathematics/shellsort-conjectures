@@ -1,0 +1,3 @@
+90 fixed-threshold checks passed on a 500-cell grid.
+Threshold 501 minimum lower margin in units 1/(500*(2*10^6)^2), h: 5026517420618 4
+Threshold 1001 minimum lower margin in units 1/(500*(2*10^6)^2), h: 5744352539596 4

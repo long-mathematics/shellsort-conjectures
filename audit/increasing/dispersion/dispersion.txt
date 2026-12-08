@@ -1,0 +1,273 @@
+Dispersion on a sparse residue cycle
+8 December 2026
+
+Theorem. If 49 <= h <= 999 and g > h is coprime to h, the strict
+Janson–Knuth sign holds for every input length n >= 1. In fact the
+pointwise estimate F(t)<B holds for n>=h. This supplements Theorem A
+of notes/ranges.tex, which starts at h=1000.
+
+Inputs and normalization
+
+Use Sections 1, 2, 4 and 7 of notes/convex.tex, Sections 2 and 3 of
+notes/ranges.tex and Sections 2 and 3 of notes/sign.tex. These arguments
+use only coprimality in the counter identity and mean bound. The two
+extreme thresholds are treated separately below. For n<h use the case
+n<=g of sign.tex Section 8. For n>=h put n=mh+b with 0<=b<h, N=h-1.
+It suffices to consider 0<=t<=1/2 by reversal. Write a=t(1-t),
+u=h^(-1) modulo g, v_i=iu, e_i=[i<b], M_i=m+e_i. A tag in column i
+has probability M_i/n and phase C_i=v_i+Bin(M_i-1,t). Each other full
+column has independently distributed phase v_j+Bin(M_j,t).
+
+Pair directions d and g-d with 1<=d<=g/2. Write p=d/g, q=floor(hp)
+and average arcs starting just after j=C_i and j=C_i-d, each of length d.
+Complementing the second count makes both thresholds q, since
+floor(h(1-p))=N-q. The paired bound has multiplicity two except at
+2d=g, where it has multiplicity one. In this last case the two losses
+agree by complementation. Given i and j, let z_k be the full column k
+hit probability, including a fresh full copy at i. Let Q be the sum of
+the independent hits for k different from i. Write
+
+  X_j = sum_k z_k - hp,     B_i = z_i-p,     mu = sum_{k!=i} z_k,
+  delta = mu-Np = X_j-B_i,   G = sum_{k!=i}(z_k-mu/N)^2.
+
+Here B_i denotes the deleted deviation. B without a subscript denotes
+the sum of the benchmark losses. For the marginals, use common shifts
+Y=Bin(m,t), Z=Ber(t) for the m base trials and the extra trial. The
+h physical residues then form [0,h)+hY+bZ modulo g. Consequently
+|mu-q|<=1, and X is a smoothing of a centered function taking only
+the values -{hp},1-{hp}. We use normalized L2 over the g phases.
+
+Define lambda=|1-t+t exp(2 pi i/g)|, alpha=lambda^m and
+
+  r_k=sin^2(pi k/g)/sin^2(pi/g),   1<=k<=g/2.
+
+The k-th multiplier for Y has modulus at most alpha^r_k by
+1-r_k x <= (1-x)^r_k at x=4a sin^2(pi/g). In particular
+||X||_2 <= alpha sqrt(V), V={hp}(1-{hp}).
+
+1. Near the endpoint
+
+Take c=.985. If alpha>c, then
+  ma/g^2 <= -log(c)/(2g^2 sin^2(pi/g)) < .000773.
+Use g>=50, g^2 sin^2(pi/g)>9.85 and -log(c)<=1-c+(1-c)^2/(2c).
+The variance argument of ranges.tex Section 3 gives, more precisely,
+
+  Var Q <= 1+(h/g)(2 sqrt(ma/3)+Pr(Z+Z'>0))
+        <= 1.75+.0321 h.
+
+Indeed the width of the two common shifts and their possible extras is
+at most |Y-Y'|+[Z+Z'>0], with primed variables independent copies.
+Each boundary can cross at most 1+(h/g)W sites for width W by
+telescoping. The variance is half the disagreement sum. The quantile
+bound gives E|Y-Y'|<=2 sqrt(ma/3), and 2t-t^2<=3/4.
+Thus E|Q-q|<=sqrt(2.75+.0321 h). The benchmark B/(g-1) is at least
+sqrt(pi/32) (sqrt(h-1)-2/sqrt(h-1)), by convex.tex Section 2.
+After squaring, the lower bound strictly wins at h=49 and its slope
+is greater for every h>=49. This proves F(t)<B here.
+
+2. Smoothing away from the endpoint
+
+Assume henceforth alpha<=c. Then m>=g^2/332 because
+1-c^2 <= 4ma sin^2(pi/g) <= m pi^2/g^2. For the cyclic law K_l of
+Bin(l,t) define J(K)=sum_z |K(z+1)-K(z)|/2. We will use
+
+  J(K_l) <= 27 alpha/g,      l=m-1,m.                         (1)
+
+For alpha>=.75, reducing an ordinary unimodal mass function modulo g
+cannot increase this half variation, which before reduction equals its
+maximum mass. Fourier inversion on the line bounds that mass by
+sqrt(pi/(8la)), by integrating exp(-2la theta^2/pi^2) over the real line
+with factor 1/(2 pi). Also
+  (m-1)a >= g^2 (1-alpha^2-pi^2/2500)/(4 pi^2).
+Hence (1) follows from
+  pi^3/2 < 27^2 alpha^2 (1-alpha^2-pi^2/2500),
+checked at .75 and .985 by concavity in alpha^2.
+
+For alpha<=.75 let z=lambda^(m-1), so z^2<=alpha^2/.996<.57.
+Cauchy–Schwarz and Parseval give
+  J(K_l)^2 <= (2 pi^2/g^2) sum_{k=1}^{floor(g/2)} k^2 z^(2r_k).
+Since r_k >= .4 k^2, for k>=2 we have r_k-1>=2(k-2).
+The sum is at most z^2(1+sum_{k>=2} k^2 (.57^2)^(k-2)).
+This gives (1).
+
+The h phases of any translated physical h-run have counts in each
+cyclic interval within one of h times its uniform mass. This is the
+same telescoping count used for the counters. Taking a cyclic primitive
+of the counting measure minus h/g gives range at most one. Centering
+that primitive and summing by parts bounds its original discrepancy
+against any function f by J(f). In particular convolving this h-run
+with K_{m-1} gives a density relative to uniform within 27 alpha/h of
+one. For tag weights m on each column, conditioning on the shared extra
+bit gives precisely such a translated run, then the common m-1 shifts.
+The additional unit weight on each of the first b columns has distinct
+initial phases, so its unnormalized probability at any phase is at most
+one after smoothing. Thus for either orientation the tag density w obeys
+
+  w <= K = 1+34/h,
+
+since g/m<=332/g<7. For g>1000 we also have the two-sided bound
+  |w-1| <= (27/h+.009) alpha.                                (2)
+Indeed the additional component has mixture weight b/n<=1/m. Its
+normalized law is a mixture of translates of K_m, whose density differs
+from one by at most g J(K_m). Apply (1) and 27/m<.009.
+
+3. A stronger estimate for X when g>1000
+
+For g>1000 put xi=min(1/2,3h/1000). We claim ||X||_2<=xi alpha.
+Only the second bound needs proof. At frequency k!=0 the initial
+h-run count, as a function of arc start, has normalized Fourier modulus
+
+  |sin(pi k d/g)| / (g |sin(pi k u/g)|).
+
+Indeed the geometric sum over the h columns cancels the sine denominator
+of the d-arc, since hu=1 modulo g. For 1<=k<=g/4 with k<h, the distance of
+ku/g to the nearest integer is at least (1-k/g)/h. Multiplying that
+signed difference by h gives k/g plus an integer, and the integer
+cannot be zero unless h divides k.
+The modulus is therefore at most 2h/(3g). On this quarter of the
+spectrum r_k >= (8/pi^2) k^2 > .8 k^2 by the sine chord on [0,pi/4].
+Hence the sum of alpha^(2(r_k-1)) over these k is at most
+  c^(-2) sum_{k>=1} exp(-.024 k^2) < 6/c^2
+by the Gaussian integral. Accounting for both signs of k, the resulting
+squared norm divided by alpha^2 is at most (8/9)(6/c^2)(h/g)^2.
+All omitted frequencies of radius k>=h or k>g/4 have r_k>=960 by
+r_k>=.4 k^2. The entire unsmoothed squared norm is V<=1/4, so their
+contribution divided by alpha^2 is at most c^(2(960-1))/4 < 10^(-9).
+Together these estimates give ||X||_2^2/alpha^2 <= 9(h/1000)^2.
+
+4. Control of deletion, mean and spread
+
+For any cyclic law with Fourier moduli at most z^r_k and 0<z<=.8,
+the total variation distance T from uniform satisfies
+  T^2 <= (z^2/2) sum_{k=1}^{floor(g/2)} z^(2(r_k-1))
+      <= (z^2/2) [1+.8^5+.8^15+.8^10/(1-.8^7)] < .785 z^2.    (3)
+Use Parseval with Cauchy–Schwarz, r_k>=.98 k^2 for k=2,3 (g>=50)
+and r_k>=.4 k^2 for k>=4. The weak exponents displayed suffice.
+
+The paired deletion bound in convex.tex Section 7 gives
+  E B_i^2 <= .52 alpha^2.
+That envelope uses only g>=15 and the number of trials in the fresh
+column at least m, so applies here. By Cauchy–Schwarz and the density
+bound, for either regime set
+
+  xi=sqrt(V) for g<=1000,   xi=min(1/2,3h/1000) otherwise,
+  D=(sqrt(K) xi + .722)^2.
+  E delta^2 <= D alpha^2.                                    (4)
+
+For g>1000 the following additional estimate controls the slope term.
+Averaging over both tag counts and orientations, conditional on column i,
+
+  0 <= E B_i <= .8 alpha^2.                                  (5)
+
+Indeed the difference between a fresh count and the tag count is the
+difference of two independent Bin(M_i-1,t) variables plus an independent
+extra bit. The symmetric difference law is decreasing in distance from
+zero, as shown in Section 3 of unequal.tex. The event averaged over
+orientations has expectation half the mass of {1-d,...,d}. The extra bit
+does not affect that mass by symmetry. These are 2d most probable sites,
+so the mass is at least 2d/g. For alpha>=.8, 1/2<=.8 alpha^2 bounds the
+deviation. For alpha<.8 the difference law satisfies (3) with
+z=lambda^(2(M_i-1))<=alpha^2/.996<.8. Half its total variation distance
+bounds the deviation as required. By (2) and the zero mean of X,
+  |E X_j| <= (27/h+.009) xi alpha^2.                           (6)
+
+For the spread let x(v) be the probability of v+Y in {1,...,d} minus p.
+Its uniform mean square is at least A alpha^2 from the first harmonic pair,
+where A=2(sin(pi p)/pi)^2. We claim
+
+  J(x^2) <= 1.57 alpha^2.
+
+The arc indicator is cyclically unimodal and remains so under a Bernoulli
+convolution. Indeed the increments on a cycle have one nonnegative and
+one nonpositive block. Averaging adjacent increments can change signs
+only on the two edges separating blocks and preserves this property,
+also when a block is a singleton or some increments vanish. Subtraction
+of p leaves the property unchanged. Therefore J(x^2) is at most
+(max x)^2+(min x)^2. For alpha>=.8 this is at most
+(1-p)^2+p^2 <= 1 <= 1.57 alpha^2. For alpha<.8 both absolute extrema
+are at most T for K_m and (3) applies.
+
+Applying the run discrepancy bound of Section 2 to x^2 thus gives at
+least (hA-1.57) alpha^2 on any translated physical h-run. Averaging over
+the extra bit to handle long columns costs at most .5 alpha^2 in the
+sum of squared deviations. In fact the correction is a times a partial
+sum of (x(v+1)-x(v))^2 at distinct phases. The full sum is at most
+2 alpha^2 by convolution of the two boundary increments. Deletion
+subtracts B_i^2, and recentering subtracts delta^2/N. Thus
+
+  E G >= R alpha^2,     R=max(0,hA-2.59-D/N).                (7)
+
+5. Direction summation
+
+Put s=1-2 Pr(Bin(h-2,p)<=q-1). By Taylor expansion and quantitative
+equalization as in sign.tex Section 3 or convex.tex Section 4, the
+excess over f_d(p) is at most
+
+  s E delta + M E delta^2 - gamma E G.
+
+For q=0 take M=gamma=0 and s=1, since the loss is affine on the support.
+For q>=1 put k=q-1, l=N-q-1. For h<=140 use M=(N-1)/N times the
+Bin(k+l,k/(k+l)) atom at k. For h>140 use M=1 if k=0, and the
+Stirling upper bound of convex.tex otherwise. For h<68 use the
+fixed-mean scalar certificate from sign.tex with the extra h=60,...,67
+rows calculated by exactly the same program. Its reduction concerns
+only the interval |mu-q|<=1 and is independent of gap order. For h>=68
+use gamma from convex.tex Section 4.
+
+If g<=1000, the sum of the linear terms is nonpositive by the reverse
+linear certificate of audit/third/reverse/reverse.txt. Thus the required
+sufficient test is positivity of the sum of gamma R - M D. For h<=74
+the program directly evaluates all d, using p=min(d/g,1-d/g) for the
+paired threshold and A, and the symmetric V of the original d. For
+h>=75 it groups the directions into cells Q=floor(hd/g), using
+q=min(Q,N-Q), p>=q/h after pairing and V<=1/4. Each cell count is
+floor(g(Q+1)/h)-floor(gQ/h), less one for the last cell.
+
+For g>1000 the linear certificate is not needed. For each cell of paired
+threshold q take S>=|s| and L>=max(0,-s) throughout the cell. Through
+h=140 these follow by evaluating the increasing slope at p=q/h and
+p=(q+1)/h with q fixed. Above h=140 use the bound of ranges.tex Section 2,
+S=L=min(1,sqrt(2h/(q(h-q)))) when q>0. In the affine case S=1,L=0.
+Use A at p=q/h in the lower bound. By (4)–(7) a sufficient positive
+score, summed with the cell counts just described, is
+
+  gamma R - M D - S (27/h+.009) xi - .8 L.
+
+Let b0=floor(1000/h), W the sum of the h scores and W_- the sum of
+their negative parts taken with minus signs, so W_-<=0. Every cell
+count is floor(g/h) or floor(g/h)+1, by coprimality and the exclusion
+of d=g. The sum is at least floor(g/h)W + W_-.
+The program checks W>0 and b0 W + W_->0, sufficient for every g>1000.
+All the covered inputs therefore have strictly positive deficit.
+
+6. Arithmetic and reproduction
+
+Run from this directory with MOM the path to audit/third/moments.
+Keep assertions enabled. The decreasing and reverse linear inputs
+and the beta=.52 envelope are checked by the repository's main runner.
+
+  python3 "$MOM/scalar.py" 60 67 | diff -u extra.tsv -
+  python3 dispersion.py "$MOM/scalar.tsv" | diff -u dispersion.log -
+
+When using pipelines, enable pipefail. The verifier uses Python integers
+for the transcendental enclosures, atom bounds and exact slopes. Take
+P=10^6. Lower sine via Taylor degree 11 at a downward-rounded pi
+multiple and replace pi by an upper bound in the denominator. The
+gamma integral uses a lower bound on V_* floored to multiples of 1/32
+and 128 right rectangles. At v>2 put x=2/(v-1) in (0,2) and invert
+1+x+x^2/2+x^3/6+x^4/(24(1-x/5)), an upper bound for exp(x) by the
+geometric tail. All other logarithmic and trigonometric constants used
+above are justified by the elementary inequalities in constants(),
+using 3.14159<pi<3.14160 from the quantitative note.
+
+The array operations use signed int64. For the loading D, round P xi^2
+upwards and obtain an integer upper bound for P sqrt(K) xi. A floating
+proposal is checked by integer squaring. Its target is at most 5*10^11.
+The score terms are in units P^(-2), with each subtracted cost rounded
+up, each gain rounded down. With h<=999, K<2, D<3 and all scalar
+coefficients at most one, an individual absolute score is below
+1005 P^2 units. No finite sum uses more than 1000 directions or cells.
+The infinite-row multiplication by b0 is done in Python integers.
+The observed lower margins, with different normalizations in the two
+regimes, appear in dispersion.log. These are coefficients in the proof,
+not uniform lower bounds on the deficit as n and the gaps vary.

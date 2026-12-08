@@ -1,0 +1,128 @@
+Internal audit of orbits.cpp and data.py
+8 December 2026
+
+No sign error or missing frequency found. This check concerns the
+retained terms and the stated large-g tail. It assumes the original
+counter identity and the fixed-mean scalar input. The short window
+also requires n>g and sigma=(m-1)t(1-t)/g^2>=.00045.
+
+Scalar preparation
+
+The affine cases q=0,N have M=c=0 and exact slope +1 or -1.
+Otherwise complement first if necessary so q<=N/2. For q=1,
+f(u)=Nu-1+2(1-u)^N has decreasing second derivative. In the Taylor
+remainder divided by (u-p)^2 the maximum is at u=0 (integrate
+f''(p+s(u-p)) against 1-s). Clearing N^2 gives the coded M.
+
+One delicate case is (h,g)=(4,7). The special value c=1/5 would be too
+large for the scalar saving alone. It is valid with this particular M.
+Write u=mu/3, Delta_i=z_i-u. The equalization gain is exactly
+(1-u)G+2 prod Delta_i, at least (1-4u/3)G. Indeed if the product is
+negative there is one negative entry -a, a<=u, and the other two sum
+to a. Their product is at most a^2/4 and G>=3a^2/2. The unused Taylor
+allowance is 2u(u-p)^2 by expanding the cubic. For 3/5<=u<=2/3,
+p<=3/7 and G<=3u(1-u), it therefore suffices that
+2(u-3/7)^2 >= (4u-12/5)(1-u). The difference decreases to a positive
+value at 2/3. For smaller u the saving itself suffices. No other override
+is needed.
+
+Orbit and power transfer
+
+The reduced pair k,l has third frequency r=-k-l. A sorted pair of the
+two smallest residues specifies the third uniquely modulo g. The inner
+loop includes one representative k<=l with multiplicity two except at
+equality. Thus each allowed ordered pair enters its triple exactly once.
+For a zero frequency it is always the r of the original pair. The other
+two are opposites and the multiplier is the real radial weight at their
+common radius. The compressed index used in the window calculation increases strictly
+on the allowed residues, including 0, and its two branches have disjoint
+images since g>=101. Restriction to three retained radii therefore
+preserves entire orbits.
+
+For nonzero k,l,r, let H>=M>=L be their three radii, d=max(1,floor(M/2)).
+Put a=t(1-t), Z_k=1-t+t w_k, P=Z_k Z_l Z_r, and R_j=|Z_j|^2.
+Then |P|<=R_M<=R_d and
+ P-R_H = a ((1-t)A+t conjugate(A)),
+ A=w_k+w_l+w_r-1-2 Re w_H.
+If d<H, for e=m-1 telescoping powers gives
+ |P^e-R_H^e| <= |A| (R_d^e-R_H^e) / (2(Re w_d-Re w_H)).
+The formula holds at a=0 and e=0 by continuity or direct substitution.
+Thus charging the transfer at radius d and real part minus transfer at H
+is valid. The two three-quarter tests are only a branch choice. The
+fallback uses |P|^e <= (R_M^e+R_H^e)/2 and charges both rows, also if
+their radii agree. Input roots are within one lattice unit in complex
+norm. Hence numerator.upper()+6 dominates |A|, while the subtraction
+of 4 in diff bounds the denominator downwards. All proposed square
+roots are checked by integer squaring.
+
+The two extra unmarked bits can be expanded independently even in U,
+since U is a sum of products of conditional probabilities. In the two
+deleted sums the factors e[-l], e[-k] arise from r+k and r+l. The
+correction for removing a common index twice has coefficient A+C.
+The long-tag phase contributes one further bit. The two common trials
+give 1, w_k+w_l, w_(k+l) in the homogeneous basis, so dividing by the
+degree-five binomials and left de Casteljau subdivision yields the
+coefficients on [0,1/2]. The weighted linear identity gives the exact
+radius k multiplier R_k^(m-1), with the Laplacian factor
+w_k+w_(-k)-2. The degree-five Bernstein coefficient of t(1-t) on
+this restricted interval is i(9-i)/80. For n=mh+b>g, the least possible
+m is floor((g+h-b)/h), so the short-window x endpoints indeed bracket
+x=1/m, with the power e held fixed. Group division adds less than two
+lattice units. No claim about signs at individual t samples is needed.
+
+Error check
+
+Use lattice 2^-39. The two Machin inequalities bracket pi with error
+under 2^-100. The reduced arguments have absolute value below 4. The
+order-49 Taylor remainder is bounded by 4^50/50!<2^-90. Two rounds at
+80 and 39 bits leave less than one unit in complex norm for every root,
+also for scalar data. A complex product or division contributes under
+two units beyond propagated errors. For a product use E1 B2+E2 B1+2
+with B bounding stored and true moduli. All arc transforms have error
+at most 3, the slope transform at most 8, the two matrices at most 15.
+Set U=h+1>=5. The phase sums have errors at most h (subtraction is
+exact in the stored sums), and their bit-weighted versions p,q,U_kl
+at most 3U. All have modulus at most U. The base A p q-C U_kl has
+error below 28 U^2. Each of f and v has error below 48 U^3 using
+|base|<=U^2+U, |A|,|C|<=1 and root modulus <=1+2^-39.
+The two weighted tag groups combined thus have error below 155 U^3.
+Multiplication by the common factors and averaging in the degree-five
+basis costs below 180 U^3 total, including rounding and subdivision.
+The linear terms are within this as well, by the same product rule.
+The 256 U^3 allowances cover grouping, endpoint division and truncation.
+In particular a small common denominator in the power transfer does
+not amplify a neglected coefficient error because the entire upper
+modulus includes its allowance before division.
+
+Before degree-five division, each coefficient is a sum of at most ten
+individual tagged terms of modulus below 6U^3, hence below 60*60^3*2^39
+in integer units even for h=59. A group has at most six ordered terms.
+A difference of two such groups is bounded by 72 U^3 even if baseM=1.
+The real-minus-transfer operation is bounded by two group moduli plus
+allowances. Linear products before division by 80 are bounded by
+200 U^2 times the lattice scale. These all fit signed 64 bits. Products
+before fixed-point division and the running sums use signed 128 bits.
+
+Short-window tail for 101<=g<=500
+
+For any omitted triple, the largest radius H>=50 and the two others
+sum to at least H by the circular triangle inequality. Decrease those
+two radii to sum to H. Then their squared sines sum to at least twice
+sin^2(pi H/(2g)), by the cosine addition formula and H<=g/2. As
+g sin(pi j/g) increases in g for fixed j<=g/2,
+ g^2 sum sin^2(pi radius/g) >= 101^2(sin^2(50 pi/101)
+                                +2 sin^2(25 pi/101)) > 20000.
+An omitted linear term has twice the squared sine at radius >=50 and
+satisfies the same lower bound. At sigma>=.00045, dividing out W_1
+costs at most exp(40 sigma) using -log(1-x)<=x/(1-x) and
+g^2 tan^2(pi/g)<10. Each tail multiplier is therefore bounded by
+W_1 exp(-39960 sigma)<W_1/60000000.
+
+The arc transform has absolute row sum <=H_250<7. Summing the two
+matrix bounds and using the actual deleted sums costs at most
+2h((h-1)^2+(h-1))*49 < 98 h^3. The linear sum costs at most
+4h(h-1)*7 <= 7h^3 since h>=4 and a times any Laplacian multiplier
+has modulus at most one. Thus total tail cost is bounded by
+(105/60000000)h^3 W_1 < h^3 W_1/400000. Adding this amount to every
+prefix is the required placement. The combined verifier rejects
+any nonnegative largest prefix, as in the full orbit check.

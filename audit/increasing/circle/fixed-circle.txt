@@ -1,0 +1,100 @@
+Independent arithmetic and review of the fixed circle thresholds
+8 December 2026
+
+For 4<=h<=48 we checked both fixed thresholds G=501 (linear certificate
+assumed through g=1000) and G=1001 (no linear certificate). The simpler
+coupling error and the constant beta=4 suffice. No defect found.
+
+Continuous identity and gain
+
+Integrate in the right endpoint z with arc (z-p,z] and p increasing.
+Just before each entry it contains precisely the points whose clockwise
+distance from the entering mark is at most p, excluding the mark itself.
+For each mark its entry length is uniform in z. The jumps of Phi_q
+therefore integrate to the marked cost on each length interval. At
+the internal boundary the difference of adjacent potentials is -s for
+s<=q and s-2q afterwards, giving |s-q|-q. The endpoint potential
+cancels the sum of q. With distinct points, ties in entry length for
+fixed z are impossible. The regular grid stays distinct under independent
+integer shifts divided by g because h and g are coprime.
+
+The extremal probability argument fixes the total mean and successively
+moves a pair to the boundary, preserving the chosen maximum. The
+binomial absolute loss at integer mean is twice the variance times its
+central mass. Dividing these formulas at (a-1,b) and (a,b) gives exactly
+(1-1/a)^a/(1-1/(a+b))^(a+b). Integrating the lower derivative bound
+1/(2x(x-1)) between a and a+b gives the stated square-root comparison.
+A wholly deterministic maximizer has zero cost. Thus the gain is the
+central mass times the sum of squared probability deviations. The pair
+of first Fourier coefficients has the displayed factor 2, also after
+integration over the random initial arc endpoint. This proves the
+continuous comparison without a normal approximation.
+
+Discrete coupling and the simpler error
+
+Subtracting the two lattice-site equations gives
+ (l_j-l_i)g/h = v_j-v_i-(j-i)/h.
+The ceiling adds [j<i] to the integer part after including the two
+binomial shifts and reducing modulo g. The tagged and unmarked extra
+bits therefore give exactly W_ij. Representing zero by g, not by 0,
+ensures that an actual tie never contributes a hit at d<g. The sum of
+absolute cumulative-count differences is the ordered matching cost,
+so a matching by the ideal ranks is an upper bound even with ties.
+
+The two centered ceiling-error lists are permutations of
+1/h,2/h,...,(h-1)/h before centering. Simply use the triangle inequality
+for each W_ij. For equal lengths, the two directions have probabilities
+t and 1-t of nonzero W. For a mixed pair, only a short tag gives a
+nonzero W and the weighted sum equals m((1-t)^2+t^2). Thus
+
+  M_i E|W_ij| + M_j E|W_ji| <= (M_i+M_j)/2.
+
+Summing over unordered pairs and dividing by n costs (h-1)/2, validating
+the simplified error term. Conditional on the final bits, a wrap with
+nonzero W requires a unique residue of the remaining difference. Its
+cyclic radius is strictly greater than l g/h-2, hence >=lr-1, where
+l is the lattice distance and r=floor(g/h). The remaining law is
+independent of these bits. For each l the two signed blocks of r-1
+radii lie strictly below g/2 and do not overlap the other blocks.
+The paired weight bound therefore also proves the wrap charge 1/(2(r-1)).
+
+For a benchmark jump let a,b be the split lengths and f_-,f_+ the
+two one-sided values. Twice the piecewise chord excess over the single
+chord is (a-b)(f_--f_+) + b(f_--f_left) + a(f_+-f_right). This gives
+the two trapezoid charges after using the absolute slope bound h-1.
+
+Large-s bound
+
+Each signed slope has magnitude at most one, so L<=h. In M the two
+extreme nonzero terms are <=1. The other h-4 are at most 1/2 since the
+two adjacent masses at a binomial integer mean are each at least half
+the central mass. Thus M<=h/2. In the unrestricted regime
+2(1/h+1/G)(M+L)<=3(1+h/G)<4 when G=1001. The code also checks this
+against rational evaluations of both endpoint slopes in every cell.
+The nonuniform tag law costs at most 4T^2 in the mean because the
+directional discrepancy has uniform mean zero and oscillation <=4T.
+Parseval gives the other factor 1/2 after pairing the frequencies.
+The changes of variable for y<=1 and y>=1 each have a positive constant
+Jacobian for fixed input. For the last row the integral of the far
+tail is at most 2 beta/(39(exp(39/2)-1)), below 10^(-8).
+
+Independent calculation
+
+Run python3 fixed-circle.py with NumPy and assertions. The code reads
+no other input. It uses 500 intervals in each coordinate and scale
+P=2*10^6. Alternating arctangents at 1/2 and 1/3 bound pi, and the
+degree-15 sine lower bound gives the gain. The two exponential tables
+are produced separately at each point j/2^17. At x=39.5 j/2^17 use
+(1-x/2^22)^(2^22) as a lower bound on exp(-x). The initial value is
+exact in units 2^-68, and 22 downward-rounded squarings preserve the
+bound. At x=39 j/2^17 use the reciprocal of (1+x/2^22)^(2^22) with
+upward rounding from the initial reciprocal onwards. This bounds
+exp(-x) above and therefore also bounds exp(-x)/(1-exp(-x)) above.
+Zero arguments are excluded from the negative comparison.
+
+Integer powers and all constant evaluations use arbitrary precision.
+The rectangular grid products before division are <=2 N^3 K+2 N^3
+for N=500 and K=2^17. With beta scaled below 6P and negative table
+magnitudes below 10^10, the raw negative product fits int64. Each
+maximum lies between -2 and 1 in real units, so each sum has magnitude
+at most 2 N P^2. All 90 alternatives passed. See fixed-circle.log.

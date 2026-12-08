@@ -3,8 +3,9 @@ Research drafts for review. The originals in the literature are linked in the no
 No files from the supplied paper or other preprints are needed to rebuild the PDFs.
 
 START WITH THE CURRENT SIGN RESULT
-Read reports/decreasing-gaps.pdf and reports/README.md. To rerun the finite
-checks for that paper use Python 3.10+, NumPy, SciPy, Bash, diff, cmp and
+Read reports/decreasing-gaps.pdf and reports/increasing-gaps.pdf.
+See reports/README.md for the dependencies. To rerun the finite
+checks for both papers use Python 3.10+, NumPy, SciPy, Bash, diff, cmp, awk, sort and
 g++ with C++17, OpenMP and 128-bit integers. From the repository root run
     bash audit/verify-sign.sh
 Optional arguments are decreasing or increasing. The default runs both.
@@ -12,11 +13,15 @@ Set OMP_NUM_THREADS to choose the worker count (default 8) and CXX to
 choose a compatible compiler. The script creates a temporary directory
 for builds and grids and removes it on exit. Leave assertions enabled.
 
-The checks include the original 213-pair reverse certificate and the
-522-pair survey. The latter reports all outcomes. Its 217 inconclusive
-cases remain open under this test. A successful run verifies the stated
-classifications and arithmetic checks. The analytic arguments still
-require mathematical review. Supplementary examples are listed below.
+The increasing branch retains the original survey as a regression check.
+Its 217 inconclusive results are covered by the stronger signed test.
+To run only the new increasing calculations use
+    bash audit/increasing/run.sh
+That command assumes the earlier inputs listed in audit/increasing/README.txt.
+The window sweep uses eight Python workers for input preparation, then
+OpenMP for the C++ calculations. Allow 500 MB of temporary disk space.
+The scripts check finite arithmetic and coverage. Their correctness as
+proofs also depends on the mathematical arguments and code review.
 
 Rounded SciPy nodes can differ between platforms. Each grid generator
 checks the rounded rule by exact moments. The runner tests fresh coverage,
@@ -133,7 +138,7 @@ obstruction concerns a stronger sufficient condition, not the conjecture.
 Logs are next to the scripts. The baseline reviews are in audit/second.
 
 THIRD AUDIT AND UNEQUAL COLUMNS
-From the root build the five reports with
+From the root build the six reports with
     sh build-unequal.sh
 Start with reports/decreasing-gaps.pdf. It cites the earlier small-gap
 calculations and the all-length grid, reproduced above. The third audit

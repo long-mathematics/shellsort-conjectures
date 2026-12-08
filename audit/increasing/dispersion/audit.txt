@@ -1,0 +1,79 @@
+Second internal check of the dispersion proof
+8 December 2026
+
+Scope. The pointwise sign for 49<=h<=999, g>h. I found no defect
+affecting the claim. I checked both ranges of g, both ranges in alpha,
+the orientation and deletion argument, and the integer score calculation.
+The scalar and reverse linear certificates and the paired envelope from
+the repository are shared inputs.
+
+Details worth checking
+
+* The shared shifts give the correct sum of marginals. Their possible
+  values give one translated run in physical coordinates after averaging
+  the extra Bernoulli bit. The variance bound uses independent copies
+  and a sum of disagreement probabilities. The actual convex comparison
+  is always conditioned on the marked column and phase, with the other
+  columns independent. The early test is tight at h=49. Squaring its
+  benchmark gives (pi/32)(h-5+4/(h-1)), whose derivative is smallest
+  at h=49. The derivative and endpoint tests use lower bounds for pi.
+* For alpha<=.985, m>=g^2/332. The unimodal bound on J before reduction
+  is the maximum atom and follows by telescoping. Reduction modulo g
+  cannot increase J by the triangle inequality. For alpha<=.75, the
+  Fourier Parseval bound includes both signs of the frequencies. For
+  r_k-1>=2(k-2), sum k^2 z^(2(r_k-1)) with z^2<=.57 to get the series
+  stated. The b extra tag weights have total probability b/n<=1/m.
+  Each smoothed translate differs from uniform by at most J in mass
+  at a single site since its range is at most J.
+* For a translated physical h-run, every arc discrepancy lies in
+  (-1,1). Thus the cyclic primitive has range at most one. Subtracting
+  its midrange and summing by parts bounds a test-function discrepancy
+  by J. For g>1000 and k<h, the integer h times the centered remainder
+  of ku/g, minus k/g, is nonzero since k is not divisible by h. This
+  gives the stated low-frequency bound. At k=h>=49 the discarded modes
+  have r_k>=.4*49^2>960. For k>g/4 the same cutoff holds. The early
+  and late endpoint splits leave no gap at equality.
+* The two deletion events are disjoint and give a single centered
+  2d-run when averaged, including the even midpoint. Reflection of
+  the symmetric difference law removes the final Bernoulli bit.
+  Thus their averaged probability is >=d/g. The bound on J(x^2)
+  follows by noting that the cyclic increments of a single arc
+  indicator have two sign changes. Adjacent averaging cannot add
+  a change, even for isolated zeros or singleton blocks. The long
+  column penalty uses distinct phases since h<g. It costs at most
+  2a alpha^2<=.5 alpha^2. The deleted squared deviation costs .52
+  alpha^2 and recentering costs E delta^2/N. These give 2.59 in (7).
+* The slope term is s E X - s E B_i. Only the negative part of s
+  multiplies the deletion allowance since E B_i>=0. In the large-h
+  estimate p(1-p)>=q(h-q)/h^2 by pairing. Cell counts equal the
+  differences of successive floors, except for removing d=g. The
+  first and last cells both have floor(g/h) sites. For g>1000 the
+  negative cells can each receive at most one adverse extra site,
+  which proves the stated lower bound using W and W_-.
+
+Independent arithmetic
+
+Run with the original and extra scalar tables as arguments
+
+  python3 direct.py /path/to/scalar.tsv /path/to/extra.tsv
+
+This calculation reads no numerical output of the dispersion verifier.
+It evaluates every paired direction of all 275,474 finite pairs, without
+grouping by cells even for h>=75. It uses the degree-ten lower bound for
+sinc at the upper bound 9.8697 for pi^2, lower Riemann rectangles on a
+1/16 grid for V_* with 96 subdivisions, and ten downward squarings for
+(1-x/1024)^1024 <= exp(-x). The integer atom and slope calculations use
+adjacent binomial mass ratios for the lower tail. This is a new certificate
+with slightly different margins, not a reconstruction of saved numbers.
+
+The int64 loading target is less than 5*10^11, the square is checked,
+and each quantity entering a directional sum has absolute value below
+1005*10^12, using the same normalization as in the original calculation.
+Each directional sum uses total multiplicity below 1000. Higher-precision
+calculations of the integral, sine bound, and binomial quantities are in
+Python integers. Both minima are strictly positive as shown in direct.log.
+
+Results in units of 10^-12
+
+  Finite pairs        275474    minimum 29807586135 at h=49,g=83
+  Infinite rows          951    minimum 70434898740 at h=68
