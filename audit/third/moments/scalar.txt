@@ -21,4 +21,4 @@ Now scale both sides by N^N n^n(1+x)^N. Let A be 1000 times the coefficient vect
   G=a+(u+y)²/n−(b+y)²/N.
 Thus B comes from the binomial rows of orders N,N−1,N−2 shifted right by 0,1,2 and multiplied by the corresponding cleared coefficients of 1,y,y². The program verifies A_j,B_j≥0 and takes the minimum of floor(A_j/B_j) over B_j>0. Nonnegative coefficients of A−CB prove the claimed lower bound, including y=1 by continuity. Separately the code verifies that the same minimum occurs at an endpoint with positive spread, giving the corresponding upper bound on C.
 
-Reproduce with python3 scalar.py 19 59 > scalar.tsv. Python standard-library integers only. Keep assertions enabled.
+Reproduce with python3 scalar.py 19 59 | diff - scalar.tsv. Python standard-library integers only. Keep assertions enabled.

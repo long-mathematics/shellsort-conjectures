@@ -1,5 +1,5 @@
 """Integer Bernstein certificate of uniform fixed-mean loss constants.
-Run python3 scalar.py 19 59 > scalar.tsv. All arithmetic uses integers.
+Run python3 scalar.py 19 59 | diff - scalar.tsv. All arithmetic uses integers.
 """
 import sys
 from math import comb

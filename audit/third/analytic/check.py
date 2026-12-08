@@ -2,10 +2,12 @@
 from fractions import Fraction as F
 from math import gcd, sqrt, pi, floor, ceil, comb
 from pathlib import Path
+import sys
+if not __debug__:raise RuntimeError("Enable Python assertions")
 here=Path(__file__).resolve().parent
 gpath=here.parents[1]/"ranges"
-log=[tuple(map(int,x.split())) for x in (gpath/"final.log").read_text().splitlines()[1:]]
-import sys
+transcript=Path(sys.argv[1]) if len(sys.argv)>1 else gpath/"final.log"
+log=[tuple(map(int,x.split())) for x in transcript.read_text().splitlines()[1:]]
 data=iter(map(int,sys.stdin.read().split()))
 P=1<<46
 n=0
@@ -44,6 +46,7 @@ for h,g,J,s,last,mink,minb,minscore in log:
 assert next(data,None) is None
 print(len(log),"pairs,",n,"samples, coverage, exact moments, benchmark, thresholds, headers valid.")
 print("Minimum logged slack",min(r[-1] for r in log)/P)
+print("Coarse estimates before the refinement in Section 5 of unequal-cutoff.pdf")
 for lo,hi,c in [(19,39,1),(40,99,2),(100,299,2),(300,999,2)]:
     a=sqrt(pi/32)*sqrt(1-1/lo)-sqrt(2*pi)/(4*sqrt(lo*(lo-1)))
     u=a*a-c/lo

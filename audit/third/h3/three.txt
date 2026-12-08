@@ -161,7 +161,9 @@ the largest rule has 192 nodes. All integer-width estimates still apply.
 
 Run the following commands with Python, SciPy and a C++17 compiler with
 unsigned 128-bit integers.
-    python3 grid3.py 4 49 > grid3.in
+    python3 grid3.py 4 49 > grid.in
     g++ -O3 -std=c++17 -march=native -fopenmp all3.cpp -o all3
-    OMP_NUM_THREADS=12 ./all3 < grid3.in > all3.log
+    OMP_NUM_THREADS=12 ./all3 < grid.in > fresh.log
+    python3 verify.py fresh.log
+    diff -u all3.log fresh.log
 The file all3.log gives a positive minimum slack in each of the 31 jobs.

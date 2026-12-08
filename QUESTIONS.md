@@ -10,7 +10,7 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 ### 2. Can a single infinite list give optimal mean order at every length?
 
-**Partial.** [Du and Wan](https://arxiv.org/abs/2611.27671v1) allow the table to depend on the length. Our [infinite sequence draft](notes/infinite.tex) gives one sequence of mean $O(n\log n)$ on a set of lengths of density one, including any prescribed set of at most polylogarithmically many lengths per dyadic band. Its exceptional fraction decays faster than any inverse power of the logarithm. Even one missed length per band would defeat the all-length claim.
+**Partial.** [Du and Wan](https://arxiv.org/abs/2611.27671v1) allow the table to depend on the length. Assuming [Yu’s Theorem 4.1](https://arxiv.org/pdf/2612.04444v1), fix any prescribed set with at most polylogarithmically many lengths per dyadic band. Our [infinite sequence draft](notes/infinite.tex) gives a sequence, which may depend on that set, with mean $O(n\log n)$ on a density-one set of lengths containing every prescribed length. Its exceptional fraction decays faster than any inverse power of the logarithm. Even one missed length per band would defeat the all-length claim.
 
 ### 3. Is deterministic polynomial-time selection possible?
 
@@ -28,7 +28,7 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 **Draft result for decreasing gaps.** For coprime $h>g>1$ the [new argument](reports/decreasing-gaps.pdf) gives $D_n=n\psi(h,g)-\mathbb{E} I_3\ge0$ at every input length, strictly for $n\ge h$. It accounts for the different chances of tagging long and short columns. The proof combines [a linear estimate](reports/unequal-linear.pdf), [Fourier prefix sums](audit/third/moments/), [quantitative equalization](reports/quantitative-equalization.pdf) and the [earlier ranges](reports/sign-ranges.pdf). It awaits independent review.
 
-**Open in the wider formulation.** [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) impose coprimality without specifying the gap order. The remaining case here is $n>g>h$ with $4\le h\le999$, excluding the certified pairs with $19\le h<g\le58$ and $2g\le3h-12$. The [reverse-order argument](audit/third/reverse/reverse.txt) controls the linear term for every $g>h$ when $h\le18$, and through $g=1000$ for the other first gaps in this range. A general nonlinear comparison is missing. The [bracketing example](reports/remainders.pdf) shows why directly extending an equal-column proof can fail.
+**Open in the wider formulation.** [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) impose coprimality without specifying the gap order. The remaining case here is $n>g>h$ with $4\le h\le999$, excluding the [305 certified pairs](audit/third/moments/survey.tsv) in $19\le h<g\le59$. The other 217 rows are inconclusive. The [reverse-order argument](audit/third/reverse/reverse.txt) controls the linear term for every $g>h$ when $h\le18$, and through $g=1000$ for the other first gaps in this range. A general nonlinear comparison is missing. The [bracketing example](reports/remainders.pdf) shows why directly extending an equal-column proof can fail.
 
 ## Other questions
 
@@ -60,9 +60,9 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 **Partial.** For primitive periodic tails our [concentration](notes/infinite.tex) and [deterministic selection](directions/construction.txt) arguments apply. Combining [Yu’s menus](https://arxiv.org/pdf/2612.04444v1) with Pang’s support extraction gives a subexponential deterministic construction. Polynomial-time uniform selection and a truncation guarantee for every length remain open. For nonprimitive tails our [earlier draft](notes/yu.tex) addresses the separate mixed-exception coefficient.
 
-### 14. Is the limiting three-pass deficit positive for every fixed coprime pair?
+### 14. Is the limiting three-pass deficit positive for every fixed coprime pair with both gaps greater than one?
 
-**Proposed positive answer for decreasing gaps.** The [finite equation](notes/fixed.tex) gives a rational limit with an explicit $O_{h,g}(1/n)$ remainder. [Theorem C](reports/sign-ranges.pdf) proves strict positivity for every fixed coprime $h>g>1$. For the smaller first gaps, the [equal-length comparison](reports/equal-columns.pdf) bounds the integrand everywhere and gives a strict saving near zero. Independence of the limit from the remainder transfers that saving to the whole sequence. Question 6 still requires control of finite lengths.
+**Partial.** For either order, the [finite equation](notes/fixed.tex) gives a rational limit with error $O_{h,g}(1/n)$. [Theorem C](reports/sign-ranges.pdf) proves strict positivity for every fixed coprime $h>g>1$. [Section 9 of the main report](reports/decreasing-gaps.pdf) extends positivity to the increasing pairs covered for every length in Question 6. For the 305 certified pairs in the [table](audit/third/moments/survey.tsv), the strict Fourier margins give a positive lower bound independent of $n$ once $n\ge h$. For the other increasing pairs, strict positivity of the limit would reduce Question 6 to a finite check for each fixed pair. A unit gap always gives zero deficit.
 
 ### 15. What is the mean cost of Hibbard’s Shellsort?
 

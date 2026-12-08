@@ -3,7 +3,8 @@ THIRD AUDIT AND UNEQUAL COLUMNS   |   8 DECEMBER 2026
 Read reports/decreasing-gaps.pdf first. Theorem and code are research
 drafts. The parallel reviews were internal and AI-assisted. They do not
 supply external peer review or a formal verification in a proof assistant.
-REPRODUCE.txt gives commands for every certificate used here.
+Run bash audit/verify-sign.sh from the root to repeat the main finite
+checks. REPRODUCE.txt gives commands for the individual certificates.
 
 Review of the prior drafts at 01eabde
 
@@ -47,12 +48,19 @@ note. The h3 directory treats first gap three by an analytic split and
 31 grid jobs reproduced in full. For the other first gaps, reverse
 contains a finite and a polynomial certificate for the linear term.
 Only the combinations with a separate nonlinear argument give a sign
-result. The --reverse mode in moments covers 213 more pairs as specified
-in Section 8. Here q=0 or N means an affine loss, so the quadratic
-coefficients are zero. The same arithmetic bounds apply since g≤58.
-Larger reverse-order tests can fail the sufficient prefix condition.
-For example at (h,g,b)=(19,23,4) our coarse bound did not certify the
-sign. Such a failure says nothing about the sign of the original deficit.
+result. The --reverse mode verifies the original 213 pairs. The --survey
+mode records every outcome for 19≤h<g≤59 in moments/survey.tsv. For
+the affine endpoint directions the quadratic coefficients are zero.
+Of the 522 coprime pairs, 305 pass for every remainder and all lengths,
+including the original 213. The other 217 are inconclusive. For example,
+at (h,g,b)=(19,23,4) the upper bound is positive. This does not determine
+the sign of the original deficit. See moments/implementation.txt for
+the arithmetic bounds and the meaning of each column.
+
+Section 9 gives a lower bound uniform in n≥h for every certified pair.
+The fixed-gap potential equation applies in either order. The resulting
+limit is rational for every coprime nonunit pair and positive throughout
+the ranges established here for all lengths.
 
 Additional results and failed extensions
 

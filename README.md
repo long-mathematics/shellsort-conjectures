@@ -1,12 +1,14 @@
 # Shellsort conjectures
 
-[Decreasing gaps, 8 pages](reports/decreasing-gaps.pdf) · [Third audit and certificates](audit/third/) · [Earlier sign bounds, 9 pages](reports/sign-ranges.pdf) · [Equal columns, 7 pages](reports/equal-columns.pdf) · [Earlier proof audit, 21 pages](reports/three-pass-audit.pdf) · [Original research report, 30 pages](reports/shellsort-conjectures.pdf) · [Fifteen research questions](QUESTIONS.md) · [Literature check](LITERATURE.md) · [Reproduce the results](REPRODUCE.txt)
+[Main proof, 9 pages](reports/decreasing-gaps.pdf) · [Report guide](reports/README.md) · [Fifteen research questions](QUESTIONS.md) · [Literature](LITERATURE.md) · [Reproduction instructions](REPRODUCE.txt)
 
-These are AI-assisted research drafts. The audit is internal, and the proposed proofs need independent review. The papers linked in the [literature check](LITERATURE.md) establish the starting points. No priority claim is made.
+Our proposed proof of the second Janson–Knuth conjecture covers **every decreasing coprime gap pair**, including unequal column lengths. For increasing gaps the general question remains open. The [complete increasing-gap table](audit/third/moments/survey.tsv) records 305 certified pairs and 217 inconclusive outcomes in the range tested.
+
+These AI-assisted research drafts have undergone [internal review](audit/third/README.txt). They still need independent review. We make no priority claim.
 
 ## Three passes
 
-For a uniform permutation, let $I_3$ count the inversions left after sorting first at gap $h$ and then at gap $g$. For coprime gaps define
+For a uniform permutation of $n$ distinct keys, let $I_3$ count the inversions left after sorting first at gap $h$ and then at gap $g$. For coprime gaps define
 
 $$
 \psi(h,g)=\frac{1}{2}\sum_{d=1}^{g-1}\mathbb{E}\left\lvert \mathrm{Bin}(h-1,d/g)-\lfloor hd/g\rfloor\right\rvert.
@@ -14,12 +16,12 @@ $$
 
 [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) ask two questions about the difference $D_n=n\psi(h,g)-\mathbb{E} I_3$.
 
-* **Size of the error.** The [original argument](notes/three.tex) gives $|D_n|=O(g^3h^{3/2})$. A common random shift evaluates a sum of marginal expectations. Independent columns then give the variance bound. The [audit](audit/) found no substantive defect.
-* **Sign of the error.** Our [new computer-assisted proof](reports/decreasing-gaps.pdf) gives $D_n\ge0$ for **every coprime pair $h>g>1$ and every input length**. It gives the strict inequality $D_n>0$ for $n\ge h$. At shorter lengths equality is possible, for example $(n,h,g)=(2,3,2)$. The original wording only asks for coprimality. **The full conjecture remains open here for increasing gaps.**
+* **Size of the error.** For $n>h>g>1$ the [original argument](notes/three.tex) gives $|D_n|=O(g^3h^{3/2})$. A common random shift evaluates a sum of marginal expectations. Independent columns then give the variance bound. The [audit](audit/) found no substantive defect.
+* **Sign of the error.** For $h>g>1$ the [computer-assisted argument](reports/decreasing-gaps.pdf) gives $D_n\ge0$ for every $n\ge1$, strictly for $n\ge h$. Equality can occur at shorter lengths, for example $(n,h,g)=(2,3,2)$.
 
 ### How the decreasing-gap argument works
 
-Write $n=mh+b$ with $0\le b<h$. A random site selects any particular long column with probability $(m+1)/n$ and any particular short column with probability $m/n$. The [linear certificate](reports/unequal-linear.pdf) retains these weights. For the nonlinear comparison the key is to quantify how much the variation in the individual hit probabilities saves in expected absolute loss. Summing over directions then pays for the error caused by shifting the mean.
+Write $n=mh+b$ with $0\le b<h$. A uniformly chosen site belongs to each particular long column with probability $(m+1)/n$ and each particular short column with probability $m/n$. The [linear certificate](reports/unequal-linear.pdf) retains these weights. Equalizing the individual hit probabilities can only increase the expected absolute loss. We bound that increase from below and sum over directions to control the error caused by shifting the mean.
 
 | Range for $n\ge h>g>1$ | Proof |
 |---|---|
@@ -29,13 +31,19 @@ Write $n=mh+b$ with $0\le b<h$. A random site selects any particular long column
 | $g\ge4$ and $60\le h\le1000$ | [Quantitative equalization](reports/quantitative-equalization.pdf) and [the two certificates](audit/third/convex/) |
 | $g\ge4$ and $h\ge1000$ | [Theorem A](reports/sign-ranges.pdf), also valid for $g>h$ |
 
-For $n<h$ a [two-chain calculation](audit/third/analytic/below.txt) reduces the question to the result at $n=h$. No enumeration up to a cutoff on $n$ is needed. For every fixed coprime $h>g>1$ the earlier [Theorem C](reports/sign-ranges.pdf) and [limit formula](notes/fixed.tex) also give $\lim_{n\to\infty}D_n>0$.
+For $n<h$ a [two-chain calculation](audit/third/analytic/below.txt) reduces the question to the result at $n=h$. No enumeration up to a cutoff on $n$ is needed.
 
 The [cycle argument](reports/remainders.pdf) gives another proof for several remainder classes and an exact obstruction at $(h,g,n)=(13,12,23)$. The restored parameter can lie outside the entire root interval of the marked polynomial. The sign inequality holds in that example. The [third audit](audit/third/README.txt) distinguishes the checks of existing results from the new proofs.
 
 ### What remains when $g>h$
 
-The [last page of the new report](reports/decreasing-gaps.pdf) covers $n\le g$, the [two-column case](reports/remainders.pdf) $h=2$ and [three-column case](audit/third/h3/three.txt) $h=3$, and 213 further coprime pairs with $19\le h<g\le58$ and $2g\le3h-12$. A unit gap gives equality. Any counterexample must have $n>g>h$ with $4\le h\le999$ outside these additional cases. The [reverse-order linear estimates](audit/third/reverse/reverse.txt) cover more pairs than the full inequality.
+[Janson and Knuth](https://arxiv.org/pdf/cs/9608105) specify coprimality without imposing the gap order. A unit gap gives equality. [Section 8](reports/decreasing-gaps.pdf) covers all $n\le g$ and, for every length, the cases [first gap two](reports/remainders.pdf), [first gap three](audit/third/h3/three.txt) and $h\ge1000$.
+
+The [Fourier calculation](audit/third/moments/implementation.txt) tests all 522 coprime pairs with $19\le h<g\le59$. It proves strict positivity at every length for 305 pairs, including all 213 in the original calculation. For the other 217, the upper bound does not determine the sign. **Any counterexample would require $n>g>h$ with $4\le h\le999$, outside the 305 certified pairs.** The [linear estimates](audit/third/reverse/reverse.txt) cover a wider range.
+
+### Fixed gaps and optimal cost
+
+For fixed coprime gaps $h,g>1$, the [finite equation](notes/fixed.tex) gives a rational limit for $D_n$. [Section 9](reports/decreasing-gaps.pdf) proves strict positivity of this limit for every decreasing pair and every increasing pair for which we prove the sign at all lengths. In particular, the 305 increasing pairs satisfy $D_n\ge g\epsilon/4$ for $n\ge h$, where $\epsilon=8165417549\cdot2^{-38}$.
 
 The [leading cost](notes/full.tex) and [separation argument](notes/separation.tex) concern optimization over all decreasing triples. The approximate constant 0.60827 is numerical. The [400-cell certificate](checks/certify.py) addresses coprimality. Older reports record the state of the research when written.
 
@@ -47,3 +55,13 @@ The [leading cost](notes/full.tex) and [separation argument](notes/separation.te
 * The [paired experiment](experiment/) compares 644 and 701 with the larger gaps held fixed, using continuations from [Dokken’s tables](https://hexagonmath.org/2612.00739v1). All trial data come from our own runs.
 
 For the remaining questions, including the sharp unrestricted worst case and polynomial-time selection for uniform inputs, see the [problem list](QUESTIONS.md).
+
+## Reproduce the sign calculations
+
+Run the [verification script](audit/verify-sign.sh) from the repository root with Python 3.10 or later, NumPy, SciPy, Bash and a C++17 compiler supporting OpenMP and 128-bit integers.
+
+```bash
+bash audit/verify-sign.sh
+```
+
+Use `decreasing` or `increasing` as the argument to run one branch. The script uses temporary files and leaves the reference transcripts in place. The [reproduction guide](REPRODUCE.txt) separates these calculations from the diagnostic examples and gives the PDF build commands.

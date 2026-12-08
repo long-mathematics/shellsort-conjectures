@@ -1,11 +1,34 @@
 SHELLSORT CONJECTURES   |   8 DECEMBER 2026
 Research drafts for review. The originals in the literature are linked in the notes.
-No files from the supplied paper or other preprints are needed to rebuild the PDF.
+No files from the supplied paper or other preprints are needed to rebuild the PDFs.
+
+START WITH THE CURRENT SIGN RESULT
+Read reports/decreasing-gaps.pdf and reports/README.md. To rerun the finite
+checks for that paper use Python 3.10+, NumPy, SciPy, Bash, diff, cmp and
+g++ with C++17, OpenMP and 128-bit integers. From the repository root run
+    bash audit/verify-sign.sh
+Optional arguments are decreasing or increasing. The default runs both.
+Set OMP_NUM_THREADS to choose the worker count (default 8) and CXX to
+choose a compatible compiler. The script creates a temporary directory
+for builds and grids and removes it on exit. Leave assertions enabled.
+
+The checks include the original 213-pair reverse certificate and the
+522-pair survey. The latter reports all outcomes. Its 217 inconclusive
+cases remain open under this test. A successful run verifies the stated
+classifications and arithmetic checks. The analytic arguments still
+require mathematical review. Supplementary examples are listed below.
+
+Rounded SciPy nodes can differ between platforms. Each grid generator
+checks the rounded rule by exact moments. The runner tests fresh coverage,
+thresholds and margins, and reports differences from the saved grids.
+For all other reference comparisons, any difference stops the script.
+The sections below give the individual commands and earlier experiments.
 
 BUILD
 Use a full TeX Live installation with pdfLaTeX and Python 3.10+ with pypdf.
 The original build used pypdf 6.9.2. Run from this directory
-    sh build.sh
+    sh build.sh reports/shellsort-conjectures.pdf
+Without the output argument build.sh writes shellsort.pdf in the root.
 Each note numbers its own pages. The overview and bookmarks map them to the combined PDF.
 
 PROOF CERTIFICATE
@@ -65,7 +88,7 @@ numerical probes may depend on the platform. The block script checks both
 finite witnesses with integers. The Tokuda run is exploratory.
 
 SECOND AUDIT AND FINITE REDUCTION
-From the repository root, using TeX Live, build both new reports with
+From the repository root, using TeX Live, build both earlier reports with
     sh build-ranges.sh
 This produces reports/equal-columns.pdf and reports/sign-ranges.pdf.
 
@@ -86,7 +109,8 @@ The first two lines summarize the run. The remaining table has the format
 of audit/ranges/final.log. Because node generation uses SciPy, last digits
 can differ. All moment and covering checks use exact rational arithmetic.
 The C++ evaluator rounds the complementary cost downward. See Sections 5–7
-of the new sign report. A separate check at 60 nodes uses exact rationals.
+of reports/sign-ranges.pdf. A separate check makes 60 exact rational
+comparisons across 15 inputs.
     python3 audit/ranges/spot/spot.py
 
 Further checks with Python's standard library
@@ -131,15 +155,24 @@ Increasing gaps, still from audit/third
     /tmp/jk-reverse 4 999 | diff - reverse/reverse-all.log
     python3 reverse/infinite.py 2 18 | diff - reverse/verified.log
     python3 moments/inputs.py --reverse | /tmp/jk-fourier --reverse | diff - moments/reverse.log
+    python3 moments/inputs.py --survey | /tmp/jk-fourier --survey > fresh.tsv
+    python3 moments/check_survey.py fresh.tsv
+    diff -u moments/survey.tsv fresh.tsv
     ( cd h3
       python3 constants.py
       python3 grid3.py 4 49 > grid.in
       g++ -std=c++17 -O3 -fopenmp all3.cpp -o all3
-      ./all3 < grid.in | diff - all3.log
-      python3 verify.py )
+      ./all3 < grid.in > fresh.log
+      python3 verify.py fresh.log
+      diff -u all3.log fresh.log )
 The h3 grid uses SciPy, as does the earlier grid. The same warning about
 possible changes in the last digits applies. verify.py checks every
-reference minimizer using the regenerated grid and the local executable.
+reported minimizer using the regenerated grid and the local executable.
+The final diff in h3 is diagnostic and can differ with SciPy. Check the
+fresh margins before interpreting a difference. To verify only the saved
+survey labels, counts and subset agreement, run
+    python3 moments/check_survey.py
+This last command alone does not evaluate the Fourier bounds.
 
 Supplementary checks, still from audit/third
     python3 ../ranges/grid.py 5 18 | python3 analytic/check.py
