@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={The limiting cost of three Shellsort passes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}The limiting cost of three Shellsort passes}\par
+\medskip
+\noindent{\large A variance formula for coprime and noncoprime gaps}\par
+\bigskip
+\noindent
+Janson and Knuth \cite[\S10]{jk} singled out gaps of orders $\sqrt n$ and $n^{1/4}$.
+At this scale a binomial count modulo the second gap retains a nonuniform distribution.
+Its variance after averaging over the first-pass columns determines the last pass's
+leading cost. The resulting correction survives in the limit.
+
+\hd{The coprime case}
+\noindent
+Fix integers $n>h>g>1$ with $\gcd(h,g)=1$. In a pass at gap $s$ we insertion-sort each
+residue class of positions modulo $s$. Write $C_n(h,g)$ for the mean number of key
+comparisons on a uniform random permutation using $(h,g,1)$, including unsuccessful
+stopping comparisons. Set $\kappa=\sqrt\pi/8$. For $\lambda>0$ define
+\begin{align}
+ V_\lambda(x,t)&=2\sum_{l=1}^\infty
+ \frac{\sin^2(\pi l x)}{\pi^2l^2}
+ \left(1-e^{-4\pi^2l^2\lambda t(1-t)}\right),\label{v}\\
+ F(\lambda)&=\frac{1}{\sqrt{2\pi}}\int_0^1\int_0^1
+ \sqrt{V_\lambda(x,t)}\,dx\,dt.\label{F}
+\end{align}
+The summands in \eqref{v} have a summable uniform bound, so both functions are continuous.
+
+\sub{Theorem 1.}
+If $h/\sqrt n\to a>0$ and $g/n^{1/4}\to b>0$, then
+\begin{equation}
+ \frac{C_n(h,g)}{n^{3/2}}\longrightarrow
+ K(a,b)=\frac1{4a}+\kappa\frac{\sqrt a}{b}
+       +b\sqrt a\,F\!\left(\frac1{ab^2}\right).
+ \label{cost}
+\end{equation}
+Each term is the contribution of one pass in execution order. Moreover,
+\begin{equation}
+ \lim_{n\to\infty}\ \min_{\substack{n>h>g>1\\\gcd(h,g)=1}}
+ \frac{C_n(h,g)}{n^{3/2}}
+ =\min_{\lambda>0}\left(\sqrt\kappa\,\lambda^{1/4}
+                     +\frac{F(\lambda)}{\sqrt\lambda}\right).
+ \label{opt}
+\end{equation}
+Every coprime family of cost $O(n^{3/2})$ has $h\asymp\sqrt n$ and $g\asymp n^{1/4}$.
+The constants implicit in $\asymp$ may depend on the cost bound.
+
+\hd{Interpreting the constant}
+\noindent
+The full sine series without the exponential subtraction sums to $x(1-x)$ by
+Parseval's identity for an interval. Thus $0<F(\lambda)<\sqrt{\pi/128}$ for finite
+$\lambda$, and $F(\lambda)\uparrow\sqrt{\pi/128}$ as $\lambda\to\infty$.
+At $h=g^2+1$, $n=g^2h$, the third-pass constant is $F(1)$.
+Numerical quadrature gives approximately $0.15371$, versus $0.15666$ from complete
+mixing. These numerical values are illustrative. The proof does not use them.
+
+\hd{The general case}
+\noindent
+Theorem 2 on page 6 extends the limit to all triples. The new term counts inversions
+between different residue classes modulo the common divisor. Its calculation uses the
+variance of a single column count instead of a difference of two counts within one array.
+\newpage
+\hd{1. Cost of the first two passes}
+\noindent
+Use independent uniform $[0,1]$ keys and number positions from zero. Ranking the keys
+preserves each comparison. Write $I_j$ for the number of successful shifts on pass $j$.
+This counts inversions in its chains at entrance. The difference between mean comparisons
+and $\sum_j\E I_j$ lies between $0$ and $3n$.
+
+Write $n=mh+r$, $0\le r<h$, and $m_s=m+\ind_{s<r}$ for the size of first-pass
+column $s$. Direct counting gives
+\[
+ \E I_1=\tfrac14\bigl(\textstyle\sum_s m_s^2-n\bigr)=\frac{n^2}{4h}+O(n).
+\]
+For the next pass the $O(hn)$ error in \cite[Theorem 2, (9.2)]{jk} could be of leading
+order. We therefore count by local ranks across columns.
+
+\sub{Two equal columns.}
+Let $p_{kl}$ be the probability that the $k$th smallest of $m$ independent uniforms
+exceeds the $l$th smallest of a second independent sample of size $m$, indexed from $1$.
+Set $A_m=\sum_{1\le k<l\le m}p_{kl}$. Alternating the two sorted samples gives
+$2A_m+m/2$ expected inversions. Alternatively tag each key of the first sample.
+Given its value $t$, the counts of smaller keys in the two samples are independent
+$U\sim\Bin(m-1,t)$ and $W\sim\Bin(m,t)$. Exactly $|U-W|$ inversions involve this
+key because the second sample is sorted and $U$ of its slots precede the tag. Hence
+\[
+ \frac{2A_m+m/2}{m^{3/2}}
+ =\int_0^1\frac{\E|U-W|}{\sqrt m}\,dt
+ \longrightarrow \frac2{\sqrt\pi}\int_0^1\sqrt{t(1-t)}\,dt=\frac{\sqrt\pi}{4}.
+\]
+For each interior $t$ the central limit theorem gives the displayed integrand limit.
+Uniformly bounded second moments after normalization give uniform integrability and
+a constant bound for dominated convergence. Thus $A_m\sim\kappa m^{3/2}$.
+
+\sub{The congruence filter.}
+For $k<l\le m$ the position in column $s$ at local rank $k$ precedes that in
+column $s'$ at rank $l$. The two positions are in a common second-pass chain precisely
+when $s'-s\equiv h(k-l)\pmod g$. Over all ordered column pairs, this selects
+$h^2/g+O(h)$ choices even after omitting $s=s'$, which cannot give inversions.
+
+If either sample has one extra key, coupling by insertion bounds its pair probability
+between $p_{k-1,l}$ and $p_{k,l-1}$, with $p_{0,l}=0$. The sum of the widths is
+at most $2m$ by telescoping the differences on either side of $p_{kl}$ along rows
+and columns. Equal-rank pairs and pairs using the extra row each have at most
+$O(m(h^2/g+h))$ eligible choices. Consequently
+\[
+ \E I_2=\frac{h^2}{g}A_m+
+ O\!\left(hA_m+m(h^2/g+h)\right).
+\]
+At the scales of \eqref{cost} the error is $O(n^{5/4})$, giving the asserted second term.
+\newpage
+\hd{2. A conditional variance for the final pass}
+\noindent
+Tag an original key in column $s$ and condition on its value $t$. Let $Y_k$ count
+smaller keys in column $k$. These are independent $\Bin(m_k-\ind_{k=s},t)$.
+Condition also on $Y_s$, fixing the tag's second-pass column $j=(s+hY_s)\bmod g$.
+For $1\le d<g$ set $j'=(j+hd)\bmod g$, $q=\lfloor hd/g\rfloor$ and
+\[
+ H=\{(j+hu)\bmod g:1\le u\le d\},\qquad
+ Q=\sum_{k\ne s}\ind_{(k+hY_k)\bmod g\in H}.
+\]
+In this section conditional expectations of $Q$ use the fixed tag, $t$, and $Y_s$.
+
+\sub{Counting both orientations.}
+The tag forms $|Q-q|$ inversions with column $j'$ after the second pass.
+To see this, start counters at $k\bmod g$. The number in $H$ among any $h$ consecutive
+integers starting at $z$ is
+$\lfloor(j+hd-z)/g\rfloor-\lfloor(j-z)/g\rfloor$ by summing the counts for each
+successive residue and telescoping. This is $q$ or $q+1$, and for $z=0$ it equals
+$q+\ind_{j>j'}$. Advance each counter by $h$ for each smaller key of its column.
+The change counts departures from $j$ minus departures from $j'$, the difference
+of the smaller-key populations in those columns. The tag's counter ends at $j\notin H$.
+The actual number of $j'$-slots preceding the tag equals the smaller-key population
+of $j$ plus $\ind_{j>j'}$. Subtraction proves the formula, as in \cite[\S\S1--2]{jk}.
+Each inversion is counted twice on summing over tags and directions.
+
+For the mean only, include a fresh full column at $s$ and couple the full counts as
+$Y_k=Y+\ind_{k<r}B$ for $Y\sim\Bin(m,t)$ and independent $B\sim\mathrm{Bernoulli}(t)$.
+Then $k+hY_k$ are $h$ consecutive integers starting at $hY+rB$.
+Removing the fresh term gives $|\E Q-q|\le1$. We return to independent columns.
+
+\sub{Fourier calculation.}
+Multiplying residues by $h^{-1}\bmod g$ turns $H$ into a cyclic interval $A$ of $d$
+sites. Let $p(u)=\Pr(u+Y\bmod g\in A)$. Replacing the long columns by short ones
+changes the sum of variances by $O(\lceil h/g\rceil)$, since for fixed $Y$ a unit
+shift changes membership at just two residues and $v(1-v)$ is 1-Lipschitz on $[0,1]$.
+Each residue occurs $h/g+O(1)$ times. Restoring the single omitted term costs at most one.
+With $x=d/g$, Parseval on the cyclic group therefore gives
+\begin{align*}
+ \frac{\V Q}{h}
+ &=\frac1g\sum_{u=0}^{g-1}p(u)(1-p(u))+O(1/g+g/h)\\
+ &=\sum_{l=1}^{g-1}\frac{\sin^2(\pi l x)}{g^2\sin^2(\pi l/g)}
+ \left[1-\bigl(1-4t(1-t)\sin^2(\pi l/g)\bigr)^m\right]+O(1/g+g/h).
+\end{align*}
+Indeed the fraction is the squared modulus of the normalized interval coefficient.
+Convolution multiplies it by the squared binomial characteristic function in the
+subtracted term. The zero frequency cancels.
+\newpage
+\hd{3. Passing to the limit}
+\noindent
+At the stated scales $m/g^2\to\lambda=1/(ab^2)$. Pair frequencies $l$ and $g-l$.
+For $l\le g/2$ the fraction on page 3 is at most $1/(4l^2)$, so summable domination
+gives $\V Q/h\to V_\lambda(x,t)$ along any sequence $d/g\to x$ and $t_n\to t$,
+uniformly in the choice of tag and its own count. For positive limiting variance
+the bounded centered summands satisfy the Lindeberg condition. Bounded second
+moments and the bias bound then give
+\[
+ \frac{\E|Q-q|}{\sqrt h}\longrightarrow
+ \sqrt{2/\pi}\,\sqrt{V_\lambda(x,t)}.
+\]
+For zero limiting variance this follows from Cauchy--Schwarz. The sequential
+statement on a compact square implies uniform convergence to the indicated profile
+evaluated at $(d/g,t)$. Averaging over tags and their own counts, integrating in $t$,
+taking a Riemann sum over $d$, and dividing by two gives
+$\E I_3/(ng\sqrt h)\to F(\lambda)$. This proves \eqref{cost}.
+
+\hd{4. Why the two scales are necessary}
+\noindent
+Suppose $C_n(h,g)=O(n^{3/2})$. The first pass forces $h\gtrsim\sqrt n$.
+After this pass the expected global inversion count is $\gtrsim n\sqrt{nh}$.
+For $m\to\infty$ this follows by the equal-column calculation on page 2 with the
+congruence filter removed. For bounded $m$, keys from two different columns have
+inversion probability bounded below by forcing all keys in the earlier key's column
+above $1/2$ and those in the other below $1/2$. As one exchange at distance at most
+$g$ removes at most $2g-1$ inversions, $g\gtrsim\sqrt h$.
+
+For $1/4\le t,d/g\le3/4$ we claim
+\begin{equation}
+ \V Q\ \gtrsim\ (h/g)\min(g,\sqrt m)-O(1).\label{low}
+\end{equation}
+Conditioning a long column's extra Bernoulli to be zero retains a lower bound
+of $(1-t)$ times its short-column variance by total variance. Each phase occurs at
+least $\lfloor h/g\rfloor$ times before deleting the tag. For an independent copy
+$Y'$ of $Y$, put $D=Y-Y'$. Counting the symmetric difference of two cyclic intervals gives
+\[
+ \sum_u p(u)(1-p(u))=
+ \E\min\{d,g-d,\operatorname{dist}(D,g\mathbb Z)\}.
+\]
+Indeed each variance is half the disagreement probability. When $m/g^2$ is bounded
+below, $1-\E\cos(2\pi D/g)=1-(1-4t(1-t)\sin^2(\pi/g))^m$ is bounded below.
+Since $1-\cos(2\pi y)\le 2\pi\operatorname{dist}(y,\mathbb Z)$, the last display
+is $\gtrsim g$. When $m/g^2\to0$, the second and fourth moments of the independent
+Bernoulli differences give $\E D^2\asymp m$ and $\E D^4=O(m^2)$, so
+$\E|D|\gtrsim\sqrt m$ by interpolation. The part with $|D|>g/4$ costs at most
+$4\E D^2/g=o(\sqrt m)$. This proves \eqref{low} by subsequences.
+\newpage
+\hd{5. Optimization over coprime gaps}
+\noindent
+The quantity $M=(h/g)\min(g,\sqrt m)$ must tend to infinity. Otherwise on a
+subsequence $m$ and $h/g$ are both bounded, since $h\to\infty$. Then $h,g\asymp n$.
+Each output slot after the two passes is a function of at most a bounded number of
+original keys, and each input key belongs to at most a bounded number of these
+dependency sets. All but $O(n)$ slot pairs therefore have disjoint sets. For those
+pairs, forcing all inputs to the first slot above $1/2$ and all inputs to the second
+below $1/2$ gives a fixed positive probability of inversion. This contradicts the cost bound.
+
+Consequently \eqref{low} implies $\E|Q-q|\gtrsim\sqrt M$ in the central range.
+Indeed a centered sum $Z$ of independent Bernoulli variables of variance $v$ has
+$\E Z^4\le3v^2+v$, so $\E|Z|\ge v^{3/2}/\sqrt{3v^2+v}$, and the bias is at most one.
+A positive proportion of the $d$ and $t$ are central, giving $ng\sqrt M\lesssim n^{3/2}$.
+If $g\le\sqrt m$ this says $hg^2\lesssim n$. Otherwise it says
+$hg\sqrt m\lesssim n$, again implying $hg^2\lesssim n$ since $m\asymp n/h$.
+Together with $h\gtrsim\sqrt n$ and $g\gtrsim\sqrt h$ this yields the asserted scales.
+
+\sub{Attainment.}
+For every fixed $a,b>0$ choose $g$ nearest $bn^{1/4}$ and $h$ nearest $a\sqrt n$
+among integers congruent to $1$ modulo $g$. This realizes the two limits while
+preserving coprimality. Equation \eqref{cost} gives an upper bound by any chosen
+$K(a,b)$ for the limiting upper envelope of the normalized minima. Conversely, the
+scale bounds keep the normalized minimizers in a compact rectangle inside the positive
+quadrant. On a subsequence realizing the lower limit, pass to a further converging
+subsequence and apply \eqref{cost}. Thus a minimum is attained and the minima converge.
+For $\lambda=1/(ab^2)$ fixed,
+\[
+ K(a,b)=\frac1{4a}+\kappa a\sqrt\lambda+\frac{F(\lambda)}{\sqrt\lambda}.
+\]
+Minimizing the first two terms at $a=1/(2\sqrt{\kappa\sqrt\lambda})$ proves \eqref{opt}.
+
+\hd{Illustrative numerical evaluation}
+\noindent
+Using $x(1-x)$ for the undamped sum, retaining 512 damped modes and applying
+512-point Gauss--Legendre quadrature in each variable gives a candidate near
+$\lambda=0.47244$, $a=1.28127$, $b=1.28531$, with $K\approx0.60827$.
+The accompanying script repeats the calculation at four resolutions.
+These values have no certified error bound. The numerical search concerns coprime gaps only. It makes no assertion about uniqueness.
+
+\newpage
+\hd{6. Triples with a common divisor}
+\noindent
+We now allow the two nonfinal gaps to have a common divisor. Write them as
+$ch>cg>1$ with $\gcd(h,g)=1$ and $c\ge1$. The notation $C_n(ch,cg)$ again
+denotes the mean comparison cost, now without any coprimality condition on the
+actual gaps. Write $N=n/c$, allowing a noninteger value. For $\lambda>0$ put
+\begin{align}
+ T_\lambda(t)&=\lambda t(1-t)+\frac12\int_0^1 V_\lambda(x,t)\,dx,\label{T}\\
+ H(\lambda)&=\frac{1}{\sqrt\pi}\int_0^1\sqrt{T_\lambda(t)}\,dt.\label{H}
+\end{align}
+
+\sub{Theorem 2.}
+For fixed $c$ and $h/\sqrt N\to a>0$, $g/N^{1/4}\to b>0$, write
+$\lambda=1/(ab^2)$. Then
+\begin{equation}
+ \frac{C_n(ch,cg)}{n^{3/2}}
+ \longrightarrow
+ \frac{1}{\sqrt c}\left[K(a,b)+(c-1)\frac{H(\lambda)}{\sqrt\lambda}\right].
+ \label{general}
+\end{equation}
+Every family with $C_n(ch,cg)=O(n^{3/2})$ has bounded $c$ and satisfies
+$h\asymp\sqrt N$, $g\asymp N^{1/4}$. Consequently the unrestricted optimum obeys
+\begin{equation}
+ \lim_{n\to\infty}\min_{n>u>v>1}\frac{C_n(u,v)}{n^{3/2}}
+ =
+ \min_{\substack{c\in\mathbb Z_{\ge1}\\\lambda>0}}
+ \frac{1}{\sqrt c}\left[\sqrt\kappa\,\lambda^{1/4}
+ +\frac{F(\lambda)+(c-1)H(\lambda)}{\sqrt\lambda}\right].
+ \label{generalopt}
+\end{equation}
+
+\sub{Bounding the divisor.}
+The first two passes preserve the original $c$ residue classes.
+Sorting each of these classes can only decrease the global inversion count, because
+exchanging inverted keys always decreases that count. This gives a lower bound by
+the expected global inversions immediately after a single $c$-sort of the input.
+For $c\ge2$ this is $\gtrsim n\sqrt{nc}$. Indeed if $n/c$ grows, each of the
+$\binom c2$ pairs interleaves independent sorted samples of sizes $\lfloor N\rfloor$
+or $\lceil N\rceil$, giving order $N^{3/2}$ by page 2, including its one-key
+perturbation estimate. If $n/c$ stays bounded, the elementary two-column event on
+page 4 gives order $n^2$. Thus cost $O(n^{3/2})$ implies $c=O(1)$.
+
+For fixed $c$, the two initial passes split into independent runs on these classes,
+with reduced gaps $(h,g)$. The last pass pays all within-class inversions plus the
+cross-class ones. If $g=1$, the first two passes already sort each class. Then the
+first pass requires $h\gtrsim\sqrt N$ under the cost bound, and the second costs
+$\gtrsim N\sqrt{Nh}$ by the argument on page 4, a contradiction. For $g>1$,
+apply Theorem 1 on a largest class, where $h<\lceil N\rceil$. Its shifts are charged to the complete run, and at most $3\lceil N\rceil$ additional comparisons suffice for its separate run.
+\newpage
+\hd{7. An individual column count}
+\noindent
+Work at the scales of Theorem 2 and in one residue class of size $L=N+O(1)$.
+For fixed $t$ denote by $S_j(t)$ the number of keys below $t$ in the reduced
+$g$-column $j$ after both passes. Number reduced positions from zero.
+Write $m=\lfloor L/h\rfloor$, $m_k\in\{m,m+1\}$ for the corresponding first-pass
+column sizes. With independent $Y_k\sim\Bin(m_k,t)$ the count is
+\begin{equation}
+ S_j(t)=\sum_{k=0}^{h-1} f_{u_k}(Y_k),\qquad
+ f_u(y)=\left\lceil\frac{y-u}{g}\right\rceil,\qquad
+ u_k=(j-k)h^{-1}\bmod g\in\{0,\ldots,g-1\}.
+ \label{column}
+\end{equation}
+This counts indices $0\le i<Y_k$ satisfying $k+hi\equiv j\pmod g$.
+Coupling the column counts by the common $Y,B$ of page 3, the positions occupied
+by the smaller keys after the first pass form a single initial segment of length
+$hY+(L-mh)B$. Thus $|\E S_j(t)-Lt/g|\le1$.
+
+\sub{Variance.}
+Uniformly in $j$ and $t$, the variance in \eqref{column}, divided by $h$, differs
+by $o(1)$ from
+\[
+ \frac1g\sum_{u=0}^{g-1}\V f_u(Y),\qquad Y\sim\Bin(m,t).
+\]
+Indeed $|f_u(y)-y/g|\le1$, and $m/g^2$ is bounded. Thus the variances are bounded
+and the centered fourth moments are bounded too, since
+$\E(Y-mt)^4\le3m^2+m$. Full phase cycles incur error $O(g/h)$ from the remainder.
+For the long columns couple $Y+B$ to $Y$. Their individual counts differ by at
+most one and only when $Y\equiv u\pmod g$ and $B=1$. Averaged over all $h$
+indices the mean square change is $O(1/g+1/h)$ by the phase multiplicities.
+Cauchy--Schwarz applied to the covariance term bounds the average variance change
+by $O(g^{-1/2})$.
+
+For an independent copy $Y'$ set $D=Y-Y'$ and $s=D\bmod g$ in $[0,g)$.
+Over uniform $u$, $f_u(Y)-f_u(Y')$ takes the two adjacent integer values bracketing
+$D/g$ with mean $D/g$. Therefore
+\[
+ \frac1g\sum_u\V f_u(Y)=\frac{mt(1-t)}{g^2}
+ +\tfrac12\E[(s/g)(1-s/g)].
+\]
+To identify the last term, the discrete variance on page 3 equals
+$\E\min(d/g,1-d/g,s/g,1-s/g)$ by the symmetric difference count on page 4.
+Its average over $d=0,\ldots,g-1$ equals $\E[(s/g)(1-s/g)]$ exactly, by summing
+the two linear ramps and plateau. The uniform Fourier limit on page 4 proves
+$\V S_j(t)/h=T_\lambda(t)+o(1)$.
+\newpage
+\hd{8. The cross-class contribution}
+\noindent
+Fix two distinct residue classes $A,B$ modulo $c$. Tag one original key of $A$
+and condition on its value $t$ and smaller-key count $Y_s$ in its own first-pass
+column $s$. This fixes its second-pass column $j$ in $A$. Within $A$ its position
+after the two passes is $j+gS^A_j(t)$. The number of slots of any column $l$ of
+$B$ preceding that position in the full array differs from $S^A_j(t)$ by at most
+one. Indeed the two residue classes alternate and the reduced columns have period
+$g$. Column $l$ is sorted, so the number of inversions of this tag with $B$ is
+\[
+ \sum_{l=0}^{g-1}|S^A_j(t)-S^B_l(t)|+O(g).
+\]
+The tag occurs only in $A$. Summing this expression over its possible original
+positions in $A$ counts every inversion between $A$ and $B$ once.
+
+\sub{Removing the conditioning bias.}
+In $S^A_j$ replace the single summand from column $s$ by a fresh full-column
+summand at the same offset $u_s$. Keep $j$ fixed. Conditional on $t,Y_s$, the new
+count has exactly the ordinary law in \eqref{column}, independent of $B$. Averaged
+over $Y_s$ at fixed $t$, the change in expected absolute difference is $O(1)$
+uniformly in $l,s,t$. Indeed the absolute change is bounded by
+$1+|Y_s-\widetilde Y_s|/g$, and the two binomial counts have means differing by
+at most one and variances $O(m+1)$. Here $\sqrt{m+1}/g=O(1)$.
+This argument requires no independence between the tag's original count and $j$.
+
+The difference of two ordinary independent counts has mean $O(1)$ by page 7
+since the class lengths differ by at most one. Its variance divided by $h$ tends to
+$2T_\lambda(t)$ uniformly in both column labels. The bounded centered fourth moments
+on page 7 imply the Lyapunov condition whenever the limiting variance is positive.
+As on page 4, second moments give convergence of normalized absolute moments,
+including at zero limiting variance. Hence, after averaging over the tagged count,
+the expected absolute difference divided by $\sqrt h$ is
+$2\sqrt{T_\lambda(t)/\pi}+o(1)$ uniformly in the other parameters.
+Integration and summation give $2Ng\sqrt h\,H(\lambda)+o(N^{3/2})$ per unordered
+pair of classes.
+
+There are $\binom c2$ such pairs, and $g\sqrt h/\sqrt N\to1/\sqrt\lambda$.
+The $c$ within-class costs contribute $cN^{3/2}(K(a,b)+o(1))$, with $O(n)$
+total slack for stopping comparisons. Dividing by $n^{3/2}$ proves \eqref{general}.
+Boundedness of $c$ and the two scale bounds allow the compactness argument of
+page 5 on a subsequence with constant $c$. Conversely its rounding construction
+applies to each fixed $c$ with $N$ in place of $n$. Minimizing over $a$ at fixed
+$\lambda,c$ proves \eqref{generalopt}.\hfill$\square$
+
+\begin{thebibliography}{1}\small
+\bibitem{jk} S. Janson and D. E. Knuth.
+\href{https://arxiv.org/pdf/cs/9608105}{Shellsort with three increments}.
+\emph{Random Structures \& Algorithms} \textbf{10} (1997), 125--142.
+\end{thebibliography}
+\end{document}

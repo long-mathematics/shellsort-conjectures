@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+notes/*.log
+notes/*.pdf
+/shellsort.pdf
+/experiment/paired
+/experiment/new-trials.csv

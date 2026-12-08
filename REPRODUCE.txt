@@ -1,0 +1,42 @@
+SHELLSORT CONJECTURES   |   7 DECEMBER 2026
+Research drafts for review. The originals in the literature are linked in the notes.
+No files from the supplied paper or other preprints are needed to rebuild the PDF.
+
+BUILD
+Use a full TeX Live installation with pdfLaTeX and Python 3.10+ with pypdf.
+The original build used pypdf 6.9.2. Run from this directory
+    sh build.sh
+Each note numbers its own pages. The overview and bookmarks map them to the combined PDF.
+
+PROOF CERTIFICATE
+    cd checks
+    python3 certify.py
+This uses only integers and math.isqrt. Keep assertions enabled, without -O.
+It checks 400 lower bounds for the noncoprime case. The mathematical reduction is
+in notes/full.tex and notes/separation.tex. It does not certify the decimal optimum.
+
+INDEPENDENT CHECKS AND ILLUSTRATIVE QUADRATURE
+From checks, run
+    python3 check.py 22 8
+    python3 check_yu.py
+    OPENBLAS_NUM_THREADS=1 python3 numerical.py
+The first requires only the Python standard library. The second requires numpy.
+The last requires numpy and scipy. Captured results are in three.log, checks.log
+and quad.log, respectively. The sign checks integrate over possible smaller-key
+sets using integers. All admissible strictly decreasing coprime triples through
+n=22 were included. Brute-force comparison runs through n=8.
+
+PAIRED TRIALS
+From experiment, run
+    python3 analyze.py
+to analyze the saved counts. To reproduce the full data, use a C++17 compiler
+with OpenMP. No user files are read or overwritten by these commands.
+    g++ -std=c++17 -O3 -fopenmp paired.cpp -o paired
+    OMP_NUM_THREADS=8 ./paired > new-trials.csv
+    cmp new-trials.csv trials.csv
+The driver uses a distinct fixed seed per size and trial. All four tables use the
+same input in each trial. A is the larger-gap list tuned for 644 and B for 701.
+All differences subtract the 701 variant from the 644 variant. The interaction
+is A's paired difference minus B's. Approximate normal intervals are per contrast.
+
+The research notes contain proposed proofs. They have not undergone peer review.

@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.93in,headheight=15pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr,tabularx}
+\definecolor{ink}{HTML}{123450}\definecolor{teal}{HTML}{006B64}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{ink}SHELLSORT\quad /\quad RESEARCH NOTES}\rhead{\small\sffamily\color{teal}7 December 2026}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1}\par}
+\newcommand{\ar}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+{\fontsize{28}{33}\selectfont\bfseries\color{ink}Shellsort conjectures}\par
+{\large Literature review, proposed proofs and a controlled gap experiment}\par
+\medskip
+\textbf{The strongest candidate result is a sharp three-pass average.} For uniformly random permutations, the proposed proof gives
+\[
+ \min_{n>h>g>1}\mathbb E\,C_n(h,g,1)=(K_*+o(1))n^{3/2}.
+\]
+The notes express $K_*$ as a one-variable minimum. Numerical integration suggests $K_*\approx0.60827$. A separate calculation with integer rounding gives a strict separation between coprime and noncoprime gap pairs. It does not certify the decimal expansion.
+
+\hd{Which questions have answers?}
+\sub{Already in the literature.} The November 2026 preprint of \ar{2611.27671}{Du and Wan} gives an $O(n\log n)$ uniform mean with a table selected separately for each $n$. This distinction matters for anyone who wants to truncate a single infinite list at arbitrary lengths.
+
+\sub{Proposed proofs in this collection.} The first 1997 Janson--Knuth error conjecture follows from a cancellation between columns. The second, a one-sided inequality, follows here for $g=2$ and for every sufficiently large $h$. The later notes treat the leading constant, the sharp cost of exceptional gaps in periodic catalogues, and the optimal worst-case exponent with a fixed number of passes.
+
+\sub{Still unresolved here.} The sign inequality for all coprime pairs, exact optimality of a particular Ciura prefix, convergence of the middle gap ratio, a simple optimal ending rule, and the unrestricted worst-case order all remain open in this analysis.
+
+\hd{Reading guide}
+The page ranges below count from the start of this PDF. Each technical note restarts its printed page numbers so that it can be read separately. The PDF bookmarks jump to the notes.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+\textbf{PDF pages}&\textbf{Question or result}\\\midrule
+2--3 & Which results are already known? A guide to the original papers and recent preprints.\\
+4 & What changes when only 644 and 701 are exchanged? A paired experiment.\\
+5--10 & The three-pass error conjecture, a partial sign proof and the optimal order.\\
+11--18 & The limiting constant and necessary scales for all three-pass tables.\\
+19--20 & An integer certificate excluding common divisors greater than one at the optimum.\\
+21--23 & A matching lower bound for Yu's mixed exceptions problem.\\
+24--30 & A recurrence for the worst-case exponent, with random and deterministic constructions.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\small\textbf{Status.} These are AI-assisted research drafts for independent review. No priority claim is made. Small exact checks test identities and code. Only the explicit arithmetic certificate is used as a computational step in a proof.}
+\newpage
+\titleline{The literature on mean comparisons}
+\sub{The model.} In \doi{10.1145/368370.368387}{Shell's original algorithm} each gap sorts arithmetic progressions of positions by insertion. Throughout this collection the table decreases to 1, is fixed before the input arrives, and may depend on $n$. We count key comparisons, including unsuccessful stopping comparisons. A successful shift is an inversion removed within a chain. The difference between the two totals is at most $n$ per pass.
+
+\hd{A few passes}
+The two-pass optimum is of order $n^{5/3}$ with first gap of order $n^{1/3}$, as reviewed in \href{https://sedgewick.io/wp-content/themes/sedgewick/papers/1996Shellsort.pdf}{Sedgewick's 1996 survey, Sections 4 and 6}. The survey explicitly asks for the best mean with a fixed number of passes greater than two. For three passes, \doi{10.1016/0196-6774(80)90003-6}{Yao (1980)} identified the structure of the final-pass term. \href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth (1997), equations (0.2)--(0.3) and Section 10}, gave its binomial coefficient $\psi$ and an $O(g^3h^2)$ error. Their upper bound $O(n^{23/15})$ uses coprime $h\asymp n^{7/15}$, $g\asymp n^{1/5}$. Their numerical tests near $n=g^2(g^2+1)$ led to the two conjectures studied here.
+
+\ar{1501.06461}{Vit\'anyi (2018)} derived a gap-sensitive lower bound and matched the order for the earlier prescribed family. A match for specified scales leaves the minimum over every triple to be determined. The newer \ar{2612.04763}{Pang preprint, page 3}, still points to the $23/15$ three-pass benchmark. An \href{https://mathoverflow.net/questions/514574/}{August 2026 reference request} asks the same upper-bound question. The search located no earlier proof of the full result in this collection. An unanswered reference request by itself is weak evidence of novelty.
+
+\hd{Logarithmically many passes}
+\ar{cs/9906008}{Jiang, Li and Vit\'anyi (2000)} obtain the $\Omega(pn^{1+1/p})$ lower bound in the relevant range of $p$. Coupled with the cost of starting all the chains, this points to $\Theta(\log n)$ passes for optimal mean order. It does not identify good gaps. \ar{2611.27671}{Du and Wan (20 November 2026), Theorem 1.1 and Corollary 1.2}, construct a distribution with
+\[
+ \max_{\pi}\mathbb E_H C(H,\pi)=O(n\log n)
+ \quad\Longrightarrow\quad
+ \exists H_n:\ \mathbb E_\pi C(H_n,\pi)=O(n\log n).
+\]
+Their squared displacement potential drops by a weighted count of inversions caught by a gap. Three fixed gaps eliminate long-distance inversions, and random gaps contract the remaining potential within each scale. Averaging over inputs yields the displayed implication. Exchanging the maximum and expectation would require another argument.
+
+\ar{2612.04763}{Pang (3 December 2026), Theorem 1.1}, gives an upper bound $O(np(n^3\lceil\log_2(2n)\rceil)^{1/(p+3/2)})$ for the minimum mean with at most $p$ passes. A deterministic selection procedure takes $\exp(n^{2/3+o(1)})$ preprocessing time in the stated logarithmic regime. The paper identifies an earlier companion manuscript, which was not independently verified in this review.
+\newpage
+\titleline{Restrictions, worst cases and practical gaps}
+\hd{Restricted inputs and restricted gap catalogues}
+\ar{2611.40195}{Pang Wei (30 November 2026)} studies random interleavings of already sorted chains. The optimal quotient 7 for two chains is a result inside a divisibility model. It does not select a growth ratio for unrestricted inputs. \href{https://arxiv.org/pdf/2612.04444}{Yu (2 December 2026), Theorems 1.1--1.2}, instead restricts the allowed gaps by an eventually periodic rule. If the gcd $d$ of the tail period and its allowed residues is 1, the optimal mean is $\Theta(n\log n)$. If $d>1$ the mean is $\Theta(n^{3/2})$.
+
+Yu's Section 6 asks if the attainable coefficient in (5.1) is optimal for arbitrary finite exceptions. The proof on PDF pages 21--23 uses two facts. Independent residue classes remain independent under the preceding passes, and the marginal distribution along each class is stochastically ordered. These give a lower bound even for prefixes with substantial disorder. Yu also asks about polynomial-time deterministic selection and truncation of one infinite sequence. Those questions are distinct from the coefficient problem.
+
+\hd{Worst-case bounds}
+Pratt's $2^i3^j$ gaps give $O(n\log^2 n)$ comparisons. \href{https://math.mit.edu/~poonen/papers/shell.pdf}{Poonen (1993), Section 11}, conjectures that this order is optimal. \doi{10.1109/SFCS.1992.267769}{Plaxton, Poonen and Suel (1992)} and \href{https://research.engineering.nyu.edu/~suel/papers/shell2.pdf}{Plaxton and Suel (1997), Sections 4--6}, give the lower order $\Omega(n(\log n/\log\log n)^2)$ and tradeoffs with the pass budget. The last note proposes matching exponent constants in a range below the unrestricted transition. Its growing-budget bound cannot be substituted into that transition without controlling its extra logarithmic factors.
+
+For particular tables, \href{https://sedgewick.io/wp-content/themes/sedgewick/papers/1990TightShell.pdf}{Weiss and Sedgewick (1990)} match the $n^{4/3}$ order of a Sedgewick construction. \ar{2607.08997v3}{Zang (2026)} uses phases to obtain a polynomial lower bound for Tokuda's gaps. \ar{2608.10696v2}{Zhao and Ni (2026)} analyze full product grids and the distances generated by earlier passes. \ar{2609.29881}{Liu (2026)} reports a learned generator with a modified asymptotic tail and a mixed operation metric. Such measurements cannot be ranked directly against pure comparison counts.
+
+\hd{Finite optimization}
+\doi{10.1007/3-540-44669-9_12}{Ciura (2001), pp. 113--114}, suggests the familiar eight-gap beginning ending at 701. The conjecture specifies no sharp threshold for larger arrays. \href{https://hexagonmath.org/2612.00739v1}{Dokken (7 December 2026), Tables 2--5}, retunes the largest gaps for each length. The paper reports that 644 wins six of eight comparisons, with 701 ahead at 30,000 and 50,000. The ratios 2.11--2.17 in its billion-key middle stretch are observations at one finite size. The \href{https://hexagonmath.org/2612.00609v1}{companion worst-case paper} reports exact results through 47 keys, with a different objective.
+
+{\small\textbf{Search scope.} Primary papers, author-hosted copies, arXiv, Hexagon, citation trails and a reference-request search were checked through 7 December 2026. Preprint claims are attributed to their authors. No formal verification of the literature or exhaustive novelty search is implied.}
+\newpage
+\titleline{Does the eighth gap win on its own?}
+\sub{Finding.} At both examined sizes, 644 wins when the larger gaps come from the 644 family, and 701 wins when they come from the 701 family. Changing only that one gap has a much larger effect than the difference between the two optimized tables.
+
+\hd{Controlled comparison}
+Start with $1,4,10,23,57,132,301$, append either 644 or 701, and then append one of the two lists below. Execute gaps in reverse. A is the continuation found for 644 and B the continuation found for 701 in \href{https://hexagonmath.org/pdf/2612.00739v1}{Dokken's Tables 2 and 4}. No gaps were fitted to the new data.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$n$ & List & Larger gaps, written in increasing order\\\midrule
+30,000&A&1,445\quad 3,466\quad 11,049\quad 28,068\\
+&B&1,561\quad 3,581\quad 11,410\quad 28,751\\
+100,000&A&1,408\quad 3,227\quad 7,190\quad 17,096\quad 60,421\quad 98,718\\
+&B&1,504\quad 3,230\quad 7,294\quad 17,098\quad 59,751\quad 98,033\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each size, generate 4,096 pseudorandom permutations by Fisher--Yates with unbiased rejection sampling. Run all four variants on each input and verify that each output is sorted. Charge one comparison whenever the current key is tested against another key, including the test that stops an insertion. The intervals below are paired mean differences plus or minus 1.96 sample standard errors. They are approximate, individual 95\% intervals with no simultaneous adjustment.
+
+\hd{Differences in key comparisons per sort}
+Negative values favor 644. The last column compares two complete tables using their respective continuations. The first two columns hold the larger gaps fixed.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & A644 $-$ A701 & B644 $-$ B701 & A644 $-$ B701\\\midrule
+30,000 & $-335\pm66$ & $+1{,}483\pm73$ & $+88\pm75$\\
+100,000 & $-3{,}877\pm142$ & $+21{,}544\pm205$ & $-58\pm162$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 100,000 the tuned comparison includes zero, consistent with the limited precision of this smaller replication. The difference between the two fixed-list effects is $-25{,}421\pm248$ there and $-1{,}819\pm99$ at 30,000. This interaction explains why a one-gap substitution can mislead. The experiment does not establish which family contains a global optimum or an eventual winner.
+
+\hd{Reproducibility and exact checks}
+The archive contains the C++ driver, the raw paired counts and the analysis script. A separate integer calculation tested the proposed sign on all 852 decreasing coprime triples with $4\le n\le22$, agreeing with direct enumeration of every permutation for the 25 cases through $n=8$. The periodic-catalogue check covered 246 cases through $n=8$. These checks are finite evidence. They carry no implication for larger untested sizes.
+\end{document}

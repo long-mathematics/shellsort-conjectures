@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{deepblue}{RGB}{23,75,116}
+\usepackage[colorlinks=true,allcolors=deepblue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Wp}{W_p(n)}
+\title{Worst-case Shellsort with a pass budget\\[3pt]\large A recurrence for the optimal exponent}
+\author{Research draft for independent verification}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a candidate proof of the exact power of $n$ for the minimum worst-case number of comparisons of ordinary Shellsort with any fixed budget of passes. A sinusoidal perturbation forces a weighted product inequality at each scale. Random gaps realize the recurrence by covering residue classes for all prefixes at once. An appendix gives a deterministic construction for fixed budgets. For growing budgets $p=o((\log n/\log\log n)^2)$ the bounds match in the leading term of $\log(W_p(n)/n)$. The unrestricted worst-case order remains open. This note has not been peer reviewed and makes no priority claim.
+\end{abstract}
+
+\section{Statement}
+Let $W_p(n)$ be the minimum over all strictly decreasing tables of at most $p$ positive integer gaps below $n$, ending in 1, of the maximum comparison count over permutations of $n$ distinct keys. Each pass uses straight insertion sort within each residue class. Tables may depend on $n$ and are fixed before the input is seen. All logarithms are natural.
+
+For a real parameter $a\ge0$, define $e_0=1$ and recursively
+\begin{equation}\label{rec}
+ x_j=e_{j-1}-a,\qquad
+ e_j=\min\left(\{1\}\cup
+ \left\{\frac{\sum_{i\in S}x_i}{|S|-1}: S\subseteq\{1,\dots,j\},\ |S|\ge2\right\}\right).
+\end{equation}
+The $x_j$ are nonincreasing in $j$. In the parameter $a$ they are continuous, piecewise linear and strictly decreasing, since $e_j$ is a finite minimum of nonincreasing functions. They equal 1 at $a=0$ and are nonpositive at $a=1$. Write $a_p$ for the unique zero of $x_p$. For $p\ge3$, $a_p<1$ and all preceding $x_j$ at this zero are positive. Indeed $x_3(1)=-1$, so $a_p<1$. If $x_j=0$ for some $j<p$ at this root, a minimizing subset at $e_{j-1}=a_p<1$ exists. Adjoining $j$ gives $e_j<a_p$, so $x_{j+1}<0$, a contradiction.
+
+\begin{theorem}\label{main}
+For every fixed positive integer $p$,
+\[
+ W_p(n)=\Theta_p(n^{1+a_p}).
+\]
+For $p\to\infty$ with $p=o((\log n/\log\log n)^2)$,
+\[
+ \log(W_p(n)/n)=(1+o(1))\,\frac{\log n}{\sqrt p}.
+\]
+\end{theorem}
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$p$ & $a_p$ & Gap exponents $x_1,\dots,x_p$ at the root\\
+\midrule
+1 & $1$ & $0$\\
+2 & $1$ & $0,0$ (one pass suffices)\\
+3 & $2/3$ & $(1,1,0)/3$\\
+4 & $4/7$ & $(3,3,2,0)/7$\\
+5 & $12/23$ & $(11,11,10,4,0)/23$\\
+6 & $9/19$ & $(10,10,10,6,3,0)/19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, four passes give order $n^{11/7}$. One must choose the arithmetic of the gaps as well as their sizes. Equal exponents allow distinct integers.
+
+Poonen \cite{poonen} and Plaxton--Suel \cite{ps} proved the $1/\sqrt p$ scale in the exponent up to constants. The latter's Section 5 gives a lower exponent coefficient $1/(2+\varepsilon)$ with a logarithmic loss. The argument below also draws on the phase approach of Zang \cite{zang} and the classical use of nonnegative sums of gaps \cite{poonen,zhao}. The uniform average-case question addressed by Du--Wan \cite{du} has different quantifiers.
+
+\section{A local obstruction}
+An array ordered at gap $h$ stays so after any other full pass. To see this, compare two length-$(n+h)$ rows, the first padded by $h$ leading negative infinities and the second by $h$ trailing positive infinities. The first is at most the second coordinatewise. Sorting corresponding chains preserves this order by monotonicity of order statistics, and padding stays fixed. The two unpadded copies undergo the same pass. Also, ordering at several gaps implies ordering at every nonnegative sum of them, by following a path of forward steps.
+
+Fix a table $H$ and let $nT$ be its worst comparison count. Set $B=1000(T+1)$ and $D=8\pi+1$.
+\begin{lemma}\label{local}
+For every real $2\le Q\le n$,
+\[
+ \lfloor Q\rfloor\le
+ \prod_{h\in H:\ Q/B\le h<Q}\lceil8\pi Q/h\rceil .
+\]
+\end{lemma}
+\begin{proof}
+Put $q=\lfloor Q\rfloor$. If the product is smaller than $q$, partition the unit interval for each indicated coordinate $h$ into $\lceil8\pi Q/h\rceil$ equal bins. Two of the $q$ vectors $(\{rh/q\})_h$, $0\le r<q$, share a box. Their positive index difference $k<q$ satisfies $\|kh/q\|_{\mathbb R/\Z}\le h/(8\pi Q)$ for every indicated gap.
+
+Divide the input into full consecutive blocks of length $q$ and an increasing remainder. All keys in each block are smaller than those in later blocks. Within each full block rank the positions $0\le i<q$ by the scores
+\[
+ i+\sigma 2Q c_i,\qquad c_i=\cos(2\pi ki/q),\quad \sigma\in\{-1,1\},
+\]
+with ties broken by position. The perturbation changes by at most $4\pi Q\|kh/q\|_{\mathbb R/\Z}\le h/2$ over an indicated gap. Longer gaps with $h\ge Q$ cross block boundaries. Consequently all gaps $h\ge Q/B$ are ordered, for either choice of sign.
+
+Here $\sum c_i=0$ and $\sum c_i^2\ge q/2$ by summing roots of unity, including the case $2k=q$. Hence $\sum_{i<j}(c_i-c_j)^2\ge q^2/2$. Pairs of difference at most $1/2$ in absolute value contribute at most $q^2/8$ and each other pair contributes at most 4. At least $3q^2/32$ pairs have difference exceeding $1/2$ in absolute value. Each such pair is inverted under one sign, since $j-i<Q$. One sign therefore gives at least $3q^2/64$ inversions per block, and there are at least $n/(2q)$ full blocks. Overall there are at least $3nQ/256$ inversions.
+
+By order preservation, every exchange has distance less than $Q/B$. An exchange at distance $h$ removes at most $2h-1$ ordinary inversions, by inspecting the two endpoints and the positions between. Straight insertion can be implemented as adjacent exchanges within a chain, each charged to a comparison. Thus at least $3nB/512>nT$ comparisons are necessary, a contradiction.
+\end{proof}
+
+Write the gaps $h_1>\cdots>h_s=1$ and put
+\[
+ F_j=\min\left(\{n\}\cup\left\{\left(\prod_{i\in S}h_i\right)^{1/(|S|-1)}:
+ S\subseteq\{1,\ldots,j\},\ |S|\ge2\right\}\right).
+\]
+For every $j$ we claim $h_j\ge F_{j-1}/(6D^3B)$. If $3DBh_j>n$ this is immediate. Otherwise take $Q=3DBh_j$ in Lemma~\ref{local}. The $k$ contributing gaps all precede $j$. There must be at least one, and their product is at most $2D^k Q^{k-1}$. A single contributing gap would be at most $2D$, impossible since each is at least $3Dh_j$. Thus $k\ge2$, which gives $F_{j-1}\le 2D^2Q$ as required.
+
+Taking logarithms to base $n$, monotonicity of the minimum in each coordinate gives by induction $\log_n h_j\ge x_j(a)$ for $a=\log_n(6D^3B)$. Since $h_s=1$, $x_p(a)\le x_s(a)\le0$ when $s\le p$. Hence $a\ge a_p$. As $T\ge(n-1)/n$, we obtain an absolute constant $c>0$ with
+\begin{equation}\label{lower}
+ W_p(n)\ge c n^{1+a_p}.
+\end{equation}
+
+\section{The matching construction}
+For $p=1,2$ use just the final insertion pass. Assume $p\ge3$ and fix the root $a=a_p$ in \eqref{rec}. Write $H_i=n^{x_i}$. We select integers $h_i$ at scales $H_i$ for $i<p$, allowing an extra logarithmic factor in the growing-budget construction. Set $h_p=1$. The indices initially refer to the recurrence, before any reordering.
+
+For each $j<p$ with $e_j<1$ we seek a threshold above which every integer is a nonnegative sum of $h_1,\dots,h_j$. In this case $j\ge2$. Since all $x_i>0$ for $i\le j$, the definition as a minimum gives
+\begin{equation}\label{active}
+ \sum_{i\le j}(e_j-x_i)_+=e_j,\qquad e_j>x_j .
+\end{equation}
+Indeed the sum over a minimizing subset of the untruncated differences is $e_j$. No subset of size at least two can have a larger sum, and a singleton has sum strictly less than $e_j$. Maximizing over subsets therefore proves the identity, including all boundary ties. Put
+\[
+ I_j=\{i<j:x_i<e_j\},\qquad L_i=\lceil n^{e_j-x_i}\rceil\quad(i\in I_j),
+\]
+where lengths depend on $j$. This is a nonempty set, and
+\[
+ \prod_{i\in I_j} n^{e_j-x_i}=H_j,\qquad 2\le L_i\le\lceil H_j\rceil .
+\]
+Consider the image $A$ of the box of integer coefficients $0\le b_i<L_i$ under $b\mapsto\sum_{i\in I_j} b_i h_i\pmod m$, with $m=h_j$. Let $P_j$ be the collision probability of two independent uniform box points for a given choice of the gaps. By Cauchy--Schwarz, $|A|\ge1/P_j$.
+
+\begin{lemma}\label{diam}
+If $|A|\ge\eta m$ and $A-A$ generates $\Z/m\Z$, then every residue has a representative $\sum_{i\in I_j} b_i h_i$ with $0\le b_i\le 2\lceil2/\eta\rceil (L_i-1)$.
+\end{lemma}
+\begin{proof}
+Use the undirected Cayley graph with steps in $A-A$. Along a shortest path, translates of $A$ centered on alternate vertices are disjoint, since overlap would give a one-step shortcut. The diameter is thus at most $r=\lceil2/\eta\rceil$. Every residue has a signed representation with coefficients of absolute value at most $r(L_i-1)$. Adding the same coefficient vector $(r(L_i-1))_i$ translates the entire residue group to itself and makes all coefficients nonnegative.
+\end{proof}
+
+If $h_i\in[K H_i,2K H_i]$ for $i<p$ and $K\ge1$, each representative in Lemma~\ref{diam} is at most $4\lceil2/\eta\rceil Kp n^{e_j}$. Adding copies of $m$ proves that every integer at least this large is represented. For $e_j=1$ we simply take the threshold $n$, since no pair has such a distance.
+
+\subsection{Fixed budgets}
+Take $K=1$ and choose the first $p-1$ gaps independently and uniformly among the integers in their indicated intervals. With probability bounded below by a constant depending only on $p$, all are pairwise coprime. Indeed, for finitely many primes up to a cutoff $R$ the Chinese remainder theorem gives a limiting probability equal to the product over these primes $\ell$ of
+\[
+ (1-1/\ell)^{p-1}+(p-1)\ell^{-1}(1-1/\ell)^{p-2}.
+\]
+The product stays bounded away from zero as $R\to\infty$, since the factors are positive and $1-O_p(\ell^{-2})$. The probability of any common prime above $R$ is $O_p(\sum_{d>R}d^{-2})$: divisibility by $d$ in each interval has probability $O(1/d)$ for $d\le2H_i$ and zero otherwise. This proves the assertion by taking $R$ large, then $n$ large.
+
+For $|I_j|=1$, pairwise coprimality alone gives coverage in $O_p(n^{e_j})$, since the sole length is $\lceil H_j\rceil$ and $m\le 2H_j$. For $|I_j|\ge2$ we prove
+\begin{equation}\label{coll}
+ \E P_j=O_p(1/H_j).
+\end{equation}
+Let $\delta_i=b_i-b'_i$ be the differences of the independent box points. The all-zero vector has probability at most $1/H_j$. Conditional on $m$ and nonzero $\delta$, each $h_i$ for $i\in I_j$ is distributed modulo $m$ with individual atom probabilities $O(1/m)$ because $H_i\ge H_j$. Independence and the kernel size of the homomorphism $u\mapsto\sum\delta_i u_i$ over $\Z/m\Z$ bound the collision probability by
+\[
+ O_p(1)\,\frac{\gcd(m,(\delta_i)_{i\in I_j})}{m}.
+\]
+For nonzero $\delta$, bound this gcd by the sum of its positive divisors. Averaging over $m$ and $\delta$ and using the divisibility estimate above bounds the expected gcd restricted to $\delta\ne0$ by
+\[
+ O(1)\sum_{d\le2H_j}\Pr(\delta\ne0,\ d\mid\delta_i\text{ for every }i).
+\]
+Write $L_*=\min_{i\in I_j} L_i$. For $d\le L_*$ the probability is at most $4/d^2$, by using two independent coordinates, each with probability at most $2/d$ of divisibility. For $d>L_*$ a shortest coordinate must be zero, of probability $1/L_*$. Some other coordinate must be a nonzero multiple of $d$, of probability at most $2/d$ per coordinate. Hence the sum is $O_p(1+\log(2H_j)/L_*)=O_p(1)$, since $L_*$ grows as a positive power of $n$ for each such fixed prefix. This proves \eqref{coll}.
+
+By Markov's inequality and a union bound, with positive probability the gaps are pairwise coprime and simultaneously $P_j\le C_p/H_j$ for all prefixes with two or more active coordinates. Here $C_p$ can be chosen to make the total failure probability smaller than the lower bound for coprimality. The box contains zero and a unit modulo $m$, so Lemma~\ref{diam} applies with $\eta$ bounded below in terms of $p$. We obtain thresholds $O_p(n^{e_j})$ for every prefix.
+
+\subsection{Growing budgets}
+For all sufficiently large $n$ and $3\le p\le(\log n)^2$, take $K=\lceil(\log n)^6\rceil$ and choose each $h_i$, $i<p$, independently and uniformly from the primes in $[K H_i,2K H_i]$. The prime number theorem gives $\gg K H_i/\log n$ choices uniformly. A union bound makes the probability of any duplicate $O(p^2\log n/K)=o(1)$.
+
+For each needed prefix, conditional on $m$, the all-zero coefficient difference occurs with probability at most $1/H_j\le 2K/m$. Otherwise some nonzero $\delta_i$ has absolute value less than $m$ and is invertible modulo this prime. Conditional on the other gaps and the difference vector, collision requires $h_i$ to fall in one residue class. There are at most $1+K H_i/m$ integers of that class in its interval. Since $m\le2K H_i$, the conditional probability is $O(\log n/m)$. Thus $\E(mP_j)=O(K)$. Markov's inequality and a union bound give a simultaneous choice of distinct primes with $mP_j=O(pK)$ for all needed prefixes. Each box contains zero and a unit. Lemma~\ref{diam} gives thresholds $O(p^2K^2 n^{e_j})$.
+
+\subsection{From coverage to comparison counts}
+Use the chosen gaps in decreasing order, discarding any at least $n$ as vacuously ordered. Such a gap cannot occur in a sum representing a distance below $n$. At any actual pass of size $h$, let $j+1$ be the smallest original index of a gap not yet used or discarded. Then $h\ge h_{j+1}\ge n^{x_{j+1}}$ and all the first $j$ gaps are ordered. This observation avoids any need to assume that comparable gaps come out in the prescribed order.
+
+If the threshold for this prefix is $U$, every inversion within an $h$-chain has distance less than $U$. Thus there are at most $nU/h$ such inversions, and straight insertion costs at most this many comparisons plus $n$. For $j=0$ take $U=n$. Substitution of $e_j-x_{j+1}=a_p$ gives the fixed-budget upper bound in Theorem~\ref{main} and, uniformly for the growing range,
+\begin{equation}\label{uniform}
+ W_p(n)=O\big(p^3\lceil(\log n)^6\rceil^2 n^{1+a_p}\big).
+\end{equation}
+In the growing-budget proof randomness is used only to select the table. One fixed table works for every input of that size.
+
+\section{Asymptotics of the recurrence}
+Put $R_p=1/a_p$. For a variable $R>0$ write $v_j=R x_j(1/R)$. Then the recursion is
+\[
+ v_j=\min\left(\{R\}\cup\left\{\frac{\sum_{i\in S}v_i}{|S|-1}:S\subseteq\{1,\dots,j-1\},\ |S|\ge2\right\}\right)-1 .
+\]
+Thus $v_p\le0$ exactly when $R\le R_p$.
+\begin{lemma}
+For $p\ge 7$, $\sqrt{p+3}-2\le R_p\le\sqrt p$. The upper bound holds for every $p\ge1$.
+\end{lemma}
+\begin{proof}
+Take $R=R_p$. For $0<t<R$ the sum of $(t-v_i)$ over $t-1<v_i<t$ is at least $t$. For $t<1$ the last gap $v_p=0$ suffices. For $1\le t<R$, take the first $j$ with $v_j\le t-1$. The minimum defining $v_j+1$ is at most $t<R$ and thus attained by a subset of earlier indices. The sum of $t-v_i$ over this subset is at least $t$, and nonpositive terms may be dropped. Integrating with respect to $t$, each index contributes at most $\int_0^1 u\,du=1/2$. Hence $R^2\le p$.
+
+Conversely put $R=\sqrt{p+3}-2>1$ and $F(v)=v^2+4v$. Place $p-1$ points at the positive solutions of $F(v)=i$, $1\le i\le p-1$, clipping each from above to $R-1$. Append zero and list the resulting $p$ points $w_j$ in nonincreasing order. For every $1\le t<R$, the unclipped points in $(t-1,t)$ contribute
+\[
+ \sum_{t-1<w<t}(t-w)\ \ge\ \int_{t-1}^t(t-v)(2v+4)\,dv-1
+ =t+\tfrac13.
+\]
+Indeed, for each $u\in(t-1,t)$, the count in $(t-1,u]$ differs from $F(u)-F(t-1)$ by at most 1, and integrating this count gives the sum. Here $F(R)=p-1$. Clipping cannot reduce this sum because $R-1>t-1$.
+
+For each $w_j<R-1$ apply the inequality at $t=w_j+1$. The contributing points all precede $j$, and there are at least two since each contributes less than 1. They witness a subset with quotient at most $w_j+1$. For $w_j=R-1$ the cap $R$ suffices. Induction by coordinatewise monotonicity now gives $v_j\le w_j$ for every $j$, so $v_p\le0$.
+\end{proof}
+The lemma gives $a_p=(1+O(p^{-1/2}))/\sqrt p$. In the growing range of Theorem~\ref{main}, the logarithm of the extra factor in \eqref{uniform} is $O(\log\log n)=o(\log n/\sqrt p)$. Combining with \eqref{lower} proves the theorem.
+
+\section{What remains open}
+For an arbitrary table, retain only gaps below $M=n/\log n$ and let their number be $s$. The proof of the multiplicative recurrence applies unchanged with $n$ replaced by $M$ in $F_j$ and in the logarithm base, since the local obstruction for $Q\le M$ uses only retained gaps. Thus $T\ge c M^{1/\sqrt s}$, while every retained pass costs at least $n-M$ comparisons. If $T>(\log n)^2$ the bound below is immediate. Otherwise $\log(T/c)\le2\log\log n+O(1)$ forces $s\ge(1/4-o(1))(\log n/\log\log n)^2$. In particular,
+\[
+ \min_p W_p(n)\ \ge\ (1/4-o(1))\,n\left(\frac{\log n}{\log\log n}\right)^2.
+\]
+The order here is classical. Pratt's upper bound $O(n\log^2 n)$ still leaves an iterated logarithm gap. The local argument chooses a different hard input at each scale, and the uniform construction pays polynomial factors in $p$ and $\log n$. Neither result determines the unrestricted order.
+
+\appendix
+\section{Alternative proof for fixed budgets by polynomial specialization}
+Here is a deterministic construction for fixed $p$. All the breakpoints and slopes in \eqref{rec} are rational, so the unique root and the exponents there are rational. Choose a common denominator $N$ and put $d_i=Nx_i$. For a prefix $j$ with $e_j<1$, put $D_j=Ne_j$. The first $p-1$ gap polynomials $P_i(X)$ will have degree $d_i>0$, with integer coefficients and constant term 1.
+
+For this prefix abbreviate $D=D_j$ and $J=\{i\le j:d_i<D\}$. Write $V_s$ for the rational polynomials of degree less than $s$. Consider
+\[
+ \Phi_j:\bigoplus_{i\in J}V_{D-d_i}\longrightarrow V_D,\qquad
+ (A_i)_{i\in J}\longmapsto\sum_{i\in J}A_iP_i .
+\]
+The matrix in monomial bases is square by \eqref{active}. In initially unrestricted coefficients of degrees at most $d_i$, its determinant is a nonzero polynomial. Indeed, tile $\{0,\ldots,D-1\}$ by consecutive intervals of respective lengths $D-d_i$, $i\in J$. If $s_i$ starts interval $i$, then $s_i\le d_i$. Specializing $P_i=X^{s_i}$ makes the matrix a permutation matrix.
+
+The product of these determinants over all needed prefixes is nonzero. It stays nonzero as a polynomial after fixing all constant terms to 1. To see this, first take a rational point where both this product and all constant terms are nonzero. Dividing each polynomial by its constant term only scales columns by nonzero numbers. We may now choose all remaining coefficients to be positive integers, with leading coefficients distinct for polynomials of the same degree. Indeed, multiply the product by the required leading-coefficient differences and use the fact that a nonzero polynomial cannot vanish on the entire positive integer grid. The latter follows by induction on the number of variables. This choice can be found by finite search for fixed $p$.
+
+Let $\Delta_j$ be the absolute determinant at this choice. Take $t$ to be the smallest multiple of the product of all $\Delta_j$ at least $n^{1/N}$. Thus $t\sim n^{1/N}$ for fixed $p$. Set $h_i=P_i(t)$ for $i<p$. They are distinct for sufficiently large $n$, and $h_i=\Theta_p(n^{x_i})$.
+
+Fix one needed prefix and set $m=h_j$, $\Delta=\Delta_j$. Every integer $u$ with $|u|<t^D$ is a signed base-$t$ digit polynomial evaluated at $t$, with $D$ coefficients of absolute value less than $t$. Applying the integer adjugate of $\Phi_j$, with its sign adjusted, and evaluating at $t$ gives
+\[
+ \Delta u=\sum_{i\in J}b_i h_i,\qquad |b_i|\le C_p t^{D-d_i}.
+\]
+In detail, before evaluation each output coefficient of the adjugate is $O_p(t)$, and each output polynomial has degree less than $D-d_i$. The bound follows by summing a geometric progression.
+
+Since $m\equiv1\pmod\Delta$, for any $0\le v<m$ choose $0\le r<\Delta$ with $r\equiv v\pmod\Delta$. Then $u=(v-rm)/\Delta$ is integral and $|u|\le m<t^D$ for sufficiently large $n$, since $d_j<D$. We have represented every residue $v$ modulo $m$ with the signed bounds above. Adding the same integers $\lceil C_p t^{D-d_i}\rceil$ to the coefficients for every residue simply translates the covered group. The resulting nonnegative representatives are all of size $O_p(t^D)$. Adding copies of $m$ now gives the desired threshold $O_p(n^{e_j})$, simultaneously for all prefixes.
+
+For a concrete four-pass example, take $t$ even with $t\sim n^{1/7}$ and gaps $t^3+t,t^3+1,t^2,1$. The first two are coprime since their difference is $t-1$ and $\gcd(t-1,t^3+1)=\gcd(t-1,2)=1$. They cover all integers above $O(t^6)$ by taking multiples of one modulo the other. Their residues $t$ and $1$ modulo $t^2$ cover every class using at most $t-1$ copies of each. This gives a threshold $O(t^4)$ for the three-gap prefix, as required.
+
+\begin{thebibliography}{9}
+\bibitem{poonen} B. Poonen, \href{https://math.mit.edu/~poonen/papers/shell.pdf}{The worst case in Shellsort and related algorithms}, \emph{J. Algorithms} 15 (1993), 101--124. See Proposition 2, Proposition 4 and Sections 10--11.
+\bibitem{ps} C. G. Plaxton and T. Suel, \href{https://research.engineering.nyu.edu/~suel/papers/shell2.pdf}{Lower bounds for Shellsort}, \emph{J. Algorithms} 23 (1997), 221--240. See Sections 4--6.
+\bibitem{zang} Z. Zang, \href{https://arxiv.org/abs/2607.08997v3}{Improved lower bounds on the time complexity of Shellsort}, preprint, 2026.
+\bibitem{zhao} Z. Zhao and Q. Ni, \href{https://arxiv.org/abs/2608.10696v2}{When more generators hurt: Shellsort on full product grids}, preprint, 2026.
+\bibitem{du} C. Du and Z. Wan, \href{https://arxiv.org/abs/2611.27671}{Shellsort with $O(n\log n)$ average-case complexity}, preprint, 2026.
+\end{thebibliography}
+\end{document}

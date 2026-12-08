@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=15pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{123450}\definecolor{teal}{HTML}{006B64}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The mean cost of three-pass Shellsort},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{ink}SHELLSORT\quad /\quad THREE PASSES}\rhead{\small\sffamily\color{teal}Research draft\quad 7 December 2026}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\E}{\mathbb E}\newcommand{\V}{\operatorname{Var}}\newcommand{\Bin}{\operatorname{Bin}}\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\LARGE\bfseries\color{ink}The mean cost of three-pass Shellsort}\par
+{\large A discrepancy bound for the Janson--Knuth counters}
+\medskip
+
+Choose integer gaps $n>h>g>1$ before seeing a uniform random permutation. Each pass insertion-sorts every residue class of positions modulo its gap. Write $I_1,I_2,I_3$ for the numbers of exchanges on passes with gaps $h,g,1$, respectively, and $C$ for all key comparisons. The basic accounting is $\sum I_i\le C\le\sum I_i+3n$. All constants below are absolute unless a dependence is indicated.
+
+\hd{Results}
+\sub{Theorem 1.} For $\gcd(h,g)=1$, put $q_d=\fl{hd/g}$ and define
+\[
+ \psi(h,g)=\frac12\sum_{d=1}^{g-1}\E\abs{\Bin(h-1,d/g)-q_d},\qquad
+ L=\min\{1,hg^2/n\}.
+\]
+Then
+\begin{equation}
+ \abs{\E I_3-n\psi(h,g)}\le C_0 ng\sqrt h\, L\le C_0g^3h^{3/2}.\label{err}
+\end{equation}
+Moreover there exist absolute $c_0>0$ and $h_0$ such that, whenever $h\ge h_0$,
+\begin{equation}
+ n\psi(h,g)-\E I_3\ \ge\ c_0ng\sqrt h\,L.\label{sign}
+\end{equation}
+One may take $h_0=2^{54}$, a deliberately loose threshold. In particular the error order in \eqref{err} is sharp when $n\ge hg^2$ and $h$ is large.
+
+\sub{Theorem 2.} Uniformly over all decreasing triples, including noncoprime choices,
+\[
+ \min_{n>h>g>1}\E C(h,g,1)=\Theta(n^{3/2})\qquad(n\to\infty).
+\]
+Every coprime family with $h=\Theta(\sqrt n)$ and $g=\Theta(n^{1/4})$ attains this order. For example, take $g=\fl{n^{1/4}}$ and $h=g^2+1$ for sufficiently large $n$.
+
+\hd{What the results address}
+Janson and Knuth \cite{jk} proved an $O(g^3h^2)$ remainder and an $O(n^{23/15})$ choice of gaps. Section 10 of their paper asks for the final bound in \eqref{err} and conjectures the sign $\E I_3\le n\psi$. The argument here gives the proposed remainder and the sign for all sufficiently large $h$, uniformly in the other parameters. Page 6 treats $g=2$ for every admissible $h$. The unrestricted sign assertion is left open.
+
+The first new step is to couple the column counts only for computing their \emph{mean}. Under that coupling, unequal column lengths rotate an interval of $h$ consecutive integers. Its discrepancy is at most one. In the actual independent model the centered perturbations then add in variance. The lower bound for Theorem 2 instead studies the residues of a single key's rank error after two passes.
+
+\smallskip
+{\small\itshape This is a proposed mathematical proof for review. The literature references establish the starting points. No claim of priority or external verification is made.}
+\newpage
+\hd{1. An exact formula and a bound on the bias}
+Use independent uniform $[0,1]$ keys, with positions and ranks numbered from zero. Tag a key by its original position $\ell$. Given its value $t$, let $r=\ell\bmod h$, $n=mh+b$ with $0\le b<h$, and $m_k=m+\ind_{k<b}$. In column $k$ let $Y_k$ count keys below $t$. The variables $Y_k$ are independent with laws $\Bin(m_k-\ind_{k=r},t)$. The tagged key enters the $g$-column
+\[
+ j=(r+hY_r)\bmod g.
+\]
+Fix $j$ by conditioning on $Y_r$. For each $1\le d<g$, set $p=d/g$, $q=\fl{hp}$ and
+\[
+ j'=(j+hd)\bmod g,\qquad H=\{(j+hs)\bmod g:1\le s\le d\},\qquad
+ Q=\sum_{k\ne r}\ind_{(k+hY_k)\bmod g\in H}.
+\]
+The number of inversions involving the tagged key and column $j'$ after the second pass is $|Q-q|$. Here is the directed version of the counter identity of \cite[\S\S1--2]{jk}.
+
+\sub{Counting.} For any integer $a$, the number of integers in $[a,a+h)$ whose residues belong to $H$ is
+\begin{equation}
+ \sum_{s=1}^d\left(\fl{(j+hs-a)/g}-\fl{(j+h(s-1)-a)/g}\right)
+ =\fl{(j+hd-a)/g}-\fl{(j-a)/g}.\label{tel}
+\end{equation}
+Indeed each summand counts the translates of $j+hs$ by multiples of $g$ in the half-open interval. Thus the result is $q$ or $q+1$. At $a=0$ it equals $q+\ind_{j>j'}$.
+
+Start all counters at $k\bmod g$, then for every smaller key in column $k$ advance that counter by $h$ modulo $g$. Each advance changes the population of $H$ by $+1$ if it leaves $j$, by $-1$ if it leaves $j'$, and by zero otherwise. Write $S_u$ for the number of smaller keys in $g$-column $u$. Since the tagged counter ends at $j\notin H$,
+\[
+ Q=q+\ind_{j>j'}+S_j-S_{j'}.
+\]
+After the second pass the tag has $S_j+\ind_{j>j'}$ positions of column $j'$ before it, exactly $S_{j'}$ keys there are smaller, and that column is sorted. This proves the identity. Sum over $d$ and all tags, then divide by two because each inversion has two endpoints. In particular the binomial comparison value is independent of $j$.
+
+\sub{The cancellation.} Write $p_k=\Pr((k+hY_k)\bmod g\in H)$ for $k\ne r$. Temporarily include $r$ with a fresh full column of size $m_r$. To evaluate the sum of all $h$ probabilities, give every column a common $Y\sim\Bin(m,t)$ and the first $b$ columns one common extra $B\sim\mathrm{Bernoulli}(t)$ independent of $Y$. Each marginal is correct. The raw counters now form the interval
+\[
+ [hY+bB,\ hY+bB+h)\cap\Z.
+\]
+By \eqref{tel}, the full sum is between $q$ and $q+1$. Removing the extra column gives
+\begin{equation}
+ |\E Q-q|\le1,\qquad \abs{\sum_{k\ne r}(p_k-p)}\le 2.\label{bias}
+\end{equation}
+This coupling computes a sum of marginal probabilities only. In all variance estimates the columns are independent.
+\newpage
+\hd{2. The uniform error bound}
+Put $u=mt(1-t)/g^2$. The total variation distance from $Y\bmod g$ to uniform, for $Y\sim\Bin(m,t)$, is at most $C e^{-c u}$. In fact the modulus of the Fourier coefficient at frequency $1\le a\le g/2$ is
+\[
+ (1-4t(1-t)\sin^2(\pi a/g))^{m/2}\le e^{-8ua^2}.
+\]
+Fourier inversion and pairing conjugate frequencies give the bound by summing over $a$ when $u\ge1$, and the trivial bound suffices otherwise. Since $h$ is invertible modulo $g$, each $|p_k-p|\le C e^{-c u}$. There is a useful stronger bound on the sum,
+\begin{equation}
+ \abs{\sum_{k\ne r}(p_k-p)}\le C e^{-c u}.\label{mix}
+\end{equation}
+Indeed in the common coupling the interval count is a function of $Y\bmod g$ of oscillation at most one, for either value of $B$. A uniform shift has mean $hp$. Subtract the one omitted marginal, using the same total variation estimate.
+
+Couple each actual indicator independently with a Bernoulli of mean $p$ using a shared uniform variate within each pair. The sum $Q^*$ of the partners is $\Bin(h-1,p)$. Each paired difference has second moment $|p_k-p|$. Consequently
+\[
+ \abs{\E|Q-q|-\E|Q^*-q|}\le\E|Q-Q^*|
+ \le\abs{\E(Q-Q^*)}+\sqrt{\sum_{k\ne r}|p_k-p|}
+ \le C\sqrt h\,e^{-c' u}.
+\]
+This estimate is uniform in the tagged column and its counter. Integrate over $t$, using $t(1-t)\ge\min(t,1-t)/2$ and $m\ge n/(2h)$. The integral of the exponential is $O(L)$. Summation proves \eqref{err}.
+
+\hd{3. The sign when the first gap is large}
+We bound the possible excess without a normal approximation. Write $T(t)$ for the total variation distance in Section 2 for $Y\sim\Bin(m,t)$. By Fourier inversion and $t(1-t)\ge\min(t,1-t)/2$,
+\[
+ \int_0^1 T(t)\,dt\le\min\left\{1,\sum_{a\ge1}\frac{g^2}{2ma^2}\right\}
+ =\min\{1,\pi^2 g^2/(12m)\}\le 2L.
+\]
+The argument for \eqref{mix} gives $|\E Q-(h-1)p|\le2T(t)$ since adding an independent Bernoulli cannot increase distance to uniform modulo $g$.
+
+For a sum of independent indicators with fixed total mean, equalizing their probabilities can only increase the expectation of a convex function. Indeed, conditional on the other indicators summing to $z$, the expectation depends on two probabilities $v,w$ through their sum and the term $vw[f(z+2)-2f(z+1)+f(z)]$. Replacing the largest and smallest by their average repeatedly converges to equality, since each step reduces the sum of squares by half the squared range. Apply this to $f(z)=|z-q|$, then couple the equalized binomial to $Q^*$ by common uniforms. Their parameters are ordered, so
+\begin{equation}
+ \E|Q-q|-\E|Q^*-q|\le \abs{\E Q-(h-1)p}\le 2T(t).\label{positive}
+\end{equation}
+The positive part on the left therefore integrates to at most $4L$ per direction. We next find a negative term of order $L\sqrt h$.
+\newpage
+\hd{3. The sign when the first gap is large \textnormal{(continued)}}
+Write $V=\sum_{k\ne r}p_k(1-p_k)$. For independent $Y,Y'\sim\Bin(m,t)$, the two translates of $H$ by $-hY,-hY'$ have symmetric difference of size at most $2|Y-Y'|$, since $H$ is an interval in step-$h$ order. Each residue occurs at most $\ce{h/g}$ times among the $h$ indices. Therefore, if all columns have length $m$, the sum of indicator variances is at most $\ce{h/g}\E|Y-Y'|$. This follows by writing each variance as half the probability of disagreement of two independent copies. Apply the same estimate separately to each length group, bounding each by a full set of $h$ indices. As $h>g$ and $m\ge1$,
+\[
+ V\le\ce{h/g}\left(\sqrt{2mt(1-t)}+\sqrt{2(m+1)t(1-t)}\right)
+ \le 8h\sqrt u .
+\]
+Put $\eta=2^{-18}$. For $0\le t\le\eta L$ we have $u\le\eta$, so $V\le h/64$. Thus $\E|Q-q|\le1+\sqrt h/8$. For $1/4\le p\le3/4$, write $v=(h-1)p(1-p)\ge3(h-1)/16$. A centered binomial $Z=Q^*-\E Q^*$ has $\E Z^4\le3v^2+v$ by expansion. Interpolation between the first and fourth absolute moments gives
+\[
+ \E|Q^*-q|\ge\E|Z|-1\ge \frac{\sqrt v}{\sqrt{3+1/v}}-1\ge 0.24\sqrt h-1
+ \qquad (h\ge100).
+\]
+Consequently the excess in \eqref{positive} is at most $-\sqrt h/16$ on this interval for $h\ge4096$. At least $g/4$ directions meet the central condition. Summing over directions and integrating, the negative contribution has magnitude at least $g\eta L\sqrt h/64$ per tag, while the entire positive contribution is at most $4gL$. When $\sqrt h\ge512/\eta$ the positive contribution is at most half the guaranteed saving. Multiplying by $n/2$ proves \eqref{sign} with $c_0=\eta/256$. No numerical search enters this estimate.
+
+\hd{4. The optimal three-pass order}
+For any array let $F$ be the sum of absolute deviations of keys from their sorted positions. Any exchange over distance $s$ changes $F$ by at most $2s$. The number of inversions within $s$-chains is at most $4F/s$. Indeed an inverted pair at distance $ks$ has at least one endpoint displaced by $ks/2$ or more. Charge it to such an endpoint, which can receive at most $2\fl{2|\mathrm{displacement}|/s}$ charges.
+
+\sub{First-pass displacement.} Let $S_a$ sort gap $a$. For uniform input $\pi$ and $2\le a<n$,
+\begin{equation}
+ \E F(S_a\pi)\asymp n\sqrt{na}.\label{foot}
+\end{equation}
+For a tag in residue $r$ of length $M$, condition on its value $t$. Its signed displacement is $r+(a-1)U-W$ where $U\sim\Bin(M-1,t)$ and $W\sim\Bin(n-M,t)$ are independent. Its conditional mean has absolute value at most $2a$, and variance is $O(na)$. This gives the upper bound.
+\newpage
+\hd{4. The optimal three-pass order \textnormal{(continued)}}
+For the lower bound in \eqref{foot}, if $a\le n/2$ and $1/4\le t\le3/4$, then $M-1\ge n/(3a)$ and the variance is $\gg na$. We use the following elementary observation throughout. For a sum $Z$ of independent centered terms bounded in absolute value by $b$, with variance $v\gg b^2$, expansion gives $\E Z^4\le 3v^2+b^2v$. Thus $\E|Z|\gg\sqrt v$ by interpolation, and $\E|Z+x|\ge\E|Z|/2$ for every constant $x$ by centering. Apply this with $b=a$, then integrate. If $a>n/2$, a tag has at most two possible positions while its rank is uniform, giving mean distance $\gg n$ from those sites. This completes \eqref{foot}.
+
+\sub{Attainment.} The first pass has mean $\frac14(\sum_k m_k^2-n)=n^2/(4h)+O(n)$. The second costs $O(n\sqrt{nh}/g)$ exchanges by \eqref{foot}. The third costs $O(ng\sqrt h)$ in expectation by \eqref{bias} and $V\le h/4$. The stated coprime choices give the upper bound.
+
+\sub{Lower bound.} If $h<\sqrt n$, the first pass suffices. Otherwise, if $g\le10\sqrt h$, \eqref{foot} and the maximum change $2g$ per remaining exchange suffice. If $a=\gcd(h,g)>1$, both passes preserve each key's residue modulo $a$. Matching ranks to sites in increasing order minimizes absolute distance within each residue by uncrossing. Thus $F$ after two passes is at least $F(S_a\pi)$, which suffices by \eqref{foot}.
+
+Suppose now $h\ge\sqrt n$, $g>10\sqrt h$ and $\gcd(h,g)=1$. Condition as in Section 1 on $t\in[1/4,3/4]$ and $Y_r$. If $g\ge\sqrt n/4$, the tag lies on $j+g\Z$ and its rank is $Y_r+\Bin(n-m_r,t)$. Each atom is $O(n^{-1/2})$ by Stirling's formula. A window of radius $2\sqrt n$ around the mean has probability at least $15/16$ by Chebyshev. Only a bounded number of lattice points lie within $\sqrt n$ of this window. Their neighborhoods of radius $\delta\sqrt n$ have total probability inside the window at most $O(\delta+n^{-1/2})$. Taking $\delta$ small proves expected absolute displacement $\gg\sqrt n$.
+
+For $g<\sqrt n/4$, set $a_k=(j-k)h^{-1}\bmod g$ in $[0,g)$. The number of smaller keys entering column $j$ from column $k$ is $\ce{(Y_k-a_k)/g}$. Subtracting the tag's rank from its new position gives a constant plus independent terms
+\[
+ f_{a_k}(Y_k)=g\ce{(Y_k-a_k)/g}-Y_k,\qquad k\ne r.
+\]
+Each has range of width at most $g$. Partition the $h$ indices into consecutive full blocks of length $g$ and a remainder. Discard the remainder and any block containing $r$. At least $h/(2g)$ full blocks remain since $h/g>4$. In each, the offsets run through all residues. For a long column, conditioning its extra Bernoulli to be zero gives variance at least $(1-t)\V f_{a_k}(Y)$ by total variance, where $Y\sim\Bin(m,t)$.
+\newpage
+\hd{4. Completing the lower bound}
+Let $Y'$ be an independent copy, $D=Y-Y'$ and $s=D\bmod g$ in $[0,g)$. As $a$ varies, $f_a(Y)-f_a(Y')$ takes values $-s,g-s$ with multiplicities $g-s,s$, respectively. Therefore
+\[
+ \sum_{a=0}^{g-1}\V f_a(Y)=\tfrac g2\E[s(g-s)]\gg g^2\sqrt m .
+\]
+For the last inequality, $3m/8\le\E D^2\le m/2$ and $\E D^4\le 3m^2/4+m/2$ by expanding the sum of $m$ independent differences of Bernoullis. Interpolation gives $\E|D|\ge(3/8)^{3/2}\sqrt{4/5}\sqrt m$. The portion from $|D|>g/2$ is at most $2\E D^2/g\le\sqrt m/10$ because $m\le h$ and $g>10\sqrt h$. Elsewhere $s(g-s)\ge g|D|/2$.
+
+The total variance is consequently $\gg hg\sqrt m$, which dominates both $g^2$ and $n$ since $h>g$, $m\le h$, $g>10\sqrt h$ and $n<2hm$. The fourth-moment observation on page 5 gives expected absolute displacement $\gg\sqrt n$ for every tag, after integrating over the central half of $t$. Summing and using $2I_3\ge F$ after the second pass completes Theorem 2.\hfill$\square$
+
+\hd{5. An exact sign case}
+If $g=2$, write $h=2k+1$. Conditional on $t$ and a tag from column $r$, its inversion count from Section 1 is
+\[
+ \frac12\abs{\sum_{i\ne r}(-1)^{i+Y_i}} .
+\]
+Within each of the two constant-length runs, pair consecutive indices, leaving precisely one singleton overall. In every intact pair the two independent signs have opposite means $\pm\mu$. The sum has probability $(1-\mu^2)/4$ at each of $-2$ and $2$, with remaining mass at zero. Replacing it by a fair pair can only increase the expectation of a convex function of the sum.
+
+If the tag is the singleton this finishes the comparison. If it is in a given pair, its two locations are equally likely because those columns have equal sizes. Averaging over them makes the remaining sign of the pair fair and independent of the other columns. The combined sum except for the singleton is symmetric, so the singleton bias does not affect the expected absolute value. Replacing intact pairs by fair ones now gives exactly the binomial benchmark. Divide by two for double counting to obtain $\E I_3\le n\psi(h,2)$.
+
+\begin{thebibliography}{1}\small
+\bibitem{jk} S. Janson and D. E. Knuth. \href{https://arxiv.org/pdf/cs/9608105}{Shellsort with three increments}. \emph{Random Structures \& Algorithms} 10 (1997), 125--142. See (0.2), Lemmas 1--6, Theorem 2 and \S10.
+\bibitem{v} P. Vit\'anyi. \href{https://arxiv.org/abs/1501.06461}{On the average-case complexity of Shellsort}. \emph{Random Structures \& Algorithms} 52 (2018), 354--363. See the discussion of prescribed three-pass scales.
+\end{thebibliography}
+\end{document}

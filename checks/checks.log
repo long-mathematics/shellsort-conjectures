@@ -1,0 +1,8 @@
+n=2   1 cases over 2 permutations each
+n=3   5 cases over 6 permutations each
+n=4   12 cases over 24 permutations each
+n=5   26 cases over 120 permutations each
+n=6   39 cases over 720 permutations each
+n=7   72 cases over 5040 permutations each
+n=8   91 cases over 40320 permutations each
+All 246 cases passed (4063520 permutation and case pairs).

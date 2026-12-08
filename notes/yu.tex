@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={The cost of exceptional Shellsort gaps},pdfauthor={Research note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad PERIODIC GAP RESTRICTIONS}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\heading}[1]{\par\bigskip\noindent{\large\bfseries\color{navy}#1}\par\medskip}
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}The cost of exceptional Shellsort gaps}\par
+\medskip
+\noindent{\large A matching lower bound for arbitrary finite exceptions}\par
+\bigskip
+\noindent
+Yu \cite[eq.~(5.1) and \S6]{yu} gives an attainable leading coefficient for Shellsort with an
+eventually periodic set of permitted gaps and asks whether it is sharp for mixed exceptions.
+We prove that it is. The key step is to compare inversion probabilities along different
+residue classes before any pass that lowers the running greatest common divisor.
+This works even if the preceding passes leave those classes far from sorted.
+
+\heading{Setting and result}
+\noindent
+A table is a strictly decreasing list of positive integers below $n$, ending in $1$,
+fixed before seeing the input. A pass $S_h$ sorts each residue class of positions modulo
+$h$ by straight insertion. We charge every key comparison on a uniform random permutation
+$\pi$ of length $n$. Let $I_h(x)$ count inversions in $x$ whose positions agree modulo $h$.
+An $h$-pass costs between $I_h(x)$ and $I_h(x)+n$ comparisons.
+
+Let $\A\subseteq\{2,3,\ldots\}$ be the permitted nonfinal gaps, with membership above
+a fixed cutoff specified by a nonempty set $R$ of residues modulo $q$.
+Assume $d=\gcd(q,\{r:r\in R\})>1$. The exception set
+$B=\{h\in\A:d\nmid h\}$ is finite. Denote by $m_n(\A)$ the least mean cost.
+For each decreasing subsequence of $B$, append $1$ to form $H=(h_1,\ldots,h_t)$,
+allowing $H=(1)$. Define $D_0=d$, $D_j=\gcd(D_{j-1},h_j)$, and
+\[
+ c(H)=\frac{\sqrt{\pi}}{8}\sum_{j=1}^t
+       \frac{D_{j-1}-D_j}{h_j\sqrt{D_{j-1}}},\qquad
+ c_*=\min_H c(H).
+\]
+Here and below the $\pi$ inside a numerical constant denotes the circle constant.
+
+\begin{thm}\label{thm}
+With constants depending only on the fixed catalogue,
+\[
+ c_* n^{3/2}+\log_2(n!)-O_{\A}(n)
+ \ \le\ m_n(\A)\ \le\
+ c_* n^{3/2}+O_{\A}(n\log n).
+\]
+In particular, the remainder after subtraction of $c_*n^{3/2}$ is
+$\Theta_{\A}(n\log n)$. For all sufficiently large $n$, every minimizing table
+uses a subsequence of exceptions that attains $c_*$.
+\end{thm}
+
+\noindent
+The upper bound is Yu's construction \cite[\S5]{yu}. Our contribution is the converse
+and the lower bound on the remainder. Tables may interleave multiples of $d$ and
+exceptions arbitrarily, subject to decreasing order. The proof uses no estimate on
+the quality of the prefix before the first exception.
+
+\newpage
+\heading{A comparison of residue classes}
+\noindent
+Use independent continuous uniform keys throughout. Their ranks give a uniform permutation,
+and ranking preserves every comparison. The independence statements below refer to the
+keys themselves.
+
+\begin{lem}\label{shift}
+After any fixed sequence of gap passes on $m$ independent identically distributed
+continuous keys, the output marginals are stochastically increasing in position.
+\end{lem}
+\begin{proof}
+Index slots from $0$. Take independent keys $U_0,\ldots,U_m$. Run the same sequence
+on the two arrays
+\[
+ X=(U_0,\ldots,U_{m-1},+\infty),\qquad
+ Y=(-\infty,U_1,\ldots,U_m).
+\]
+Initially $X\ge Y$ coordinatewise. Each pass preserves the inequality since every order
+statistic is coordinatewise nondecreasing. The two sentinels stay at their endpoints,
+and deleting them gives the two length-$m$ runs, with residue classes relabelled by a
+shift for $Y$. At shared slot $j$ for $1\le j<m$, the output of $X$ has the law
+of slot $j$ in a length-$m$ run, while the output of $Y$ has the law of slot $j-1$.
+The coupling proves the claim.
+\end{proof}
+
+\begin{prop}\label{cross}
+Let $z=P\pi$ where every gap of the fixed prefix $P$ is divisible by $D$.
+For any $h\ge 1$ put $e=\gcd(D,h)$, $b=h/e$, and $L=Db=\lcm(D,h)$. Then
+\[
+ \E I_h(z)\ \ge\ \E I_L(z)+\frac{1}{b}\E I_e(S_D\pi)-n(D/e-1).
+ \tag{1}
+\]
+\end{prop}
+\begin{proof}
+All passes of $P$ act separately on the $D$-classes. The outputs of distinct classes
+are independent in the continuous model. Within a class the quotient passes satisfy
+Lemma~\ref{shift}. Fix a position $i$ and a different $D$-class $s$ congruent to $i$
+modulo $e$. List the positions of $s$ after $i$ as $j_1<\cdots<j_a$.
+The probabilities $p_k=\Pr(z_i>z_{j_k})$ decrease weakly with $k$ by independence
+and stochastic ordering. The condition $h\mid j_k-i$ selects exactly one congruence
+class of indices modulo $b$, since $\gcd(D/e,b)=1$.
+
+For a decreasing sequence of weights in $[0,1]$, the sum on any such progression
+differs from $1/b$ times the full sum by at most one. Indeed, each initial segment
+has count discrepancy at most one. Integrate this fact over the initial segments
+$\{k:p_k>u\}$, $0\le u\le 1$. Summing over $i$ and $s$ gives a lower bound of
+$1/b$ times the expected number of cross-class $e$-inversions, less $n(D/e-1)$.
+The remaining $h$-inversions within individual $D$-classes are exactly $I_L(z)$.
+
+Sorting each $D$-class can only reduce the number of cross-class $e$-inversions.
+Indeed, when inverted keys $x>y$ in a single class are exchanged, each intervening
+key from another compatible class contributes two fewer cross inversions if it lies
+between $y$ and $x$ in value, and zero change otherwise. Keys outside the interval
+have unchanged total contribution. At the end $S_D z=S_D\pi$, and all remaining
+$e$-inversions are cross-class. This proves (1).
+\end{proof}
+
+\newpage
+\heading{Summing the costs}
+\noindent
+For fixed $e\mid D$, a uniformly random permutation restricted to each $e$-class
+has uniform relative ranks. Sorting by $D$ acts there as sorting by $D/e$.
+The classical two-pass estimate \cite[Theorem~2, eq.~(9.2)]{jk},
+also stated as \cite[eq.~(5.2)]{yu}, gives
+\[
+ \E I_1(S_a\pi_m)=\frac{\sqrt{\pi}(a-1)}{8\sqrt a}\,m^{3/2}+O_a(m)
+\]
+for a uniform length-$m$ permutation and fixed $a\ge 2$, with zero inversions for
+$a=1$. The $e$ class lengths differ by at most one, so
+\[
+ \frac{1}{b}\E I_e(S_D\pi)
+ =\frac{\sqrt{\pi}(D-e)}{8h\sqrt D}\,n^{3/2}+O_D(n).
+ \tag{2}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Fix any table and extract its exceptional gaps and final $1$ as $H$.
+Before each strict decrease $D=D_{j-1}>D_j=e$, all earlier gaps are multiples
+of $D$, including any intervening multiples of $d$. Apply (1) and (2) with $h=h_j$.
+Summing the cross-class terms gives $c(H)n^{3/2}-O_{\A}(n)$.
+All errors are uniform since $B$ is finite and $D\mid d$.
+
+At the first strict decrease, retain also the term $\E I_L(z)$ in (1).
+Here $L$ is bounded in terms of $\A$. Let $C_P$ be the cost of the prefix before
+this pass. An alternative comparison sort runs $P$, insertion-sorts the $L$ classes
+and then merges those sorted lists. The last two steps cost at most
+$I_L(z)+O_{\A}(n)$ comparisons, since $L$ is bounded. The decision-tree lower bound
+for that algorithm gives
+\[
+ \E C_P+\E I_L(z)\ \ge\ \log_2(n!)-O_{\A}(n).
+\]
+Neither cost has been charged to the cross-class terms. Adding proves the lower bound
+with $c(H)$ and hence with $c_*$. Yu's equation (5.1) supplies a legal table attaining
+each coefficient with $O_{\A}(n\log n)$ error. This proves the upper bound.
+A strictly larger coefficient eventually loses since there are only finitely many
+choices of $H$. Stirling's formula gives the asserted order of the remainder.
+\end{proof}
+
+\noindent\textbf{Example.}
+Allow the multiples of $6$ and the two exceptions $14,13$. Using both gives
+$c(H)=\frac{\sqrt{\pi}}8(4/(14\sqrt6)+1/(13\sqrt2))\approx0.037894$.
+Using $13$ alone gives $\frac{\sqrt{\pi}}8\cdot 5/(13\sqrt6)\approx0.034789$.
+Omitting $13$ increases the coefficient in either case. Thus all exact optimizers
+eventually skip the larger exception $14$ and include $13$.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{yu} M. Yu, \emph{Spectral Contraction for Shellsort with Restricted Gaps},
+\href{https://arxiv.org/abs/2612.04444v1}{arXiv:2612.04444v1}, 2 December 2026.
+\bibitem{jk} S. Janson and D. E. Knuth, \emph{Shellsort with three increments},
+Random Structures \& Algorithms \textbf{10} (1997), 125--142.
+\href{https://arxiv.org/abs/cs/9608105}{arXiv:cs/9608105}.
+\end{thebibliography}
+\endgroup
+\end{document}

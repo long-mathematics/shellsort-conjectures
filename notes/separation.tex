@@ -1,0 +1,67 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{153F59}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{navy}SHELLSORT\quad /\quad THREE PASSES}\rhead{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}\rfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\begin{document}
+{\LARGE\bfseries\color{navy}Why optimal triples eventually have coprime gaps}\par
+{\large A finite arithmetic certificate for the limiting comparison}\par
+\medskip
+The preceding note derives a formula for three-pass Shellsort at each fixed greatest common divisor $c$ of the first two gaps. This note separates $c=1$ from every $c\ge2$. Together the results give the limiting minimum over \emph{all} decreasing triples. All computations in the separation use integer arithmetic.
+
+\hd{1. Reduction to two curves}
+Write $s=t(1-t)$, $\kappa=\sqrt\pi/8$, and let $V_\lambda,F$ be as in the coprime calculation. Put
+\[
+ H(\lambda)=\frac1{\sqrt\pi}\int_0^1
+ \sqrt{\lambda s+\frac12\int_0^1 V_\lambda(x,t)\,dx}\,dt,\qquad
+ J_c(\lambda)=\frac{\sqrt\kappa\,\lambda^{1/4}
+  +[F(\lambda)+(c-1)H(\lambda)]/\sqrt\lambda}{\sqrt c}.
+\]
+Here $\lambda$ is the scale for the reduced gaps within one of the $c$ classes. We prove
+\[
+ J_1(1/2)<0.618,\qquad J_c(\lambda)\ge0.618\quad(c\ge2,\ \lambda>0).
+\]
+Indeed $F\le\sqrt{\pi/128}$, so $J_1(1/2)\le(\pi/128)^{1/4}+\sqrt\pi/8<0.3960+0.2216$. Also $H(\lambda)/\sqrt\lambda\ge\int_0^1\sqrt{s/\pi}\,dt=\kappa$. The numerator of $J_c$ as a function of $c$ has slope at least $\kappa>0.618/(2\sqrt2)$. Hence it suffices to bound $J_2$ because the comparison function $0.618\sqrt c$ is concave. For $\lambda\ge4$, the numerator of $J_2$ is at least $\sqrt{2\kappa}+\kappa>0.618\sqrt2$.
+
+\hd{2. A decreasing lower bound for the integral terms}
+Let $b_j=1-\exp(-4\pi^2j^2\lambda s)$. From the sine series for $V_\lambda$, increasing $j$ increases the damping factor $b_j$. The undamped series sums to $x(1-x)$. Thus $V_\lambda(x,t)\ge x(1-x)b_1$ and
+\[
+ \frac12\int_0^1 V_\lambda(x,t)\,dx
+ \ge\left(\frac1{12}-\frac1{8\pi^2}\right)b_1+\frac{b_2}{8\pi^2}
+ \ge 0.0706 b_1+0.0126 b_2.
+\]
+The first inequality retains the second mode and bounds every other mode using $b_1$. The rational constants follow from $3.1415<\pi<3.1416$.
+\newpage
+\hd{3. The finite calculation}
+It follows by integrating in $x$ that $[F(\lambda)+H(\lambda)]/\sqrt\lambda$ is bounded below by
+\[
+ R(\lambda)=\sqrt{\pi/128}\int_0^1\sqrt{b_1/\lambda}\,dt
+ +\frac1{\sqrt\pi}\int_0^1
+ \sqrt{s+(0.0706b_1+0.0126b_2)/\lambda}\,dt.
+\]
+This function decreases with $\lambda$ since $(1-e^{-u})/u$ decreases for $u>0$. Both integrands increase on $0\le t\le1/2$ and are symmetric about $1/2$.
+
+For $0\le i<400$ set $l=i/100$, $r=(i+1)/100$. For every $\lambda\in(l,r]$ the numerator of $J_2$ is at least
+\[
+ \sqrt\kappa\,l^{1/4}+R(r).
+\]
+In particular the first cell includes arbitrarily small positive $\lambda$. Replace both integrals in $R(r)$ by averages over $t=j/512$, $0\le j<256$. These are lower sums. For $z\ge0$ replace $1-e^{-z}$ by $1-(1+z/64)^{-64}$, a lower bound since $1+z/64\le e^{z/64}$.
+
+\hd{Reproduction and rounding}
+The accompanying \texttt{certify.py} evaluates precisely these 400 lower sums. All nonnegative real quantities are represented in units of $1/S$ with $S=10^{10}$. The operations on the integer representatives are
+\[
+ M(a,b)=\lfloor ab/S\rfloor,\qquad
+ D(a,b)=\lfloor Sa/b\rfloor,\qquad
+ U(a)=\lfloor\sqrt{Sa}\rfloor .
+\]
+Use $3.1415$ for $\pi$ in increasing factors and $3.1416$ in the denominator of $1/\sqrt\pi$. The grid endpoints $l,r$ are represented exactly. For the exponential bound start at $S+\lfloor zS/64\rfloor$, square six times with $M$, and subtract the \emph{ceiling} of $S^2$ divided by that result from $S$. These operations round the damping bound downward. All other computed lower bounds occur only in increasing arguments.
+
+The least integer output for the numerator across the 400 cells is $8\,922\,456\,312$, at $i=0$. Dividing by $S$ gives $0.8922456312>0.618\cdot1.4143>0.618\sqrt2$. This proves the comparison. The certificate uses no assumptions about the location, number, or regularity of the minimizers.
+
+\hd{Consequence}
+The bounded-gcd reduction in the preceding note rules out unbounded common divisors for any sequence of optimizers. A subsequence of noncoprime optimizers would then have a further subsequence of constant gcd $c\ge2$ with limiting normalized cost at least $0.618$. Coprime tables beat that bound for all sufficiently large sizes. Thus every exact minimizer eventually has $c=1$, and the limiting unrestricted constant is $\min_{\lambda>0}J_1(\lambda)$. The approximate value $0.60827$ comes from ordinary quadrature. The certificate proves the separation only.
+\end{document}
