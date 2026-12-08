@@ -1,6 +1,6 @@
 # Guide to the Shellsort reports
 
-Start with [The sign inequality for decreasing gaps](decreasing-gaps.pdf). The nine-page draft states the proposed result on page 1, treats short inputs on page 7, and separates the open increasing-gap case from the fixed-gap limit on pages 8–9. [Source](../notes/sign.tex) · [Reproduction instructions](../REPRODUCE.txt) · [Audit record](../audit/third/README.txt)
+Start with [The sign inequality for decreasing gaps](decreasing-gaps.pdf). The nine-page draft states the proposed result on page 1, treats short inputs on page 7, and separates the open increasing-gap case from the fixed-gap limit on pages 8–9. [Source](../notes/sign.tex) · [Reproduction instructions](../REPRODUCE.txt) · [Decreasing-gap audit](../audit/decreasing/README.txt) · [Earlier review](../audit/third/README.txt)
 
 The claims are AI-assisted research drafts awaiting independent review. Older reports retain the status of the problems when they were written. The [current research questions](../QUESTIONS.md) and [literature notes](../LITERATURE.md) distinguish our proposals from the cited results.
 

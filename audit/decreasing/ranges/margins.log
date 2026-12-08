@@ -1,0 +1,5 @@
+g=4, m= 2 upper bound 0.13404307215900224
+g=4, m= 3 upper bound 0.12522944015567364
+E lower bound 0.07498568635527333 rounded-input margin 0.059571941617105925
+E lower bound 0.04948310054296439 rounded-input margin 0.017710802124790974
+Quadrature error upper bound 6.636732424860393e-05

@@ -1,0 +1,130 @@
+Internal check of the large and small ranges, 8 December 2026
+Revision 0bab4bcbc5c4d07224324a75b032b489943e3e0e
+
+I found no error changing Theorem A or B. I checked the analytic arguments,
+the implementation and the transfer from the grid to all lengths. I separately
+evaluated every reported minimizing input using another algorithm. This last
+test covers 66 inputs. The universal computational claim still uses the full
+production sweep. My scope ends at Section 7 of notes/ranges.tex.
+
+Theorem A
+
+Lines 47–68. If the tag has R smaller keys in physical chain J after the
+first pass, its second-pass position is J+gR, with R+[J>J'] earlier sites
+of chain J'. The initial h counters must include empty columns even when
+m=0. Those columns never advance and cannot be tagged. The two ends of
+the arc account exactly for departures from J and J', including when J'
+is empty. Reversing all positions takes each chain to a reversed chain at
+each pass, so complementing keys restores the sorting order. The two
+factors of two in (1) cancel.
+
+Lines 72–130. The shared Y and Z give the correct marginal means. The
+b long columns shift by hZ and the short columns stay put relative to hY,
+so their union is consecutive. This coupling is used for the means only.
+Subtracting the full marked marginal costs at most T_m for the difference
+from p, since the function averaged over Z is in [0,1]. The full count
+costs at most T_m too. Conditional on the tag and phase the remaining
+columns are independent. Smoothing success probabilities increases the
+convex payoff because the coefficient of their product is a nonnegative
+second difference. The derivative endpoints suffice by monotonicity and
+floor(h(1-p))=N-q from coprimality.
+
+I rederived both binomial ratio tests. For Y' the successive multiplier is
+[1-(j+1)^2/l^2]/[1-(j+1)^2/k^2], with any unpaired tail on the left for
+k>=l. For X the numerator minus denominator of the displayed multiplier
+is (1/l-1/k)[1-j(j+1)(1/l+1/k)]. For k<=l the ratios thus decrease then
+increase, starting at one. The right minus left masses change from minus
+to plus at most once, including any unpaired right tail. Weighting by j
+gives zero, hence their unweighted sum is nonpositive. The edge cases
+k=l, k=1 or l=1 require no extra mass pairing. The three central atom
+equalities, Stirling remainder direction and A<=v+2z check out. For k>=N
+the endpoint uses h(1-p)<=2. The remaining convex quadratic in z takes its
+maximum at an endpoint. Jensen applies to the mixture over order statistics.
+
+Lines 134–178. The two common-shift copies put every offset in a single
+interval of width at most W. Each boundary costs at most 1+hW/g sites
+before the variance factor 1/2. For W>=g the entire population fits this
+bound. Integrating the quantile against 2(2u-1) gives the factor 2/sqrt(3).
+For the two central atoms the Fourier multiplier 2cos(theta/2) cancels
+the Jacobian up to a factor of two, giving exactly sqrt(2/pi)/sqrt(V-1/4).
+For the benchmark the primitive -cot(theta/2) has zero boundary product
+at zero. Extending 1-u^2/4 beyond two adds a nonpositive Gaussian tail,
+preserving the lower bound.
+
+Lines 182–232. The sine bound uses monotonicity of g sin(pi j/g), checking
+j=1,2 at g=4,10. For larger j use 4j^2. The geometric bound follows from
+t(1-t)>=(3/4)min(t,1/4). Splitting the integral of P at log(3/2) gives
+log(3/2)+sqrt(2)atan(sqrt(2)). The quotient z/sqrt(1-exp(-z)) increases
+by exp(z)>1+z/2. For g=4 and m=2,3 the term in parentheses is negative,
+requiring a lower exponential multiplier in an upper estimate. The rational
+check gives respective upper bounds 0.134044 and 0.125230. In the conclusion,
+when the endpoint window is shorter than delta R, the increasing cost bound
+in the scaled variable only improves its average. This also handles m=0.
+Otherwise U=1 throughout the endpoint window. E increases with h. At h=1000
+its two lower bounds exceed 0.07498568 and 0.04948310. With the rounded E
+inputs the final margins exceed 0.05957194 and 0.01771080. See margins.py
+for rational bounds with integer square roots and alternating Taylor series.
+
+Theorem B
+
+Lines 236–263. Additional trials contract total variation. The tag law is
+within T of uniform and the centered arc discrepancy has oscillation <=4T
+and uniform mean zero. This costs 4T^2 at first order and at most 4T^2 in
+the Taylor remainder. Integrating the geometric tail and dividing by S gives
+1.5/(exp(8/3)-1)^2 < 1/110.
+
+Lines 265–308. At fixed s, differentiation along the insertion path gives
+(w-u) times the expected second difference for k-1 trials. In the separate
+orthogonality argument one needs k+1 trials, as used, so conditioning away
+two leaves k-1. The coefficient 2 sqrt(2(k+1)/k) is <=sqrt(96/11)<3
+when k>=11. At s=0 the base is deterministic. The integral of w-u is
+s^2 Delta/2. The summed oscillations are at most 2A for the base and
+3A for the extra bits. The tag mixture derivative is at most 1/4, giving
+H=A(3S+1/4). No interpolation crosses the cutoff ceil(2S). Adjacent
+integer samples cannot miss an integer even if their reciprocal spacing
+is large. In every other finite interval the nearer reciprocal endpoint
+is within R_0, and the last endpoint handles the entire infinite tail.
+
+Lines 310–331. The trial count gives (n-1)tau<=h(S+1). The two coefficient
+bounds follow respectively by cosine integration on the interval and by
+Laurent expansion on the ellipse. The zeroth moment controls the sum of
+weights. Summing the tail from index 2J costs a geometric factor 5 on
+each 2M bound. The full quadrature error is below 0.00006637.
+
+Sections 6–7 and audit/ranges. grid.py uses integer-scaled Chebyshev
+recurrences, rational spacing and ceilings for the target and charges. In
+all_sizes.cpp the probabilities of a hit and a miss are both lower bounds
+because each uses the same rounded distribution. Pairing with phase j+d
+is correct only when 2d<g, as implemented. The opposite threshold is N-q.
+Descending coefficient updates use the old unmarked entries, and the top
+unmarked coefficient is retained until the last step. The long tag factor
+(k+2)/(k+1) is removed by normalizing with (k+1)/n. All operations on
+payoffs are nonnegative. Even k just below 10^8 gives n<1,800,000,018,
+within signed int. The unnormalized payoff is <=2hNP<2^56, and the
+quadrature total is <=(1+2^-23)AP^2<2^101. OpenMP sample arrays are
+local and the minimum update is protected. Tied minima need not produce
+the same witness. Grid generation may vary with the node generator but
+the actual moments are always checked by grid.py.
+
+Additional computation
+
+direct.cpp re-evaluates each of the 66 minimizing (h,g,k,b) records from
+final.log on the regenerated grid, 5,136 nodes in total. It uses physical
+residues advancing by h, ternary powering, explicit deletion of each tag,
+all directions separately and scale 2^54. It rounds both F and A-F down
+independently, obtaining a quadrature enclosure by summing lower(A-F)
+and A-lower(F) with the actual weights. It reconstructs each production
+lower score from the target, charges and saved slack. The new lower bound
+is above that score at all 66 inputs. Each upper bound exceeds that score
+by less than 0.001 and every enclosure width is below 0.00001. See direct.log.
+The code uses 128-bit intermediates. For the observed cases the largest
+payoff product is bounded by 17 times 2^108, and even 100000 times the
+quadrature bound fits in 128 bits.
+
+To reproduce from the repository root with DIR set to the directory
+containing this memo, using the same node generator as the saved log, run
+
+python3 "$DIR/margins.py"
+python3 audit/ranges/grid.py 5 18 > "$DIR/grid"
+g++ -O3 -std=c++17 -fopenmp -fsanitize=undefined -fno-sanitize-recover=all "$DIR/direct.cpp" -o "$DIR/direct"
+OMP_NUM_THREADS=8 "$DIR/direct" audit/ranges/final.log < "$DIR/grid"

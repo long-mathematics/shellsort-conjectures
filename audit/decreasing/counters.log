@@ -1,0 +1,4 @@
+All coprime 2 <= g < h <= 11, 1 <= n <= 11
+341 triples, 634911 tagged words
+1965820 direction checks, 993 linear coefficients
+Equality in this sample (n,h,g): [(2, 3, 2)]

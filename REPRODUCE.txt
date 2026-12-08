@@ -24,6 +24,15 @@ thresholds and margins, and reports differences from the saved grids.
 For all other reference comparisons, any difference stops the script.
 The sections below give the individual commands and earlier experiments.
 
+ADDITIONAL DECREASING-GAP AUDIT
+After the original sweep, run the alternative checks from the repository root
+    bash audit/decreasing/run.sh
+Use the same dependencies with a C++20 compiler. The script compares
+all logs, including the direct check at the 66 saved grid minima, which
+expects the same rounded nodes as the original run. A change in SciPy
+may require comparing node sets before interpreting a difference.
+See audit/decreasing/README.txt for scope, proofs and limitations.
+
 BUILD
 Use a full TeX Live installation with pdfLaTeX and Python 3.10+ with pypdf.
 The original build used pypdf 6.9.2. Run from this directory

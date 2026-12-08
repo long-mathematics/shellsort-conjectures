@@ -4,7 +4,7 @@
 
 Our proposed proof of the second Janson–Knuth conjecture covers **every decreasing coprime gap pair**, including unequal column lengths. For increasing gaps the general question remains open. The [complete increasing-gap table](audit/third/moments/survey.tsv) records 305 certified pairs and 217 inconclusive outcomes in the range tested.
 
-These AI-assisted research drafts have undergone [internal review](audit/third/README.txt). They still need independent review. We make no priority claim.
+The [latest internal audit](audit/decreasing/README.txt) covers the decreasing-gap proof. These AI-assisted drafts still need independent review. We make no priority claim.
 
 ## Three passes
 
@@ -17,7 +17,7 @@ $$
 [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) ask two questions about the difference $D_n=n\psi(h,g)-\mathbb{E} I_3$.
 
 * **Size of the error.** For $n>h>g>1$ the [original argument](notes/three.tex) gives $|D_n|=O(g^3h^{3/2})$. A common random shift evaluates a sum of marginal expectations. Independent columns then give the variance bound. The [audit](audit/) found no substantive defect.
-* **Sign of the error.** For $h>g>1$ the [computer-assisted argument](reports/decreasing-gaps.pdf) gives $D_n\ge0$ for every $n\ge1$, strictly for $n\ge h$. Equality can occur at shorter lengths, for example $(n,h,g)=(2,3,2)$.
+* **Sign of the error.** For $h>g>1$ the [computer-assisted argument](reports/decreasing-gaps.pdf) gives $D_n\ge0$ for every $n\ge1$, with equality exactly at $(n,h,g)=(2,3,2)$.
 
 ### How the decreasing-gap argument works
 
@@ -64,4 +64,4 @@ Run the [verification script](audit/verify-sign.sh) from the repository root wit
 bash audit/verify-sign.sh
 ```
 
-Use `decreasing` or `increasing` as the argument to run one branch. The script uses temporary files and leaves the reference transcripts in place. The [reproduction guide](REPRODUCE.txt) separates these calculations from the diagnostic examples and gives the PDF build commands.
+Use `decreasing` or `increasing` as the argument to run one branch. The script uses temporary files and leaves the reference transcripts in place. The [additional audit](audit/decreasing/README.txt) includes alternative implementations and a [separate runner](audit/decreasing/run.sh). The [reproduction guide](REPRODUCE.txt) separates these calculations from the diagnostic examples and gives the PDF build commands.

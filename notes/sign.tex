@@ -288,7 +288,7 @@ undefined-behavior checks gave the same largest prefix.
 \hd{7. Shorter inputs and the remaining question}
 \noindent
 \textbf{Corollary.} For every coprime $h>g>1$ and every $n\ge1$,
-$\E I_3\le n\psi(h,g)$. Equality is possible for $n<h$, for instance
+$\E I_3\le n\psi(h,g)$. Equality holds exactly when
 $(n,h,g)=(2,3,2)$.
 
 \sub{Proof.}
@@ -315,11 +315,16 @@ $X\sim\Bin(2m,1/2)$, the reference loss is at least
 \[
  \E|X-m|=m\binom{2m}m/4^m\ge A_m/m,
 \]
-using $\binom{2m}m\ge4^m/(2\sqrt m)$ by induction. Summing gives
-$\psi(h,g)\ge(g-1)A_m/(2m)$ as required.\hfill$\square$
+since $\binom{2m}m\ge4^m/(2\sqrt m)$, strictly for $m>1$ by induction
+using $(2m+1)/(2m+2)>\sqrt{m/(m+1)}$. Summing gives
+$\psi(h,g)\ge(g-1)A_m/(2m)$.
 
-The cases with increasing gaps require additional estimates. The next
-page records what the same method gives there.
+For $m=1$, the atom at $q$ is largest as a function of the success
+probability at $q/N$. There its neighbors have ratios $q/(q+1)$ and
+$(N-q)/(N-q+1)$ to that atom. Both are at least $1/2$, one strictly
+if $h>3$. Thus each loss exceeds $1/2$ for $h>3$, giving strictness at
+$n=g$. Interior chord points are strict by the positive second differences.
+For $h=3$, $g=n=2$ both sides equal $1/2$.\hfill$\square$
 \newpage
 \hd{8. What remains for increasing gaps}
 \noindent
@@ -401,18 +406,26 @@ the factor $n/(mg)$ in Section 4, and using the linear sign, gives
  B-F(t)\ge\frac{mg}{n}\epsilon
     \left(1-4t(1-t)\sin^2(\pi/g)\right)^{m-1}.
 \]
-Thus for every $n\ge h$ we have
+Since $1-4t(1-t)=(1-2t)^2$, for every $n\ge h$ we have
 \[
- D_n\ge mg\epsilon\int_0^{1/4}(1-4t)^{m-1}\,dt
-     = g\epsilon/4 .
+ D_n\ge mg\epsilon\int_0^{1/2}(1-2t)^{2m-2}\,dt
+     = \frac{mg\epsilon}{2(2m-1)} > g\epsilon/4 .
 \]
 In particular, $\epsilon=8165417549\cdot2^{-38}$ works simultaneously
 for the 305 increasing pairs. This also establishes the strict sign
 without using the endpoint argument for decreasing gaps.
 
 \sub{Other pairs.}
-Theorems A and C of the \rep{sign-ranges}{bounds note} cover $h\ge1000$,
-$g\ge4$ and all decreasing pairs, respectively. For $h=2<g$ set
+Theorems A and B of the \rep{sign-ranges}{bounds note} give positive
+lower limits for $g\ge4$ with $h\ge1000$ and with $g<h\le18$,
+respectively. For every other decreasing pair we have $F(t)\le B$
+pointwise. Take the subsequence $n=mh$, for which $\eta=B-F(0)>0$
+is independent of $m$ by Section 2. Let $A=(h-1)(g-1)$. The probability of any
+key below the tag is at most $nt$ by the union bound, so
+$F(t)\le F(0)+Ant$. Integrating up to $\eta/(An)\le1/2$ gives
+$D_n\ge\eta^2/(2A)$. The common limit is therefore positive.
+
+For $h=2<g$ set
 $\eta=B-1/2>0$. Section 5 of the \rep{remainders}{cycle note} gives
 $F(t)\le B$ and $F(0)\le1/2$. The chance of any successful trial is at
 most $nt$, so $F(t)\le1/2+(g-1)nt$. Integrating the positive triangle

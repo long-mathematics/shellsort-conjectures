@@ -1,0 +1,153 @@
+Internal check by a second implementation of the middle decreasing range
+===============================================================
+
+Scope and result
+----------------
+I found no missing case or sign error in notes/sign.tex, Sections 3–6
+and the decreasing middle-range consequence of Section 9. This check
+assumes the counter identity and the separate linear estimate. It covers
+19 <= h <= 59, 4 <= g < h, gcd(h,g) = 1. It makes no claim about
+the reverse-order survey.
+
+I independently verified the entire scalar table and the nonlinear
+comparison. The largest certified upper bound in this calculation is
+-602463390363 / 2^39 at h=19, g=18, b=0, x=0, j=0, radius 9.
+The original and independent maxima need not coincide because the
+allowances for rounding differ. There are 894 pairs and 5,579,256
+prefix inequalities, including all remainders, both x endpoints and
+all six Bernstein coefficients.
+
+To reproduce, run these commands in this directory with TABLE set to
+the path of audit/third/moments/scalar.tsv. Use Python 3.9 or later
+with assertions enabled, and a C++20 compiler with signed __int128.
+
+  python3 scalar_independent.py "$TABLE"
+  python3 independent_inputs.py "$TABLE" > tag_data
+  g++ -std=c++20 -O3 -fopenmp direct.cpp -o direct
+  ./direct < tag_data
+
+Check each exit code. The expected summaries are in scalar_independent.log
+and direct.log. The table is the only input from the original certificate.
+
+Mathematical checks
+-------------------
+The paired perturbation at fixed mean is affine in the product because
+G contributes a constant minus twice that product. Distinct interior
+probabilities give a product strictly between its two extrema. Moving to
+the lower extremum increases the number of boundary entries. Complementing
+the trials takes q to N-q and preserves the admissible interval for the
+mean. Deterministic vectors are covered by letting one free trial reach
+an endpoint. In this range 1 <= q <= N-1, including q=1 and q=N-1 where
+the maximizing binomial parameter is an endpoint.
+
+scalar_independent.py enumerates by the numbers of fixed zeros and ones.
+It builds power coefficients by evaluating the value and slope at zero
+and integrating the binomial second derivative twice. Spread is computed
+as the sum of squared pair differences divided by N. The substitution
+y=x/(1+x) maps a monomial y^i, after clearing, to x^i(1+x)^(N-i).
+Exact integers verify all 522,664 configurations. For each of 769 entries
+an endpoint fails if the proposed constant is increased by 1/1000.
+This sharpness concerns the stated scalar problem on the full mean
+interval, without any additional restrictions from the phase process.
+
+The arc transform uses negative exponents. The tag frequency is -k-l
+because both unmarked factors subtract the same tag phase. The square
+of a real Fourier expansion uses ordinary products of the complex terms.
+The subtraction U uses the same unmarked index twice, with both marginal
+probabilities already conditioned on the tag. With 1/g inside A and C,
+multiplying by n/(mg) changes the weight (m+e_i)/n to (1+e_i/m)/g.
+This accounts for both normalizations. The code uses the matrices in
+sign.tex, which are the matrices of moment.txt divided by g.
+
+The x endpoint argument keeps m fixed in the exterior powers. No
+division by a mode is needed at t=1/2, and m=1 gives empty powers.
+For the diagonal l=-k the multiplier is real nonnegative and the
+coefficient retains its sign. Elsewhere the arithmetic mean of the two
+radial weights dominates the absolute multiplier. Symmetry merges these
+two contributions. At fixed t the Bernstein average commutes with this
+upper bound by convexity. Summation by parts gives the stated prefix
+criterion, counting the even middle frequency once.
+
+Independent Fourier implementation
+---------------------------------
+direct.cpp samples H at six equally spaced points from 0 to 1/2.
+It computes every column phase separately and deletes each tag from
+the two sums and the paired product sum. It does not use a polynomial
+expansion of the individual bits or the grouped deletion calculation.
+The matrix L/240 recovers the Bernstein coefficients of degree five on
+this interval. The program verifies it on (2t)^a for 0 <= a <= 5,
+whose j-th coefficient is the falling factorial ratio (j)_a/(5)_a.
+
+Each orbit under interchange and simultaneous negation has a unique
+representative k <= l, k+l <= g. Interchange adds the other row if
+k != l, even if it has the same radius. Negation doubles the result
+only if k+l < g. At equality it is already included by interchange.
+The square root in upper_abs only proposes an integer. Integer squares
+certify the result.
+
+Error and width bounds for direct.cpp
+-------------------------------------
+Let Q=2^47 and P=2^39. The input generator uses
+pi/4 = atan(1/2)+atan(1/3). After 34 terms each alternating remainder is
+below 2^-68. Reduced arguments have error below 2^-65 and magnitude
+below 4. Through Taylor degree 47 the sine and cosine errors are at
+most 4^48/48! < 2^-64 each, apart from argument error. Rounding each
+component to the nearest Q-lattice point gives complex error below 1/Q.
+Scalar weights are exact rationals before rounding and lie in [0,1].
+
+Write B for a bound on both stored and true moduli, E for the modulus
+of the error in units of 1/Q. Complex multiplication adds less than
+two units from the shifts, so E <= E1 B2 + E2 B1 + 2. Division by a
+positive integer d gives at most E/d + 2. Sums add the errors. For
+quantities of true modulus at most one below, B=1.01 suffices.
+
+  Quantity                                      E at most
+  roots and scalar weights                            1
+  arc transform T                                     3
+  product of two T                                    9
+  averaged matrices A,C                              15
+  linear factor Z                                     3
+  tagged phase R                                      7
+  unmarked phase P_jk                                13
+  deleted sum S (B=59)                              754
+  deleted paired sum U (B=59)                      1650
+  product of two S (B=3482)                       89000
+  A S S - C U (B=3600)                           145000
+  preceding expression times R (B=3700)          172000
+  sum with tag weights at most two             20300000
+
+Deleted terms cancel exactly in the stored sums. The largest absolute
+row sum of L/240 is below 34. After conversion to the P lattice, error
+is at most 34*20300000/Q + 2/P < 1/100000. Adding floor(P/100000)+1
+units therefore suffices for a real part or an upper modulus.
+
+All Q-lattice complex components up to and including a weighted tag
+term are bounded by 7400 Q < 2^60, including sums before averaging.
+Products before shifting thus fit into signed 128 bits. The tag sum
+and its interpolation numerator are accumulated there too, bounded by
+59*7400*Q*240*34 < 2^80. To bound the output before conversion to
+signed 64 bits, each exact product of up to five Z factors has Bernstein
+coefficients of modulus at most one. This follows by averaging products
+of endpoint values, with dummy factors one to reach degree five.
+Thus each exact coefficient of H is bounded by 2h(N^2+N) <= 403796.
+Even after rounding at scale P its squared norm fits in signed 128 bits.
+
+For any d, the geometric sum and the sine chord bound give
+|T_dk| <= 1/(2 min(k,g-k)). Hence sum_k |T_dk| <= H_29 < 4.
+The sums over ordered pairs of |A| and |C| are each at most 16.
+The total absolute coefficient sum for one prefix test, including
+all its rows, is at most 16*403796 = 6460736 before rounding. All
+allowances, including the ceiling square roots and coefficient errors,
+add less than one in real units over at most 57^2 terms. Consequently
+even partial sums fit in signed 64 bits since 6460737 P < 2^62.
+
+Consequence
+-----------
+Taking epsilon=602463390363/2^39 gives the bound -epsilon*w_1 by
+telescoping the radial weights. Restoring the factor mg/n yields
+D_n >= mg epsilon / (2(2m-1)) >= g epsilon/4 for n >= h, using
+w_1 >= (1-2t)^(2m-2) over the full half interval. This proves a
+uniform positive lower bound for these pairs. The independent
+fixed-gap existence argument in notes/fixed.tex uses a centered
+finite generator and its error bound tends to zero uniformly over
+the finitely many remainders for a fixed pair.

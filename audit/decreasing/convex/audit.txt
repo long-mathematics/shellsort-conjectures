@@ -1,0 +1,107 @@
+Internal review on quantitative equalization
+Source 0bab4bcbc5c4d07224324a75b032b489943e3e0e
+Scope: notes/convex.tex and audit/third/convex/{envelope.py,bounds.cpp}
+
+Verdict
+
+I found no gap in the nonlinear estimate for coprime 60 <= h <= 1000,
+4 <= g < h and all n >= h. The linear inequality on lines 64–70 is
+a separate input. My check does not certify it or other ranges of h.
+Two low-severity wording changes would make the argument easier to read.
+At line 146 specify “For this central binomial atom we also use ...”.
+The Stirling upper bound is needed only for a binomial on lines 201–203.
+At line 305 replace “squared sums” by “sums of squares”.
+
+Analytic checks
+
+* Lines 41–62 and 74–89. The physical departures from J and J' count
+  smaller keys in the two chains. The interleaving contributes [J>J']
+  additional slots before the tag in J'. Their imbalance gives exactly
+  its inverted partners in J'. Conditioning on the tag count leaves
+  independent other columns. Coprimality gives the complemented threshold
+  N-q. At the midpoint h is odd, q=N/2, and the linear slope vanishes.
+  The common shift couples only marginal sums. Its two possible starting
+  positions differ by b in physical coordinates. Deleting one marginal
+  from a total in [q,q+1] gives the claimed mean interval.
+* Lines 91–122. Each of the two boundaries can be crossed by at most W
+  initial phases with multiplicity at most two each. Halving for variance
+  gives 2 E W. The quantile inequality and t <= 1/2 give variance at most
+  2 sqrt(2)+3/2. The characteristic function bound follows from the
+  squared modulus (1-2p(1-p)(1-cos theta))^N. The boundary term in the
+  integration by parts vanishes at zero. The polynomial Gaussian lower
+  bound can be extended beyond 2 because it is nonpositive there.
+  Concavity and convexity give the stated Jensen directions. The normalized
+  lower bound increases with h and at 60 is sqrt(pi/32)*57/sqrt(59*60).
+  The independent script checks both strict comparisons by squaring.
+* Lines 127–177. The atom stays positive by contiguous support. Strict
+  concavity of the log objective in a two-parameter product forces equal
+  interior entries. The Stirling remainder telescopes as stated. The
+  tilt reaches a point strictly inside the support because v>2. Both tilt
+  directions give the same integral using absolute mean displacement.
+  The variance derivative divided by the mean derivative has modulus <= 1.
+  Integrating to 2 and using atanh gives the factor exp(-2/(v-1)).
+* Lines 183–226. Taylor's exact prefactor (N-1)/N can be discarded in
+  the upper bound. For s along the segment from equal probabilities to
+  the actual ones the partial derivative differences have sign opposite
+  the parameter differences. The pair sum of squared differences is NG.
+  Substitution x=s² cancels the factor 2s. On [q-1,q+1] the variance
+  proxy mu(1-mu/N) is minimized at q-1 since q<=N/2. Two omissions cost
+  at most 1/2 variance and leave the mean within 2 of k. Where the lower
+  variance bound is <= 2 the zero integrand is safe, including k=0.
+* Lines 230–315. Parseval applies on centered functions. The phase density
+  follows by decomposing the tag weights into m copies of an h-run and
+  one b-run. Writing b=ag+c and bounding 0<=c<g gives the claimed bounds
+  at m, which weaken at m_0. For fixed count and orientation each length
+  class has constant deleted marginal and its remaining phases after full
+  cycles are distinct. Their centered indicator has norm <= sqrt(g)/2.
+  Cauchy over orientations before weighting by m/n and (m+1)/n gives the
+  cross term without an independence assumption. The first Fourier pair
+  is distinct since g>=4. The initial squared gradient norm is 2, making
+  the long-column penalty at most C alpha²/2. The full-column square sum
+  loses exactly B_a² and delta²/N on deletion and recentering. Alpha is
+  strictly positive, so one strict summed certificate suffices for all t.
+
+Production arithmetic
+
+* Lines 327–365 and envelope.py. The arcs are disjoint even at 2d=g.
+  Maximization on the triangle gives the bound for alpha² >= y. For
+  alpha² <= y use 1-rx <= (1-x)^r and contract the extra trial. The
+  paired terms, midpoint, lower denominators, upper numerator on each
+  interval, floored exponents and rounded-up roots all err upwards in
+  the sum. The geometric tail from 65 is below 10^-8.
+* Lines 367–414 and bounds.cpp. The degree 15/17 Taylor bounds and the
+  two extra argument units enclose the sine. The largest recurrence
+  multiplication is below 4*10^18. The wider casts precede squaring or
+  scaling where needed. The root search upper endpoint 64P suffices.
+  The step at v=2 preserves monotonicity. The 100 right endpoints and
+  four downward squarings lower bound the gain, while the costs use
+  ceilings. All paired weights, array indices and sum widths check out.
+
+Independent certificate
+
+Run python3 independent.py in this directory with NumPy and assertions.
+No production tables, code or log data are used. See independent.log.
+Machin's formula with alternating bounds encloses pi in [3.14159,3.14160].
+Sine bounds use degrees 11 and 13 with argument error added above.
+For the envelope replace fractional powers y^(u+x), 0<=x<1, by their
+convex chord y^u (1-x+xy). For j>=36 use (0.4j²-1)/2 >= 258+14(j-36)
+and the paired denominator bound to get a tail below 10^-5.
+The three upper bounds are 0.776972, 0.702008 and 0.691282 for g in
+4–14, 15–31 and 32 upwards. Their squares are below the required betas.
+
+For the direction test use 128 right rectangles with V_* floored to
+multiples of 1/32. Invert the exponential upper bound
+1+x+x²/2+x³/6+x⁴/(24(1-x/5)) for x=2/(v-1) in (0,2), from the geometric
+Taylor tail. Replace g sin(pi/g) by pi for g>=5 and use exact energies
+1/8,1/4 for g=4. Round D once after combining the terms, using an upper
+integer square root estimate for the radical. With P=10^6 the square
+root table entries are <=4*10^9. For C<=250, t=m_0<=7, B=100 beta<=63
+and f(g-f)<=250000, the numerator of D is below 4.6*10^16. The product
+for the spread term is <=1.5*10^13. Larger squares and roots are computed
+with Python integers before conversion. The directional sums are bounded
+in magnitude by 1000(1000+4)P², within signed 64-bit capacity.
+
+All 301,068 coprime pairs and 50,604,695 paired directions pass.
+The smallest certified sum divided by g-1 and rounded down to 10^-12
+is 0.004230658826 at (60,37). Different quadrature, rounding and analytic
+bounds explain the difference from the production lower bound.
