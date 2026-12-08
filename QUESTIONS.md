@@ -1,0 +1,63 @@
+# Fourteen questions about ordinary Shellsort
+
+This is the research agenda as of 7 December 2026 in New York. The first six are ranked by potential impact. We fix strictly decreasing gaps below the input length before seeing a uniform random permutation, finish with 1, and charge every key comparison in straight insertion. Exceptions to the input model and worst-case questions are identified below. A **draft result** is a claim in this repository awaiting external review. See the [dated sources and their scope](LITERATURE.md).
+
+## Major questions
+
+### 1. Is Pratt’s worst-case order optimal?
+
+**Open.** Close the gap between $\Omega(n(\log n/\log\log n)^2)$ and $O(n\log^2 n)$. [Poonen, Section 11](https://math.mit.edu/~poonen/papers/shell.pdf) favors the upper order. Our [local obstruction](directions/worst.txt) forces a specific limiting density of log gaps if the smallest constant from that argument is attained. We also construct profiles satisfying that obstruction. A stronger lower bound needs more information about the actual exchanges.
+
+### 2. Can a single infinite list give optimal mean order at every length?
+
+**Partial.** [Du and Wan](https://arxiv.org/abs/2611.27671v1) allow the table to depend on the length. Our [infinite sequence draft](notes/infinite.tex) gives one sequence of mean $O(n\log n)$ on a set of lengths of density one, including any prescribed set of at most polylogarithmically many lengths per dyadic band. Its exceptional fraction decays faster than any inverse power of the logarithm. Even one missed length per band would defeat the all-length claim.
+
+### 3. Is deterministic polynomial-time selection possible?
+
+**Open for the uniform law.** [Pang](https://arxiv.org/abs/2612.04763v1) gives deterministic preprocessing in $\exp(n^{2/3+o(1)})$ time. Our [construction note](directions/construction.txt) handles a polylogarithmic number of explicitly represented input laws simultaneously and reduces the single-law problem to coarse estimates of prefix squared displacement. Listing all permutations loses polynomial time.
+
+### 4. What is the optimal mean for each pass budget?
+
+**Partial.** Four passes are the next test for our three-pass methods. Let $r=\min(p,\lceil\log n\rceil)\ge2$. The [route entropy argument](directions/mean.txt) gives a proposed lower bound $\Omega(nr\,n^{1/(r-1/2)})$. For four passes this is $\Omega(n^{9/7})$. A three-pass table remains eligible for a budget of four, giving $O(n^{3/2})$ from the [three-pass draft](notes/three.tex). The [recent pass tradeoff](https://arxiv.org/abs/2612.04763v1) is important for larger budgets. For four passes the remaining counters share an intermediate state, so an independence assumption at that step would need proof.
+
+### 5. Does the optimal mean divided by n log₂ n converge, and can it approach 1?
+
+**Partial.** Our [entropy bounds](directions/mean.txt) exclude coefficient 1 with fewer than $c\log_2 n$ passes for fixed $c<1/2$. A second argument compares local permutations with an inversion-weighted law and excludes 1 when the number of gaps per dyadic interval is uniformly bounded. It leaves the possibility of increasingly dense groups of gaps, and does not establish a limit.
+
+### 6. Is the second Janson–Knuth sign conjecture true?
+
+**Partial.** For coprime $h,g$, is $D_n=n\psi(h,g)-\mathbb E I_3\ge0$? The [supplement](reports/three-pass-audit.pdf) gives a coverage table, a counterexample to one stronger pointwise claim, and new uniform, congruence and small-gap results. The threshold $h\ge100000$ requires no decreasing-order restriction. In the decreasing model all $g=2,3$ and the pairs $(5,4),(7,4)$ are covered at every admissible length. The all-length results still miss, for instance, $(6,5)$ with $n\bmod 6=2$. See [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105).
+
+## Other questions
+
+### 7. What happens at the worst-case pass transition?
+
+**Partial.** Put $p\sim c(\log n/\log\log n)^2$. The [transition argument](directions/worst.txt) proposes an upper exponent $\min(3+1/\sqrt c,2+\sqrt{2/c})+o(1)$ on $\log n$ in the cost per key. The lower exponent from the [earlier draft](notes/worst.tex) is $\max(2,1/\sqrt c)$ up to a vanishing error. [Zhao and Ni](https://arxiv.org/abs/2608.10696v2) study a restricted class of grids.
+
+### 8. What are the actual rates for unmodified Tokuda gaps?
+
+**Partial on the worst case.** The [arithmetic reduction](directions/worst.txt) expresses the upper limiting polynomial exponent in terms of runs of common divisors. Matching [Zang’s lower exponent](https://arxiv.org/abs/2607.08997v3) reduces to excluding sufficiently long runs of multiples of 2, 3, 5 or 7. The [finite check](directions/tokuda_blocks.log) cannot bound the limiting run length. For the mean, geometric separation excludes coefficient 1 by our Q5 argument. The mean order is undetermined here.
+
+### 9. Is 644, 701 or neither the optimal successor to 301?
+
+**Open at finite sizes.** Distinguish unrestricted optimization from fixing the first seven small gaps. With that prefix fixed, either successor admits a mean within $O(n\log n/\log\log n)$ of the unrestricted optimum if all larger gaps are free. This [prefix argument](directions/practical.txt) explains why a first-order estimate will not decide the winner. Our [controlled trials](experiment/) show why a fixed continuation matters.
+
+### 10. Do the middle ratios converge?
+
+**Partial.** Require the same limit along all positions whose distances from both ends diverge. The [structural argument](directions/practical.txt) excludes both 1 and infinity in any family of optimal mean order. Convergence and the value of any common limit remain unsettled.
+
+### 11. Is there a simple rule for the largest gaps?
+
+**Partial.** Any membership pattern in the top $L$ possible slots, with $L=o(\sqrt{\log n})$, permits relative error tending to zero if the smaller gaps are free. The [transposition argument](directions/practical.txt) leaves macroscopic gaps such as $0.6n$ and exact finite choices open. Questions 9–11 are motivated by [Dokken’s conclusions](https://hexagonmath.org/2612.00739v1).
+
+### 12. For two interleaved sorted chains, is the optimum attained by a finite block?
+
+**Proposed negative answer to attainment.** In the odd-block formulation of [Pang Wei, Theorem 7.5](https://arxiv.org/pdf/2611.40195v1), repeat any block and change its odd radix by two. The [proof](notes/nonattainment.tex) shows that one choice strictly improves the ratio. The [integer witness](directions/check_block.py) gives $\gamma<25240/(6574\log 3287)$, approximately 0.474129 with natural logarithms. The exact infimum is still unknown here. This is a different input law from questions 2–6.
+
+### 13. How do periodic gap catalogues change construction and truncation?
+
+**Partial.** For primitive periodic tails our [concentration](notes/infinite.tex) and [deterministic selection](directions/construction.txt) arguments apply. Combining [Yu’s menus](https://arxiv.org/pdf/2612.04444v1) with Pang’s support extraction gives a subexponential deterministic construction. Polynomial-time uniform selection and a truncation guarantee for every length remain open. For nonprimitive tails our [earlier draft](notes/yu.tex) addresses the separate mixed-exception coefficient.
+
+### 14. Is the limiting three-pass deficit positive for every fixed coprime pair?
+
+**Partial.** For $h>g>1$ the [finite equation](notes/fixed.tex) gives a rational limit with an explicit $O_{h,g}(1/n)$ remainder. A strictly positive limit yields a computable cutoff. The [residual certificates](audit/fixed_limit.log) give positivity for all 31 pairs through $h=11$. Finite checks below the resulting conservative cutoffs were not completed. A general positivity argument would still need to handle those finite lengths.

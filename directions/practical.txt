@@ -1,0 +1,144 @@
+Three restrictions on practical Shellsort tables
+Research draft for independent review
+
+Use distinct iid continuous keys, ordinary linear insertion and decreasing
+gaps ending at 1. Tables are fixed before the input is drawn. M(n) is the
+minimum mean key-comparison count. We use M(n) = Theta(n log n) from the
+decision-tree bound and Du and Wan (https://arxiv.org/abs/2611.27671).
+The questions are motivated by Dokken, Section 7
+(https://hexagonmath.org/2612.00739v1). All statements below concern the
+mathematical model, without claims of novelty or finite optimality.
+
+Q9. A prescribed successor to 301 with free continuation
+
+For ANY fixed initial segment P of the increasing list of gaps, beginning
+at 1 and ending at B, the constrained minimum satisfies
+  M(n) <= M_P(n) <= M(n) + O_B(n log n / log log n).
+This includes both 644 and 701 after the same seven small gaps. In particular
+large-n relative optimality cannot distinguish the two freely extended
+prefixes. This leaves their exact comparison at an individual n open.
+
+Proof. Let X_s be the mean successful shifts in gap s of an optimum, zero
+if absent. For powers of two T between B+2 and (log n)^(1/3), sum
+  W(T) = sum_{s<=T} (s/T) X_s.
+Each shift contributes across these T with total weight at most 2. There
+are Theta_B(log log n) choices, so some W(T) is O_B(M(n)/log log n).
+Keep only larger gaps, then execute T, T-1, and P in descending order.
+Before T the expected sum F of absolute rank displacements is <=2 T W(T),
+since the original remaining shifts would reduce it to zero and each
+distance-s exchange changes F by at most 2s. Sorting along any gap never
+increases F by uncrossing. An s-pass costs <= n + 4F/s. Indeed each inverted
+pair at distance ks charges an endpoint displaced at least ks/2, with at
+most 2 floor(2 displacement/s) charges per endpoint. Hence the two inserted
+passes cost O(n + W(T)) in mean. The usual preservation of completed gap
+orders now gives order at every nonnegative combination of T,T-1. Every
+integer >=T^2 is such a combination, by division by T-1 and increasing
+the needed number of summands by one unit each. At most nT^2 inversions
+remain. Each subsequent successful shift removes at least one global
+inversion and the stopping comparisons cost <= |P| n. This proves the bound.
+
+Q10. Two exclusions for an interior-ratio limit
+
+Suppose a family costs O(n log n) in mean. Define a common interior limit
+by requiring h_(i+1)/h_i -> R whenever both i and the number of larger gaps
+tend to infinity, with gaps in increasing order. If such a limit exists,
+then 1 < R < infinity. This does not establish convergence or select a value.
+
+Here is the needed information bound. Suppose R0 known sites hold a uniform
+permutation of a fixed set of keys when k passes remain. For each such key
+and pass record its signed displacement divided by the gap. The final ranks
+and the records determine the initial assignment. The record has k R0 integer
+entries with total absolute value at most twice all remaining shifts. If S
+is the conditional expected number of those shifts, Markov's inequality and
+stars and bars give
+  R0! / 2 <= 2^(k R0) binom(floor(4S)+k R0, k R0)
+            <= [2e(1+4S/(k R0))]^(k R0)
+for R0>0, k>=1. In particular S >= c_k R0^(1+1/k) - O_k(R0).
+All these bounds allow other sites to be fixed by conditioning.
+
+The middle third of the sites is untouched by gaps above 3n/4. Condition
+on all other keys and apply this encoding to the middle third and the k
+passes at or below 3n/4. Then k = Omega(log n), since k=o(log n) on a
+subsequence would imply k log(2+log n/k)=o(log n). Also k = O(log n)
+since each pass costs at least n/4. A product of Omega(log n) ratios
+tending uniformly to infinity would exceed n. This excludes R=infinity.
+Moreover the largest gap at or below 3n/4 is Omega(n/log n), since these
+untouched sites have expected total absolute displacement Omega(n^2)
+and subsequent shifts each change it by at most twice that gap.
+
+For any fixed k>=1 let B be the (k+1)st smallest gap. We claim
+  B <= O_k(n^(1-1/(3k+3)) (log n)^(2/3)).
+Assume B is large. For each zero-based site i in [B/4,B/2), expose only the
+bits indicating keys below t = c B^2/(n^2 log n) for a small fixed c.
+In the passes at or above B the site is always first in its chain. At most
+O(n log n/B) such passes touch it, because n-s>i is needed for gap s.
+Force its initial key to minus infinity. In each touching pass mark a bad
+event if another low key is in its chain at entrance. The following argument
+uses the count of low keys in the whole chain, not just its next member.
+
+In a coupled ordinary iid run the low indicators at every stage are bounded
+coordinatewise by those in the forced run, and the total counts differ by
+at most one. This follows by sorting the bits in each chain. A bad event
+therefore requires at least one low key in the ordinary chain. At every
+stage the low probabilities decrease with position. Indeed compare an iid
+array padded at right by plus infinity with one padded at left by minus
+infinity, sharing their internal sites. The former dominates coordinatewise,
+sorting preserves the order, and both sentinels stay put. This compares
+neighboring marginal laws. As the probabilities sum to nt, the sum along
+i,i+s,... is at most nt/(i+1)+nt/s <= 5nt/B, bounding the bad-event
+probability. A union bound makes the probability of any bad event at most
+1/2 for small enough c. The forced experiment ignores the original key at i.
+
+Consequently the expected number R0 of initially low sites in this interval
+with no bad event is Omega(Bt). Each such key stays in place until the final
+k passes for every ordering of the low keys. This follows directly by
+thresholding the forced run when i is initially low. The good set is fixed
+by the original threshold bits. Conditional on those bits, the unordered
+key set at good sites and all other initial keys, the good keys are uniformly
+permuted, and all other outputs of the large passes are fixed, since no good
+key ever shares its chain with another low key. The encoding bound and
+Jensen's inequality imply B^3/(n^2 log n)=O_k((n log n)^(k/(k+1))),
+as claimed.
+
+More generally the (K+1)st largest gap A at or below 3n/4 is at least
+n/(log n)^O_K(1) for every fixed K. Use the untouched middle third again.
+Record the next K signed movements in gap units, then one signed physical
+displacement per key for the rest. The two record blocks together determine
+the initial assignment. For at least half the assignments after suitable
+conditioning, total shifts are O(n log n) by Markov, so the two block norms
+are O(n log n) and O(A n log n). For clarity one can first fix the outside
+keys with conditional mean no larger than the overall mean, then apply
+Markov. For R0 middle keys the counting bound applied separately to the
+two blocks gives
+  R0!/2 <= (C_K log n)^(K R0) (C_K A log n)^R0,
+which proves the claim.
+
+If R=1, fix K large enough that every ratio at least K indices from both
+ends is <=2 eventually, by the sequential definition. Between B at index
+K+1 from the bottom and A at index K+1 from the top of the gaps <=3n/4
+there are O(log n) ratios. For every epsilon>0 all except a bounded number
+of these ratios are <=1+epsilon. The exceptional ones remain <=2 by the
+initial choice of K. Hence log(A/B)=o(log n), contradicting the fixed-K
+polynomial separation above. This proves the exclusions.
+
+Q11. A simple rule for an asymptotically optimal ending
+
+Prescribe the complete membership pattern in {n-L,...,n-1}, with
+1<=L<=n/2. Leave smaller gaps free. The new minimum lies between M(n)
+and M(n)+O(n L^2), so for L=o(sqrt(log n)) it is asymptotically equivalent
+to M(n). In particular one can always prescribe largest gaps n-1,n-2
+and still attain relative error o(1). This neither selects the best
+finite pattern nor covers a constant-fraction ending such as 0.6n.
+
+For a fixed table, exchanging two adjacent ranks in the input changes the
+total comparison count by at most one. Before they share a chain the two
+traces coincide up to renaming. In that chain one inversion toggles. The
+only possible change to the number of new record minima is at the later
+key, in the direction that cancels the inversion change. The chain cost is
+its inversion count plus length minus the number of records including the
+first. After sorting the two states agree exactly. An arbitrary transposition
+is a product of at most 2n-3 adjacent-rank exchanges. All gaps in the top
+window are disjoint-pair passes individually, so either top pattern makes
+at most L(L+1)/2 comparisons and exchanges in total. Undo one pattern's
+swaps and apply the other's to compare inputs to the common suffix.
+The preceding Lipschitz bound gives O(nL^2) pointwise, proving the claim.

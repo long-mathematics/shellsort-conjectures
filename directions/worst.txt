@@ -1,0 +1,111 @@
+Worst-case questions for Shellsort
+Research notes, December 7, 2026. These arguments are proposed for independent review.
+The numbering is that of the research questions. All logarithms are natural unless a base is shown.
+
+Q1. Unrestricted worst case
+
+I do not have a proof or disproof of Poonen's conjectured order n(log n)^2. Here is a rigidity condition at the smaller scale. It uses the local obstruction in the pass-budget note.
+
+Write L=log n, l=log L, P=(L/l)^2. For a decreasing table H let nT be its worst comparison count. Suppose T=O(P). For every fixed 0≤a<b≤1, the number of gaps with n^a≤h≤n^b is at least
+
+  ((b²−a²)/4−o(1)) P.
+
+Indeed take B=1000(T+1), D=8π+1. The local lemma gives, at every 2≤Q≤n,
+
+  log(Q/2) ≤ sum_{Q/B≤h<Q} [log(Q/h)+log D].
+
+Integrate against dQ/Q for B n^a≤Q≤n^b. All contributing gaps are in the stated interval. Each contributes at most (log B)^2/2+log D log B, whereas the left side is (b²−a²+o(1)) L²/2. Use log B≤2l+O(1). The same argument applies when the upper endpoint n is replaced by n/log n.
+
+Consequently if T=(1/4+o(1))P, the logarithms of the gaps below n/log n, divided by L, have empirical distribution converging to the density 2x on [0,1]. Each such pass costs at least n−n/log n. The bound on their number is therefore sharp and applying the lower estimate to both sides of any interior cut squeezes its empirical frequency. This count need not describe extremely large gaps whose comparison overhead is o(n) each.
+
+There is a related obstruction to improving the order by the local product inequality alone. The triangular placement in Q7, with B chosen as L²/l² and R=log_B n, gives an abstract gap profile of size (R+O(1))². Before integer rounding it satisfies the integrated and pointwise logarithmic coverage inequalities with the sharp leading constant. To see actual integer feasibility, use the placement v below and round B^v down to integers, retaining the gap 1 once. For large R all positive points are distinct after rounding except points clipped at R−1. To keep those points distinct, assign the clipped copies different integers just below B^(R−1), within O(R) of it, avoiding all other chosen integers. The smallest positive exponent is sqrt(5)−2, and consecutive unclipped exponents differ by 1/(v_i+v_{i+1}+4). Thus minimum unrounded spacing tends to infinity as B grows. All chosen integers lie in [B^v/2,B^v]. For 1≤t≤R the points in (t−1,t) have total weight sum(t−v)≥t for t<R, by the calculation in Q7. At t=R this also works if the lower endpoint R−1 is included (use a limit from below, allowing a point at t to contribute zero). At 0<t<1 the gap 1 suffices. Taking Q=B^t gives product of Q/h over Q/(2B)≤h<Q at least Q, which implies the local product constraint even without its ceiling factors. This realizes the obstruction at leading constant 1/4. It does not bound the actual cost of this table.
+
+Q7. A transition upper bound with a smaller logarithmic loss
+
+Write W_p(n) for the minimum worst comparison count with at most p decreasing gaps ending in 1. For p→∞ and log n/√p→∞ set
+
+  R=√(p+3)−2,   B=n^(1/R).
+
+A probabilistic construction gives
+
+  W_p(n) = O(n p^(3/2) B (1+log B)).
+
+At p~c(log n/log log n)^2 this gives exponent 3+1/√c+o(1) of log n in W_p(n)/n. A two-generator grid with bases m,m+1 and log m~log n/√(2p) gives 2+√(2/c)+o(1). To respect the pass budget take m=ceil(exp(log n/(√(2p)−3))), since the exponent pairs are in a triangle of side at most √(2p)−3. Each gap is already ordered at multiples m and m+1 of that gap, vacuously if beyond n. Their two-coin conductor is O(m²), yielding the asserted count. The better upper exponent is the minimum of the two. The new estimate improves the grid for c<(√2−1)^2. The lower exponent from the pass-budget note is max(2,1/√c). The gap is still open.
+
+Construction and proof
+
+Place p−1 points at v=√(i+4)−2, 1≤i≤p−1, clipping from above to R−1. Append 0. For 1≤t<R one has
+
+  sum_{t−1<v<t} (t−v) ≥ t+1/3.
+
+Before clipping, the point count on (t−1,u] differs from F(u)−F(t−1), F(x)=x²+4x, by at most 1. Integrating for t−1<u<t gives the assertion, since the integral of (t−v)(2v+4) on (t−1,t) is t+4/3. Clipping cannot decrease the sum.
+
+For each positive v independently choose one integer h_v in [B^v,2B^v], uniformly among the integers avoiding all primes up to a fixed cutoff Z. Repeated point occurrences have separate indices. The zero point gives the deterministic gap 1. Use the sampled values in decreasing order, omitting duplicates. For fixed Z, if θ=product_{prime q≤Z}(1−1/q), each interval has at least θ B^v/2 eligible integers for sufficiently large n by periodicity, uniformly since all positive v≥√5−2. In particular a given prime q>Z divides such a gap with probability at most C/(θ q), using the number of multiples in the interval and q≤2B^v when possible.
+
+To bound the pass assigned to point w put t=w+1+log_B 2 and Q=B^t=2B B^w. If t≥R, ordinary insertion on chains costs O(nB). Otherwise use all k points v in (t−1,t). Their gaps are strictly larger than h_w, so they have already been executed. Duplicate values are harmless for the generated semigroup. We have k>t from the weight inequality, hence k≥2. Also k=O(R) by counting unclipped points in an interval of length one plus the O(R) clipped copies. With high enough fixed probability all these active lists have gcd one simultaneously.
+
+Here are details of that probability assertion. For k active entries the chance of failure is at most
+
+  sum_{q>Z}(C/(θ q))^k ≤ 2 Z (C/(θ Z))^k,
+
+where summing over all integers only enlarges the bound. For every integer r≥2, the number of passes with k=r is O((r+1)^2) with an absolute constant. Indeed w<t<r, so the unclipped count is at most F(r)+1. Points clipped to R−1 always have t≥R and are excluded. The elementary bound θ≥c Z^(−1/3) follows by taking logarithms, bounding the sum over primes greater than 3 of 1/q by the sum over integers coprime to 6 up to Z, which is (log Z)/3+O(1), and using convergence of the inverse-square sum. Thus the union bound tends to zero as Z→∞, starting with O(Z^(−1/3)) at r=2. Fix Z making this probability below 1/4.
+
+For a given active list choose an index of smallest exponent v_0 and let m=h_{v_0}. For each remaining index use independent coefficients uniform on 0,…,L_v−1, where L_v=ceil(Q/B^v)≤ceil(B). Their product is at least B^{v_0} because the weighted sum above is at least t. Let P_w be the collision probability modulo m of two such random sums for fixed sampled gaps. We claim
+
+  E(m P_w) = O_Z(1+log B).
+
+Indeed all coefficient differences vanish with probability at most 1/B^{v_0}. Otherwise order the remaining indices deterministically and take the first nonzero difference δ. Conditional on m, the differences and all other sampled gaps, at most gcd(m,δ) residue classes modulo m solve the collision equation for this selected gap. Its atom probability per class is O_Z(1/m), since its sampling scale is at least m/2. Conditional on the difference vector, averaging over the independent modulus m bounds E gcd(m,δ) by O_Z(τ(|δ|)), with τ the number of divisors. This follows from gcd(m,δ)≤sum_{r|δ, r|m} r and the same O_Z(1/r) divisibility estimate for any integer r. Conditional on the first nonzero index, the difference there has the law of two independent uniform integers on 0,…,L−1 subtracted, given inequality. Its absolute value has each atom at most 4/L. Thus its expected divisor count is O(1+log L) by the elementary divisor sum. This proves the claim.
+
+Let A be the set of box residues. Then |A|≥1/P_w. On the good gcd event, A−A generates the group modulo m, since every length is at least two. The elementary diameter argument in the pass-budget note gives diameter at most ceil(2mP_w). Indeed translates of A at alternate vertices of a shortest path are disjoint. Translate the signed coefficient boxes for these paths into nonnegative boxes, still representing every residue. Each resulting representative has size O(k Q mP_w), as (L_v−1) h_v≤2Q. Adding copies of m generates every integer above this bound. The resulting insertion comparison cost is O(n k B mP_w), since h_w≥B^w. The cost bound applies to every retained occurrence, and summing over all occurrences only increases it. The expectation of the sum of k mP_w over all relevant w is O_Z(p R(1+log B)). Markov's inequality and the gcd event give a single table satisfying the claimed total bound.
+
+Q8. A reduction of the Tokuda worst exponent to common-divisor blocks
+
+Take R=9/4, A=9, B=4, α=9/5, and a_j=ceil(α R^j−4/5) for j≥0. These are Tokuda's gaps beginning 1,4,9,20,46,… . Use all gaps below n in decreasing order. Let W(n) be its worst comparison cost. Define
+
+  L_t=min{m≥1 : gcd(a_{t+1},…,a_{t+m})=1},
+  ρ=limsup_{t→∞} L_t/t,   κ=log_A R,   σ=max(κ,ρ),
+
+with an empty minimum equal to infinity. The proposed exact characterization is
+
+  limsup_{n→∞} log W(n)/log n = 1+σ/(1+σ),
+
+interpreted as 2 if σ is infinite. In particular, the exponent predicted by Zang's lower bound is the correct polynomial exponent if and only if ρ≤κ. This leaves a specific unproved arithmetic condition for Tokuda's unmodified sequence.
+
+The lower side
+
+Zang's Theorem 3 gives W(n)≥c n^{1+κ/(1+κ)}. Here is a direct verification by the same phase method. Let T be the largest index with a_T<n and m=floor(T/(1+κ)). Put ξ=B^T/(α A^m). Then ξ is comparable to n^{−κ/(1+κ)}, and ||ξ a_j||≤ξ for m≤j≤T, because ξ α R^j=A^{j−m} B^{T−j} is integral. Here ||·|| denotes distance to the nearest integer. For an array of ranks x, use the potential sum x_i cos(2πξ i) with 1≤i≤n. Its sorted value is O(n/ξ)=o(n²) by geometric summation and partial summation. The values c_i=cos(2πξ i) have sum o(n) and square sum n/2+o(n) by geometric summation. Ranking them in increasing order gives a permutation whose potential is at least a positive constant times n². Indeed its value minus (n+1)/2 times the sum of the c_i is half the sum over i<j of |c_i−c_j|, bounded below by one quarter of the sum of their squared differences.
+
+Each exchange in the first passes j≥m changes the potential by O(nξ). When these passes finish, the remaining difference to the sorted potential is at most the sum of absolute rank displacements, which is bounded by 2a_m times the number of remaining exchanges. Since a_m and nξ are both of order n^{1/(1+κ)}, the asserted lower bound follows.
+
+If L_t is infinite for some t then a fixed divisor greater than one divides every later gap, since the successive gcds form a decreasing divisibility chain. Sorting by residue blocks gives quadratic cost for arbitrarily large n. If all L_t are finite, take t along a subsequence with L_t/t tending to ρ>0 and put m=L_t−1, n=a_{t+m}+1. All executed gaps above a_t have common divisor d>1. We have d≤a_{t+1}=o(n). Place the smaller ranks in the first floor(d/2) residue classes modulo d, the larger ranks in the remaining classes, and make each class increasing. This input is ordered for the large gaps and has Ω(n²) inversions by comparing complete d-blocks. Subsequent exchanges remove at most 2a_t inversions each. Thus W(n)≥c n²/a_t, which gives the second lower exponent 1+ρ/(1+ρ), also if ρ=∞.
+
+The first nonzero rounding correction
+
+Write b_i=a_{t+i} and e_i=B b_{i+1}−A b_i. The e_i are bounded integers since |a_j−α R^j|≤1. Let l be the first i≥1 with e_i≠0. Then l=o(t) as t tends to infinity. Indeed if the first l−1 corrections vanish, b_l=R^{l−1} b_1, so ||α R^{t+1}||≤R^{1−l}. Exponentially close approximation is ruled out by Corvaja and Zannier, Lemma 3 in the arXiv version, taking k=K=the rational field, u=R^{t+1}, δ=α and their integer q=1. The height H(u)=A^{t+1}; αu is a rational noninteger and hence cannot be pseudo-Pisot because its trace is not integral. The lemma excludes infinitely many 0<||αu||<H(u)^{−ε} for any ε>0. Here ordinary rational powers are S-units for the places over 2 and 3 and the infinite place. Consequently l is sublinear. This use of the Subspace Theorem does not supply an effective finite cutoff.
+
+A conductor bound without inserting any extra gap
+
+Assume ρ<∞. Choose m=max(L_t,ceil(log_A a_t)), so m=O(t), l<m for large t, and put d=a_t. We claim all integers at least
+
+  C [d R^m + d R^{l+1}(m+d/B^{m−1})]
+
+are nonnegative integer combinations of b_1,…,b_m, for a constant C independent of t. This adapts the carry method of Liu. Instead of an extra unit companion we use a congruence and one existing nonzero carry. In particular no gcd condition is required on the corrections e_i themselves.
+
+Let q_i=A^{i−1}B^{m−i}, so gcd(q_1,…,q_m)=1. The m−1 independent vectors r_i=A E_i−B E_{i+1}, where E_i are standard coordinate vectors, span the real kernel of q and satisfy b·r_i=−e_i. Let E=|e_l|, a positive bounded integer. For any integer target y above the displayed threshold choose a nonnegative real vector x with b·x=y, each coordinate at least a sufficiently large constant, and coordinates l,l+1 at least an additional C_1(m+d/B^{m−1}). The sum of b_i is O(d R^m), so these reservations are feasible by increasing C. Any surplus can be put on the first coordinate.
+
+As gcd(b_i)=1 there is an unrestricted signed integer vector z with b·z=y. Choose an integer Q congruent to q·z modulo E with |Q−q·x|≤E, then adjust the first coordinate of x by at most E/B^{m−1} to obtain x' with q·x'=Q. This changes b·x by O(d/B^{m−1}). There exists an integer z' congruent coordinatewise to z modulo E and satisfying q·z'=Q: add E times an integer vector of q-weight (Q−q·z)/E. Write x'−z' as a real linear combination of the r_i. Round each coefficient to a multiple of E and add this rounded combination to z', producing an integer vector v. Each coordinate changes from x' by at most E(A+B)/2. The b-weight changes from that of x' by at most (E/2) sum |e_i|=O(m). Furthermore b·v≡y modulo E. The remaining discrepancy is therefore an integral multiple of e_l of magnitude O(m+d/B^{m−1}). Add the corresponding signed multiple of r_l to v to eliminate it exactly. The reserves, chosen with C_1 large enough in terms of A and B, keep all entries nonnegative. This proves the conductor bound.
+
+Summing passes
+
+Since d is comparable to R^t, m≥log_A d and B^m≥d^{1−κ}, the conductor divided by d is at most d^{σ+o(1)}. Thus the pass at d has comparison count O(n d^{σ+o(1)}). It does not matter if some of the b_i are at least n. They cannot occur in a positive representation of a distance below n, and they are vacuously ordered. For each of finitely many exceptional t the later gaps have gcd one, hence some finite list has a fixed conductor. For example their residues modulo one generator generate the whole finite group by nonnegative sums, after which adding copies of that generator suffices. The ordinary insertion bound O(n²/d) also applies to every pass. For any fixed ε>0 split at d=n^{1/(1+σ+ε)} and sum the better bound geometrically on either side. This gives W(n)=O_ε(n^{1+(σ+ε)/(1+σ+ε)}). Letting ε decrease to zero proves the upper side of the characterization.
+
+Evidence and open arithmetic problem
+
+The companion script tokuda_blocks.py uses integer arithmetic. For starting indices 0≤t<20000 with a completed block by gap index 20001, the successive records (t,L_t) were (0,2), (2,3), (17,11), (2809,13), (4560,14), and (16972,16). These finite records do not bound ρ. Since any common prime of a sufficiently long block divides its first nonzero e_l, only bounded primes are needed in the remaining obstruction. In fact for these exact gaps the rounding errors a_j−α R^j are in [−4/5,1/5), so −5<e_i<8. The only possible common primes of a block of length proportional to t are therefore 2,3,5,7. To match the lower exponent, it suffices and is necessary to exclude, for each such prime and each ε>0, arbitrarily late runs of more than (κ+ε)t consecutive multiples beginning at t+1.
+
+Sources
+B. Poonen, The worst case in Shellsort and related algorithms, Sections 4 and 11. https://math.mit.edu/~poonen/papers/shell.pdf
+C. G. Plaxton and T. Suel, Lower bounds for Shellsort, Section 5. https://research.engineering.nyu.edu/~suel/papers/shell2.pdf
+Z. Zang, Improved lower bounds on the time complexity of Shellsort, Theorem 3. https://arxiv.org/abs/2607.08997v3
+B. Liu, A new gap sequence for Shellsort, Section 4.3 and Lemma 4.3. https://arxiv.org/pdf/2609.29881
+P. Corvaja and U. Zannier, On the rational approximations to the powers of an algebraic number, Lemma 3. https://arxiv.org/pdf/math/0403522

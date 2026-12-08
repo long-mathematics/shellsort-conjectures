@@ -1,0 +1,3 @@
+Exact starting-index and first coprime block length records: [(0, 2), (2, 3), (17, 11), (2809, 13), (4560, 14), (16972, 16)]
+Longest leading zero-carry run among completed blocks: 5
+Last checked index: 20001

@@ -1,0 +1,230 @@
+Mean comparison bounds for ordinary Shellsort
+Research draft for independent review, 7 December 2026
+
+We charge each successful and terminating key comparison in straight
+insertion, use strictly decreasing positive integer gaps ending at one,
+and fix the table before drawing a uniform permutation of n distinct keys.
+The logarithm is natural unless marked with a subscript. These are proposed
+arguments. No priority claim is made.
+
+Q4. A stronger uniform lower bound with a pass budget
+
+Let A_p(n) be the minimum mean cost among tables of at most p passes.
+For n >= 3 put r = min(p,ceil(log n)). Then, with an absolute constant,
+
+  A_p(n) = Omega(n r n^(1/(r-1/2)))       for r >= 2.
+
+For r=1 the exact mean is n^2/4 + O(n). At p=2 the displayed lower
+exponent is sharp. The companion three-pass result is stronger at p=3.
+For larger fixed p this improves the exponent 1+1/p in the general
+encoding bound of Jiang, Li and Vitanyi, https://arxiv.org/abs/cs/9906008.
+For growing p it does not close the gap to Pang, Theorem 1.1,
+https://arxiv.org/abs/2612.04763. The approach uses the individual
+key routes in Wei, Theorem 7.1, https://arxiv.org/abs/2611.40195,
+after paying for the first pass separately.
+
+Proof. For p>ceil(log n), the decision-tree bound suffices. Otherwise
+a one-pass contender costs Omega(n^2) and satisfies the claim for every
+p>=2 in range. Fix a contender of at least two passes, with first gap h>=2.
+The first pass has expected shifts at least n^2/(4h)-n/4 by summing the
+mean inversion counts over its chains and using Cauchy-Schwarz.
+
+Represent the input by iid uniform [0,1] keys. Tag one fixed original
+site in an h-chain of length M. Write R for its zero-based global rank,
+U for its zero-based position in the chain after the first pass, and t
+for its key value. Then R is uniform on n ranks, U is uniform on M sites,
+and conditionally on t the counts U and R-U are independent binomials
+with parameters (M-1,t) and (n-M,t).
+
+For X_a distributed as Bin(a,t), the integral from zero to one of H(X_a)
+is (1/2)log(a+1)+O(1), uniformly for integer a>=0. For the upper bound
+add independent uniform noise on [-1/2,1/2], whose differential entropy
+is zero. The resulting differential entropy equals H(X_a), and is at
+most half the logarithm of 2 pi e times the variance, which is O(a+1).
+For the lower bound use minus the logarithm of the largest atom.
+Fourier inversion and |1-t+t exp(i theta)|^a <=
+exp(-2a t(1-t) theta^2/pi^2) for |theta|<=pi give a largest atom
+O(1/sqrt(a t(1-t))) for a>=1. The integral of log(t(1-t)) is -2.
+
+Since removing side information cannot reduce entropy,
+
+  H(U|R) >= H(U|R,t)
+         = H(U|t)+H(R-U|t)-H(R|t)
+         >= (1/2)log M-O(1),
+
+using n-M+1 >= n/2. Thus H(R|U) = log n - log M + H(U|R)
+is at least (1/2)log(nh)-O(1), since M <= 2n/h. Knowing U and the
+original site fixes the physical position immediately after pass one.
+
+Pad the remaining route with zeros to length p-1. Its digits are the
+signed changes in chain index at each subsequent pass. Given U they
+determine R. Summed over all tags and digits, absolute changes are at
+most twice the remaining shifts, by charging both endpoints of each
+exchange. For an integer digit of mean absolute value v the entropy
+is at most log(2e(1+v)), by coding its sign and bounding the entropy
+of its magnitude by that of a geometric law of mean v.
+Subadditivity and Jensen over the digits and the n fixed tags give,
+for total expected comparisons C,
+
+  (1/2) log(nh)-O(1) <= (p-1) log(2e(1+2C/(n(p-1)))).
+
+A useful precaution is that simply replacing h by n^2/C here loses a
+factor depending on p inside the logarithm. Keep that factor explicitly.
+Put X=1+C/(np). The first-pass estimate implies h>=n/(5pX).
+The route bound implies (nh)^(1/2) <= exp(O(1)) (8e X)^(p-1).
+Combining gives X^(p-1/2) >= n/(sqrt(5p) exp(O(1)) (8e)^(p-1)).
+Taking roots absorbs p^(1/(2p-1)) into an absolute constant. Finally
+C >= log_2(n!) and p <= ceil(log n) imply X=O(C/(np)), as required.
+
+The missing step for a sharp fixed-budget theorem is a comparably strong
+rank-entropy estimate after several passes. Conditioning successively on
+all earlier digits can remove far more information than conditioning on
+the current physical position. Independence within the new chains would
+also require proof.
+
+Q5. A tradeoff for the leading constant
+
+Let C be the mean number of comparisons, M the mean number of successful
+shifts and F=C-M the mean number of unsuccessful comparisons. For any
+particular table the binary comparison transcripts of its n! inputs are
+distinct and prefix-free. Giving a transcript with f failures and s
+successes weight z^f (1-z)^s, with 0<z<1, gives total weight at most one.
+Jensen and optimization at z=F/C therefore yield
+
+  log_2(n!) <= C H_2(F/C),
+
+where H_2 is binary entropy in bits, with endpoints by continuity.
+Each noninitial insertion has at most one failure, so F <= np.
+
+Consequently for any fixed 0<c<1/2 and at most c log_2 n passes,
+
+  liminf C/(n log_2 n) >= K_c > 1,
+
+where K_c is the unique solution K>=1 of K H_2(c/K)=1.
+Indeed the left side in the defining equation increases strictly with
+K, with derivative -log_2(1-c/K). At K=1 it is below one. Stirling's
+formula and the transcript inequality prove the assertion.
+
+If a family has C=(1+o(1)) n log_2 n, then necessarily
+F=(1/2+o(1))n log_2 n and M=(1/2+o(1))n log_2 n. If the sum S of the
+gaps is o(n log n), then its pass count must be
+p=(1/2+o(1)) log_2 n. Indeed on a single chain, b new record minima
+after the first key require at least 1+...+b successful shifts.
+Cauchy-Schwarz over all S chains and Jensen bound their expected total
+number by sqrt(2SM), so F=np-S-O(sqrt(SM)). In particular the pass-count
+condition applies to every geometric table with successive ratios
+bounded below by a fixed number greater than one.
+
+A strict unrestricted lower coefficient above one is not obtained:
+the entropy bound allows balanced comparisons at about half a pass per
+doubling, and the estimate for records can be loose for many large gaps.
+Nor do these inequalities prove existence of a limiting coefficient.
+
+Q12. Two already sorted chains
+
+The standalone note nonattainment.tex answers the finite-attainment
+part of Wei's Section 7.1 in the negative and supplies a strictly better
+upper bound. The infimum is below 25240/(6574 log 3287), about 0.474129,
+using the block (3287;503,59,7,1). The direct integer check in
+check_block.py directly verifies both blocks. The exact
+infimum remains undetermined.
+
+Q5 continued. A strict coefficient gap for geometrically separated tables
+
+Fix any rho>1. Every family whose successive decreasing gaps have ratio
+at least rho has liminf C/(n log_2 n) >= 1+delta(rho) for some positive
+delta(rho). This also covers pass counts near half a pass per doubling.
+No ratio upper bound is needed. The argument extends to any fixed bound
+on the number of gaps in each dyadic interval.
+
+Proof. Entropies and relative entropies in this proof are in bits.
+Write X_j for the array just before pass j, X_{j+1} just after it.
+Fix one pass of gap g. Given the output, let the reference input law
+on all its preimages put mass proportional to 2^(-I_g(x)), where I_g
+counts inversions in g-chains. This is an independent Mallows law on
+the chain permutations. Its normalizer Z_g is at most 2^n, since a chain
+of length l has inversion enumerator at 1/2 equal to
+product_{k=1}^l (1+1/2+...+2^{1-k}). For the actual input law conditional
+on the output, denote the mean KL divergence to this reference by D_j.
+It follows exactly that
+
+ H(X_j | X_{j+1}) = log_2 Z_g + E I_g(X_j) - D_j.
+
+The conditional entropies telescope because each output is a deterministic
+function of its input and the last output is fixed. Consequently
+
+ log_2(n!) <= np+M - sum_j D_j = C+S+E R - sum_j D_j,
+
+where R counts the new record minima and S sums the gaps. The preceding
+record estimate gives E R <= sqrt(2SM). Here S=O_rho(n), so for
+C<=2 n log_2 n the error S+E R is o(n log n).
+
+We show sum D_j = Omega_rho(n log n) under this cost assumption.
+First p is at least a positive constant times log n. This follows from
+the preceding transcript inequality since F<=np and C<=2 n log_2 n.
+For example, for large n, C>=0.99 n log_2 n, so p<0.05 log_2 n would
+give F/C<0.051 and C H_2(F/C)<0.6 n log_2 n, impossible.
+
+Let W(x) be total absolute rank displacement. A future shift at gap s
+changes it by at most 2s. Hence for gaps g_j in decreasing order,
+
+ sum_j E W(X_j)/g_j <= 2 sum_l E I_{g_l}(X_l) sum_{j<=l} g_l/g_j
+                    <= 2 rho M/(rho-1) = O_rho(n log n).
+
+Also sum_{j>=2} log(g_{j-1}/g_j) <= log n. Therefore there are constants
+A,B depending only on rho such that Omega(log n) passes, with preceding
+gap H and current gap g, satisfy H/g<=A and E W(X_j)<=Bng.
+For any fixed epsilon>0, discard the O_{rho,epsilon}(1) gaps g>epsilon n.
+
+Choose an integer k>2A+16B+4 and take epsilon<1/(10k).
+If H is a multiple of g, consider disjoint windows of 1+H/g consecutive
+sites in each g-chain. There are Omega_A(n) such windows because g<=epsilon n.
+The input is H-ordered, so the two endpoint keys in each window must be
+in increasing order. Under the reference law conditional on all window
+key sets and all unused sites, the internal orders of disjoint contiguous
+windows are independent Mallows permutations. This holds since the number
+of inversions between windows or with fixed outside sites depends only on
+the sets. Each reversed endpoint event has probability bounded below by
+a positive constant depending on k, giving D_j=Omega_k(n) by the argument
+below.
+
+Otherwise, for each valid i with 0<=i and i+kg<n, take a pair of windows
+on different g-chains,
+
+   i,i+g,...,i+kg        and        i+H-kg,...,i+H-g,i+H.
+
+Use only i with i+H-kg>=0. There are at least n-2kg valid i. Call a pair
+exposed if the maximum key in the first window exceeds the minimum key in
+the second. This condition depends only on their sets of keys. If the pair
+is not exposed then x_{i+kg}<x_{i+H-kg}, so the two absolute rank errors
+there sum to at least 2kg-H. Summed over i these errors are at most 2W(x)
+because each position occurs at most once in either role. Consequently
+the expected number of unexposed pairs is at most 2Bn/(2k-A)<n/4.
+At least n/2 pairs in expectation are exposed.
+
+Each pair shares a site with at most 4(k+1)^2 other pairs, as each site
+belongs to at most 2(k+1) pairs. Color the conflict graph greedily.
+One deterministic color has Omega_k(n) exposed pairs in expectation and
+consists of disjoint windows. Condition on each window's unordered key
+set and the entries outside the windows, as well as on the pass output.
+In the Mallows reference, the same independence applies as above. For
+each exposed pair the reference puts probability at least eta_k>0 on
+putting the first maximum at i and the second minimum at i+H. For example
+eta_k = [2^(-k(k+1)/2)/(k+1)!]^2 suffices. These events are independent
+over pairs and all are forbidden by the actual H-order.
+
+For either construction, condition on the window sets and outside keys
+by the chain rule for KL divergence, discarding the nonnegative term
+for those data. Given e exposed pairs the actual law is supported on an
+event of reference probability at most (1-eta_k)^e. Its divergence is at
+least -e log_2(1-eta_k) by conditioning the reference on this event.
+For H divisible by g use e equal to the number of disjoint windows and
+the same eta_k. Taking expectations proves D_j=Omega_k(n).
+Summation proves the strict coefficient gap.
+
+With at most K gaps per dyadic interval both geometric series used above
+are bounded by O(K) after normalization, and only O_{K,epsilon}(1) gaps
+exceed epsilon n. The proof thus also applies in this more general case.
+An unrestricted table may concentrate an increasing number of passes in
+a small range of gap sizes. Then the sum of the future-motion bounds can
+grow faster than n log n, and this proof gives no uniform positive gap.

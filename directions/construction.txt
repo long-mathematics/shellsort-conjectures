@@ -1,0 +1,76 @@
+Q2, Q3 and Q13. Constructing tables for several prescribed input laws
+7 December 2026. Proposed argument, relying on Yu's spectral estimate
+https://arxiv.org/pdf/2612.04444, Theorem 4.1. See also notes/infinite.tex.
+
+For a fixed primitive periodic catalogue (including unrestricted gaps), a
+fixed B >= 0, and up to (1+log n)^B explicitly listed distributions on
+permutations of length n, a deterministic algorithm finds a single table
+with O_B(log n) passes and O_B(n log n) expected comparisons separately
+under every listed law. Runtime is polynomial in n and the total input
+description length when the laws are explicitly given finite supports
+with rational weights. Constants also depend on the catalogue. In
+particular this works simultaneously on any prescribed polylogarithmic
+number of individual permutations. One law may have much larger support.
+
+The same method needs only the expected squared displacement of each
+candidate prefix for each law. A polynomial-time oracle for that quantity
+on the uniform input would thus suffice for the original selection problem.
+The full uniform law has n! atoms, so explicit supports alone do not
+achieve that goal. The result for several laws controls each separately,
+avoiding the factor equal to the number of laws from simply mixing them.
+
+Proof. Use the complete blocks of notes/infinite.tex with 4c<n, followed by
+gap 1. Let k=Theta(log n) count these blocks. For each law let X_j denote
+expected squared displacement divided by n c^2 going into block j, indexing
+from zero and scaling X_k at c_0/8. We condition on choices already made
+and write E for uniform averaging over the next menu. For every law,
+X_0<=1024, X_{j+1}<=64 X_j, and for each fixed integer r>=1
+
+  E X_{j+1}^r <= X_j^r/2 + C_r.
+
+Indeed multiply E X_{j+1} <= K(1+X_j)^(7/8) by (64 X_j)^(r-1)
+and absorb the bounded range into C_r. This uses only the pointwise
+contraction and averaging, so the input law is arbitrary.
+
+Take an integer r>4(B+2), M=max(1,floor(k^(1/4))) and
+lambda=1/(4(64M)^2). For each law form Z_{j+1}=X_{j+1}-E X_{j+1}
+if all X_i through j are <= M, and Z_{j+1}=0 otherwise. The conditional
+average of Z is zero and |Z|<=64M. At stage j use the nonnegative score
+
+  sum_{i<j} X_i^r + 2 X_j^r + product_{i=1}^j (1+lambda Z_i).
+
+Its conditional average increase is at most 2 C_r, since the final
+product has unchanged conditional mean. Select a menu entry minimizing
+the sum of next scores over all laws. This only requires finite rational
+computations on the already selected prefixes and all next entries.
+All products have polynomial bit length. There are O(log n) stages and
+O(n) candidates at any stage. No numerical value for C_r is needed.
+
+The total score at the end is O_B((1+k)^(B+1)). No law can have any X_i
+above M for large k because M^r exceeds this bound. Also if sum_i Z_i>k
+for any law then log(1+z)>=z-z^2 for |z|<=1/2 implies the log of its
+product is at least 3 lambda k/4, of order sqrt(k). This also contradicts
+the score bound for large k. Summing the r=1 drift now gives sum_i X_i=O(k)
+for each law, which pays for all passes by the footrule bound, as in
+notes/infinite.tex. Bounded lengths change only the implied constant.
+
+A weaker oracle is enough for just one law. Suppose a deterministic
+estimate Y of the next normalized squared displacement X satisfies
+X/D-D <= Y <= D X + D for a fixed D>=1. Minimizing Y gives a next X
+at most D^2 times the menu mean plus 2D^2. The sublinear drift keeps
+all these X bounded. Thus polynomial time at this coarse precision
+would suffice. This is a sufficient condition, with no necessity claim.
+
+Existing unconditional deterministic selection. Pang's Theorems 1.2
+and 2.8 (https://arxiv.org/pdf/2612.04763) give a complete-mean oracle
+and support extraction. Applying these to Yu's primitive periodic blocks
+extends the exp(n^(2/3+o(1))) preprocessing guarantee to each fixed such
+catalogue. The support has at most n^O(log n) leaves and polynomial-space
+enumeration, and includes a table of O(n log n) mean by the averaged
+bound. Selecting the smallest approximate mean loses at most two
+comparisons. This consequence uses the cited preprints as inputs.
+
+What remains. No polynomial-time uniform-input oracle at the indicated
+precision is established here. The deterministic selection for an
+individual n may change every smaller gap as n increases. The separate
+infinite construction still permits exceptional lengths.
