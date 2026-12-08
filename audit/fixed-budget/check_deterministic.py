@@ -6,6 +6,7 @@ from fractions import Fraction as Q
 from itertools import combinations
 from math import comb, prod, gcd
 from random import Random
+import sys
 
 rng = Random(4411)
 # Each row specifies a scaled recurrence root and the initial scale.
@@ -56,10 +57,33 @@ def inverse(M):
     return Delta, [[int(a) for a in row] for row in B]
 
 
+paper = "--paper" in sys.argv
+
+
+def determinant(p, D, d, J):
+    # Absolute determinant from the confluent Vandermonde formula, an
+    # independent check of the matrix inverse. Here c_i-c_k = k-i.
+    w = {i: D - d[i] for i in J}
+    top = prod(comb(D - 1, r) for r in range(D))
+    top *= prod((k - i) ** (w[i] * w[k]) for i, k in combinations(J, 2))
+    bottom = prod(comb(D - 1, r) for i in J for r in range(w[i]))
+    quotient, remainder = divmod(top, bottom)
+    assert not remainder and quotient > 0
+    return quotient
+
+
 cases = tests = 0
 for p, (A, N) in enumerate(rows, 3):
     primes = [v for v in range(2, 1 + max(p, N)) if all(v % d for d in range(2, v))]
-    t = prod(primes)
+    if paper:
+        M_product = prod(determinant(p, D, d, J) for j, D, d, J in dimensions(p, A, N))
+        # Take n = (t-1)^N+1. The least multiple of M_product
+        # at least the positive Nth root of n is exactly t.
+        t = M_product * (p + 1) ** N
+        n = (t - 1) ** N + 1
+        assert (t - M_product) ** N < n <= t**N
+    else:
+        t = prod(primes)
     for j, D, d, J in dimensions(p, A, N):
         if p == 7:
             continue  # dimensions up to 250, omit large inversions
@@ -74,6 +98,10 @@ for p, (A, N) in enumerate(rows, 3):
             for r in range(D)
         ]
         Delta, adj = inverse(M)
+        assert Delta == determinant(p, D, d, J)
+        if paper:
+            assert t % Delta == 0 and h[0] < n and (h[-1] - 1) % Delta == 0
+            assert all(n**r <= v**N for v, r in zip(h, d))
         for u in range(D):
             for v in range(D):
                 assert sum(M[u][w] * adj[w][v] for w in range(D)) == Delta * (u == v)
@@ -92,7 +120,7 @@ for p, (A, N) in enumerate(rows, 3):
             + [rng.randrange(m) for _ in range(30)]
         ):
             v = (target - translate) % m
-            r = v * pow(m, -1, Delta) % Delta
+            r = v % Delta if paper else v * pow(m, -1, Delta) % Delta
             u, rem = divmod(v - r * m, Delta)
             assert not rem and abs(u) < t**D
             coeff = [(1 if u >= 0 else -1) * (abs(u) // t**k % t) for k in range(D)]

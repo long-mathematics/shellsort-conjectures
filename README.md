@@ -1,6 +1,6 @@
 # Shellsort conjectures
 
-[Three standalone preprints, source archives and audits](papers/README.md) · [Two sorted chains](papers/two-chains/two-chains.pdf) · [Exceptional gaps](papers/exceptional-gaps/exceptional-gaps.pdf) · [Optimal three-pass mean](papers/three-pass/three-pass.pdf)
+[Standalone preprints, source archives and audits](papers/README.md) · [Two sorted chains](papers/two-chains/two-chains.pdf) · [Exceptional gaps](papers/exceptional-gaps/exceptional-gaps.pdf) · [Optimal three-pass mean](papers/three-pass/three-pass.pdf) · [Fixed-budget worst case](papers/fixed-budget/fixed-budget.pdf)
 
 [Decreasing gaps](reports/decreasing-gaps.pdf) · [Increasing gaps](reports/increasing-gaps.pdf) · [Report guide](reports/README.md) · [Fifteen research questions](QUESTIONS.md) · [Literature](LITERATURE.md) · [Reproduction instructions](REPRODUCE.txt)
 

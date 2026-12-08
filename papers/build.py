@@ -9,7 +9,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = ("two-chains", "exceptional-gaps", "three-pass")
+PAPERS = ("two-chains", "exceptional-gaps", "three-pass", "fixed-budget")
 ENV = {
     **os.environ,
     "SOURCE_DATE_EPOCH": "1796688000",
