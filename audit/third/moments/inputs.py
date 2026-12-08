@@ -60,8 +60,12 @@ if __name__=='__main__':
     if not __debug__:raise RuntimeError('Enable assertions')
     rows=Path(__file__).with_name('scalar.tsv').read_text().splitlines()
     tab={(h,q):c for h,q,c in (map(int,s.split()) for s in rows[1:])}
-    assert sys.argv[1:] in ([],["--reverse"])
-    reverse=len(sys.argv)>1
+    assert sys.argv[1:] in ([],["--reverse"],["--survey"])
     for h in range(19,60):
-        for g in (range(h+1,min(58,(3*h-12)//2)+1) if reverse else range(4,h)):
+        gaps=range(4,h)
+        if sys.argv[1:]==["--reverse"]:
+            gaps=range(h+1,min(58,(3*h-12)//2)+1)
+        elif sys.argv[1:]==["--survey"]:
+            gaps=range(h+1,60)
+        for g in gaps:
             if gcd(h,g)==1:run(h,g)

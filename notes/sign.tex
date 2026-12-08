@@ -40,7 +40,8 @@ For coprime integers $h>g>1$ and $n\ge h$,
 \]
 This proves the proposed sign in the usual decreasing order. The wording
 in \href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}
-only specifies coprimality. We do not have a proof for every $g>h$.
+only specifies coprimality. Sections 8--9 give partial results for $g>h$
+and a positive limiting deficit for every nonunit pair covered here.
 This draft and its computations have had internal checks. Independent
 review is needed.
 
@@ -239,7 +240,7 @@ now give $F(t)\le B$ and hence the theorem.\hfill$\square$
 \newpage
 \hd{6. Certificate and numerical safeguards}
 \noindent
-The \src{audit/third/moments/}{certificate directory} contains the code,
+The \href{https://github.com/long-mathematics/shellsort-conjectures/tree/main/audit/third/moments}{certificate directory} contains the code,
 integer table, transcripts and
 \src{audit/third/moments/implementation.txt}{full arithmetic audit}.
 The notation in \src{audit/third/moments/moment.txt}{the independent
@@ -350,21 +351,78 @@ $B\ge13(g^2-1)/(30g)>g(1-1/h)/2$ for $g\ge6$, and for $g=5,h=4$ as well.
 This proves strictness for all $n\le g$ in these cases.
 
 \sub{A further certificate for $n\ge h$.}
-The proof on pages 2--6 also works when
-$19\le h<g\le58$ and $2g\le3h-12$.
-Use the \src{audit/third/reverse/reverse.txt}{reverse-order linear
-certificate}. If $q=0$ or $q=N$, the loss on the support is affine,
-so take $M_d=c_d=0$ in those directions. All other scalar arguments
-and the Fourier test are unchanged. Run both \texttt{inputs.py} and
-\texttt{fourier} with \texttt{--reverse}. All 2,206,644 prefixes for
-213 coprime pairs pass. The largest upper bound is
-$-8165417549\cdot2^{-38}$ at $(19,20,2)$. The first Fourier weight
-is positive, so the strict prefixes give strictness directly without
-the endpoint argument on page 2.
+For every coprime pair $19\le h<g\le59$ use the
+\src{audit/third/reverse/reverse.txt}{reverse-order linear certificate}.
+Where $q=0$ or $q=N$, the loss on the support is affine, so set
+$M_d=c_d=0$. Otherwise the scalar proof on page 3 applies unchanged.
+The frequency bound in the \src{audit/third/moments/implementation.txt}{arithmetic audit}
+still uses the harmonic number $H_{29}<4$ at $g=59$.
+
+Running \texttt{inputs.py} and \texttt{fourier} with \texttt{--survey} gives the
+\src{audit/third/moments/survey.tsv}{complete table} of 522 coprime
+pairs. For each pair take the largest computed upper bound on a prefix
+over all remainders, endpoints, indices and radii. Exactly 305 pairs
+have a strictly negative maximum, so the argument on page 5 proves the
+comparison for them. These include all 213 pairs with $g\le58$ and
+$2g\le3h-12$ checked separately by \texttt{--reverse}. For the other
+217 pairs the test is inconclusive. A positive upper bound cannot show
+that the original deficit is negative.
 
 \sub{Open range.}
 A counterexample would require $n>g>h$ with $4\le h\le999$,
-outside the extra certificate. The linear term alone is controlled
-for $h\le18$ at every larger gap and also through $g=1000$ for the
-remaining first gaps. A uniform nonlinear comparison is still missing.
+outside the 305 certified pairs. The linear term alone is controlled
+for $h\le18$ at every larger gap and through $g=1000$ for the remaining
+first gaps. A uniform nonlinear comparison is still missing.
+\newpage
+\hd{9. What the certificates imply for fixed gaps}
+\noindent
+\textbf{Corollary.} For fixed coprime $h,g>1$ the deficit
+$D_n=n\psi(h,g)-\E I_3$ has a rational limit, with error $O_{h,g}(1/n)$.
+This limit is strictly positive for all decreasing pairs and for every
+increasing pair covered for all lengths in Section 8.
+
+\sub{Existence.}
+Sections 1--2 of the \src{notes/fixed.tex}{fixed-gap note} apply in
+either order. Indeed the counter identity uses only invertibility of $h$
+modulo $g$. Under the product uniform phase law, each directional count
+is $\Bin(h-1,d/g)$ even when the threshold is zero or $h-1$. Hence the
+right side of the finite Poisson equation is still centered. Its rational
+solution, differentiation by one trial, and the Fourier bound for the
+$g$-cycle use no comparison between $h$ and $g$. The displayed error
+estimate there tends to zero as $O_{h,g}(1/n)$ uniformly in $b$.
+
+\sub{A quantitative consequence of the prefix test.}
+For any certified row let $-\epsilon<0$ be the largest upper bound in
+real units. Section 5 bounds the weighted sum by
+$-\epsilon\sum_s(w_s-w_{s+1})=-\epsilon w_1$.
+The Bernstein and endpoint averages preserve this bound. Reversing
+the factor $n/(mg)$ in Section 4, and using the linear sign, gives
+\[
+ B-F(t)\ge\frac{mg}{n}\epsilon
+    \left(1-4t(1-t)\sin^2(\pi/g)\right)^{m-1}.
+\]
+Thus for every $n\ge h$ we have
+\[
+ D_n\ge mg\epsilon\int_0^{1/4}(1-4t)^{m-1}\,dt
+     = g\epsilon/4 .
+\]
+In particular, $\epsilon=8165417549\cdot2^{-38}$ works simultaneously
+for the 305 increasing pairs. This also establishes the strict sign
+without using the endpoint argument for decreasing gaps.
+
+\sub{Other pairs.}
+Theorems A and C of the \rep{sign-ranges}{bounds note} cover $h\ge1000$,
+$g\ge4$ and all decreasing pairs, respectively. For $h=2<g$ set
+$\eta=B-1/2>0$. Section 5 of the \rep{remainders}{cycle note} gives
+$F(t)\le B$ and $F(0)\le1/2$. The chance of any successful trial is at
+most $nt$, so $F(t)\le1/2+(g-1)nt$. Integrating the positive triangle
+gives $D_n\ge\eta^2/(2(g-1))$ for $n\ge2$.
+
+For $h=3$, take $n\ge3$. For $4\le g\le49$ the \src{audit/third/h3/all3.log}{grid margins}
+exceed $0.01$ after division by $2^{46}$. As in Section 7 of the
+bounds note, $D_n>0.01n\tau$ with $n\tau\to g^2$.
+For $h=3$, $g\ge50$, the \src{audit/third/h3/three.txt}{initial interval}
+gives $D_n\ge0.006ngt_0$ since the remaining contribution is nonnegative.
+Here $t_0\ge\min(1/2,0.019g^2/(m-1))$ for $m>1$, so the lower limit
+is positive.\hfill$\square$
 \end{document}

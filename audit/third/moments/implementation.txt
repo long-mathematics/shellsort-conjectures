@@ -2,8 +2,10 @@ Fixed-point verification of the aggregate Fourier test
 
 1. Inputs and normalization
 
-The scalar certificate supplies c_d for q=min(floor(hd/g),N−floor(hd/g)),
-N=h−1. Complementation permits this reflection because the absolute loss
+Put N=h−1 and q=min(floor(hd/g),N−floor(hd/g)). For q=0 the original
+threshold is either zero or N. The loss is affine on the support, so set
+M_d=c_d=0. For q≥1 the scalar certificate supplies c_d.
+Complementation permits this reflection because the absolute loss
 and the squared dispersion are invariant under p_i -> 1−p_i and q -> N−q.
 Write k=q−1. Taylor's formula in the mean gives the coefficient
     M_d=(N−1)/N · Pr(Bin(N−2,k/(N−2))=k),
@@ -122,7 +124,7 @@ units. Even a sum of two such coefficients for midpoint division is below
 2^63 in integer units. Complex products and squared norms use signed
 128-bit integers. Each operand component is smaller than 2^62, so the
 sum or difference of two products is below 2^125. Index products are
-below 60³. All arrays have room for g≤58 and the constant degrees used.
+below 60³. All arrays have room for g≤59 and the constant degrees used.
 
 To bound row sums use |T_dk|≤1/(2 dist(k,0)), by the sine chord bound.
 Summing over k≠0 gives at most the harmonic number H_29<4. Hence the
@@ -135,7 +137,7 @@ before cancellation thus bounds the sum of the absolute exact coefficients
 at any one endpoint, b and Bernstein index by
     2h · 16(N²+N) ≤ 6,460,736.
 The factor 2 allows for the long tags. Even with 0.002 added for each
-of the at most 57² ordered entries, the bound is below 6,500,000.
+of the at most 58² ordered entries, the bound is below 6,500,000.
 This bounds every partial row accumulation and every prefix, including
 the actual errors and allowances, by less than 2^61 integer units.
 
@@ -145,3 +147,28 @@ of prefixes is the sum of 12h floor(g/2), namely 5,579,256. A separate
 run with undefined-behavior checks and assertions enabled gave largest
 prefix −222586376495 in units of 2^−38 at (h,g,b)=(19,18,6). The limit
 is strictly below zero even after all per-entry error allowances.
+
+5. Increasing gaps and the full survey
+
+The separate --reverse test still requires every prefix to be negative
+for the original 213 pairs. In --survey mode the input generator and
+evaluator iterate over every coprime 19≤h<g≤59. All widths above apply
+because floor(59/2)=29. Each survey.tsv row records the two gaps, the
+number 12h floor(g/2) of tested prefixes, the largest upper bound in
+units of 2^−38, a remainder b attaining that maximum, and the outcome.
+
+For a negative maximum, every prefix passes, giving the nonlinear sign
+for all lengths n≥h. Pair this with the linear proof in ../reverse and
+the short-input estimate in Section 8 of the main report. Otherwise
+the method is inconclusive. The maximum concerns a sufficient bound on
+a Fourier sum and is not a measured cost or a value of the deficit.
+
+The 522 pairs account for 4,708,572 prefixes. The 305 certified pairs
+account for 3,205,464 of them. The largest upper bound among those pairs
+is −8165417549 at (h,g,b)=(19,20,2). Section 9 converts this margin to
+a positive lower bound for the limiting deficit.
+
+The script check_survey.py verifies coverage, the classification by
+sign, the totals and agreement with reverse.log on the original subset.
+A table check alone cannot reproduce a prefix bound. The full runner
+regenerates the inputs and the table before comparing it with survey.tsv.

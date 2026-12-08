@@ -95,11 +95,16 @@ struct Job{
     }
 };
 int main(int argc,char **argv){
-    assert(argc==1 || (argc==2 && string(argv[1])=="--reverse"));
-    bool rev=argc==2;
+    assert(argc==1 || argc==2);
+    const string mode=argc==2 ? argv[1] : "";
+    assert(mode.empty() || mode=="--reverse" || mode=="--survey");
+    const bool survey=mode=="--survey";
     ios::sync_with_stdio(false);cin.tie(nullptr);
     vector<Job> jobs;
-    for(int h=19;h<=59;h++)for(int g=rev?h+1:4;g<=(rev?min(58,(3*h-12)/2):h-1);g++)if(gcd(h,g)==1){
+    for(int h=19;h<=59;h++){
+      const int first=mode.empty()?4:h+1;
+      const int last=mode.empty()?h-1:(survey?59:min(58,(3*h-12)/2));
+      for(int g=first;g<=last;g++)if(gcd(h,g)==1){
         Job &job=jobs.emplace_back();
         cin>>job.h>>job.g;
         assert(cin&&job.h==h&&job.g==g);
@@ -109,11 +114,23 @@ int main(int argc,char **argv){
             cin>>a.a>>a.b>>c.a>>c.b;
         }
         assert(cin);
+      }
     }
     I extra;
     assert(!(cin>>extra)&&cin.eof());
     #pragma omp parallel for schedule(dynamic,1)
     for(int i=int(jobs.size())-1;i>=0;i--)jobs[i].run();
+    // The survey reports every outcome. Both proof modes below still
+    // require strict negativity for every pair in their stated ranges.
+    if(survey){
+        cout<<"h\tg\tprefixes\tmax_upper_units_2^-38\tb_at_max\tstatus\n";
+        for(const auto &j:jobs){
+            assert(j.num==12*j.h*(j.g/2) && j.wb>=0 && j.wb<j.h);
+            cout<<j.h<<'\t'<<j.g<<'\t'<<j.num<<'\t'<<j.worst<<'\t'<<j.wb
+                <<'\t'<<(j.worst<0?"certified":"inconclusive")<<'\n';
+        }
+        return 0;
+    }
     I worst=INT64_MIN,count=0;
     int wh=0,wg=0,wb=0;
     for(auto &j:jobs){
