@@ -9,10 +9,10 @@ These are AI-assisted research drafts. The audit is internal, and the proposed p
 For a uniform permutation, let $I_3$ count the inversions left after sorting first at gap $h$ and then at gap $g$. For coprime gaps define
 
 $$
-\psi(h,g)=\frac12\sum_{d=1}^{g-1}\mathbb E\left|\operatorname{Bin}(h-1,d/g)-\lfloor hd/g\rfloor\right|.
+\psi(h,g)=\frac{1}{2}\sum_{d=1}^{g-1}\mathbb{E}\left\lvert \mathrm{Bin}(h-1,d/g)-\lfloor hd/g\rfloor\right\rvert.
 $$
 
-[Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) ask two questions about the difference $D_n=n\psi(h,g)-\mathbb E I_3$.
+[Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) ask two questions about the difference $D_n=n\psi(h,g)-\mathbb{E} I_3$.
 
 * **Size of the error.** The [original argument](notes/three.tex) gives $|D_n|=O(g^3h^{3/2})$. A common random shift evaluates a sum of marginal expectations. Independent columns then give the variance bound. The [audit](audit/) found no substantive defect.
 * **Sign of the error.** The general inequality $D_n\ge0$ remains unresolved here. The [supplement](reports/three-pass-audit.pdf) proves it in the cases below, subject to independent review.
@@ -20,8 +20,8 @@ $$
 | Sufficient condition | Method |
 |---|---|
 | $h\ge100000$, any positive coprime gaps with $g\ge2$ | [Binomial derivative and endpoint estimates](notes/threshold.tex) |
-| $h\equiv1\pmod g$ and $n\bmod h$ equals 0 or 1 modulo $g$ | [Complete cycles](notes/cycles.tex), including all of the original admissible experimental family |
-| $h\equiv-1\pmod g$ and $h$ divides $n$ | [Uniform deletion](notes/cycles.tex) |
+| $h\equiv1\pmod{g}$ and $n\bmod h$ equals 0 or 1 modulo $g$ | [Complete cycles](notes/cycles.tex), including all of the original admissible experimental family |
+| $h\equiv-1\pmod{g}$ and $h$ divides $n$ | [Uniform deletion](notes/cycles.tex) |
 | $g=2$ or $g=3$ | [Pairing](notes/three.tex) and [an integer certificate](notes/g3.tex) |
 | $(h,g)=(5,4)$ or $(7,4)$ | [A second coefficient certificate](notes/g4.tex) |
 | Every coprime pair with $h\le11$ for sufficiently large $n$ | [A finite equation with an explicit error](notes/fixed.tex) |

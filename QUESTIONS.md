@@ -18,7 +18,7 @@ This is the research agenda as of 7 December 2026 in New York. The first six are
 
 ### 4. What is the optimal mean for each pass budget?
 
-**Partial.** Four passes are the next test for our three-pass methods. Let $r=\min(p,\lceil\log n\rceil)\ge2$. The [route entropy argument](directions/mean.txt) gives a proposed lower bound $\Omega(nr\,n^{1/(r-1/2)})$. For four passes this is $\Omega(n^{9/7})$. A three-pass table remains eligible for a budget of four, giving $O(n^{3/2})$ from the [three-pass draft](notes/three.tex). The [recent pass tradeoff](https://arxiv.org/abs/2612.04763v1) is important for larger budgets. For four passes the remaining counters share an intermediate state, so an independence assumption at that step would need proof.
+**Partial.** Four passes are the next test for our three-pass methods. Let $r=\min(p,\lceil\log n\rceil)\ge2$. The [route entropy argument](directions/mean.txt) gives a proposed lower bound $\Omega(nr\cdot n^{1/(r-1/2)})$. For four passes this is $\Omega(n^{9/7})$. A three-pass table remains eligible for a budget of four, giving $O(n^{3/2})$ from the [three-pass draft](notes/three.tex). The [recent pass tradeoff](https://arxiv.org/abs/2612.04763v1) is important for larger budgets. For four passes the remaining counters share an intermediate state, so an independence assumption at that step would need proof.
 
 ### 5. Does the optimal mean divided by n log₂ n converge, and can it approach 1?
 
@@ -26,13 +26,13 @@ This is the research agenda as of 7 December 2026 in New York. The first six are
 
 ### 6. Is the second Janson–Knuth sign conjecture true?
 
-**Partial.** For coprime $h,g$, is $D_n=n\psi(h,g)-\mathbb E I_3\ge0$? The [supplement](reports/three-pass-audit.pdf) gives a coverage table, a counterexample to one stronger pointwise claim, and new uniform, congruence and small-gap results. The threshold $h\ge100000$ requires no decreasing-order restriction. In the decreasing model all $g=2,3$ and the pairs $(5,4),(7,4)$ are covered at every admissible length. The all-length results still miss, for instance, $(6,5)$ with $n\bmod 6=2$. See [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105).
+**Partial.** For coprime $h,g$, is $D_n=n\psi(h,g)-\mathbb{E} I_3\ge0$? The [supplement](reports/three-pass-audit.pdf) gives a coverage table, a counterexample to one stronger pointwise claim, and new uniform, congruence and small-gap results. The threshold $h\ge100000$ requires no decreasing-order restriction. In the decreasing model all $g=2,3$ and the pairs $(5,4),(7,4)$ are covered at every admissible length. The all-length results still miss, for instance, $(6,5)$ with $n\bmod 6=2$. See [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105).
 
 ## Other questions
 
 ### 7. What happens at the worst-case pass transition?
 
-**Partial.** Put $p\sim c(\log n/\log\log n)^2$. The [transition argument](directions/worst.txt) proposes an upper exponent $\min(3+1/\sqrt c,2+\sqrt{2/c})+o(1)$ on $\log n$ in the cost per key. The lower exponent from the [earlier draft](notes/worst.tex) is $\max(2,1/\sqrt c)$ up to a vanishing error. [Zhao and Ni](https://arxiv.org/abs/2608.10696v2) study a restricted class of grids.
+**Partial.** Put $p\sim c(\log n/\log\log n)^2$. The [transition argument](directions/worst.txt) proposes an upper exponent $\min(3+1/\sqrt{c},2+\sqrt{2/c})+o(1)$ on $\log n$ in the cost per key. The lower exponent from the [earlier draft](notes/worst.tex) is $\max(2,1/\sqrt{c})$ up to a vanishing error. [Zhao and Ni](https://arxiv.org/abs/2608.10696v2) study a restricted class of grids.
 
 ### 8. What are the actual rates for unmodified Tokuda gaps?
 
