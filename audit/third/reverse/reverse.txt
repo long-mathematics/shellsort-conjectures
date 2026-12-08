@@ -1,0 +1,35 @@
+Reverse gap order, finite and unbounded linear certificates
+8 December 2026
+
+The linear-term theorem in unequal.tex also holds for every coprime 4≤h<g≤1000, n≥h, every tag value t. Run
+ g++ -O3 -march=native -std=c++17 -fopenmp reverse.cpp -o reverse
+ OMP_NUM_THREADS=12 ./reverse 4 999
+The complete output is reverse-all.log. All 302,028 pairs and 38,017,767,435 combinations of remainder and centered interval passed.
+
+The proof of the identity, the reduction to the four endpoint inequalities, and the recurrence in unequal.tex are independent of gap order. The only new endpoint slopes are q=0 and q=h−1, with exact values 1 and −1. The outward mode recurrence for the smaller direction also handles q=0 because all mass is in the upper tail. The physical spacing argument only uses that h has a modular inverse. The Fourier certificate in Section 8 of sign.tex uses zero quadratic coefficients for the affine endpoint losses. This certificate alone does not resolve the reverse-order sign conjecture.
+
+An infinite certificate for 2≤h≤18, with no upper bound on g
+
+The linear term is nonpositive for every coprime 2≤h≤18 and g>h, for all n≥h and every t. This covers all binomial endpoint thresholds, without any nonlinear claim when h≥3. For h=2 the loss is affine on the support for each direction, so the linear part is the entire comparison. There is also a direct proof for h=2 in remainders.tex.
+
+Reproduce with python3 infinite.py 2 18. The Python standard library checker uses integer arithmetic throughout. Its output in verified.log records 66,322,105 mixed Newton coefficients and 758,877 separate finite endpoint checks. The four signs under review are the ones in equation (2) of unequal.tex. For each centered interval, values(h,g) returns X once, then 4X−D, X−Y, 4(X−Y)−D−W for each prefix length b=1,...,h−1, in that note’s notation. All values are scaled by g^(h−1), by computing the slopes with the common denominator g^(h−2) and removing the uniform mean. The prefix and discrete Laplacian identities are exactly those of unequal.tex. In particular the endpoints q=0 and q=h−1 are included by an empty or full lower tail, and any midpoint slope is zero.
+
+Polynomial structure. Fix h and a residue s modulo 2h, 0≤s<2h, gcd(h,s)=1. Write
+ g=g0+2hz,     g0=8h+s,     z=0,1,...
+The finitely many g>h in this class below g0 are checked directly. Between the boundaries ceil(jg/h), the integer slope numerator
+ g^(h−2) − 2 Σ_{k<floor(hd/g)} binom(h−2,k)d^k(g−d)^(h−2−k)
+is a polynomial of total degree at most h−2 in d,g. Treat zero as a separate singleton piece. Its stored suffix is zero by antisymmetry. The suffix R(x) for x≥1 is piecewise polynomial of degree at most h−1 in x,g, since the summation bounds at the fixed congruence are affine and summation of powers raises degree by at most one. The centered integer vector F(x)=gR(x)−Σ_j R(j) has degree at most h on each piece. A sum of F over an interval then has degree at most h+1 in its endpoints and g while the endpoints stay in their respective pieces. Values at zero can be treated separately. The same bounds hold for the periodic extension by cutting at multiples of g.
+
+Shifted endpoints. For each ordered column pair write m=k−i, |m|<h. A representative of m h^{-1} modulo g has the form (L g + m)/h with a fixed integer L, since g modulo h is fixed. Thus all endpoints for the centered sums of translates of F and their discrete Laplacians are of the form
+ (L g + m)/h ± r + e,     e∈{−1,0,1}.
+It suffices to keep their pieces fixed. In particular an inclusive sum can be cut into a first partial piece through the end of that piece, complete pieces, and a last partial piece from its beginning. For the Laplacian use the four endpoint values from unequal.tex. The only possible transitions are close to a multiple of g/h, since |m/h|<1.
+
+Radius partition. Write w_l=floor(lg/h), for 0≤l≤floor(h/2), and restrict to 0≤r<floor(g/2). Isolate the five integer radii w_l−2,...,w_l+2, intersecting the allowed range. For each isolated offset, the differences of the shifted endpoints from the relevant grid boundaries jg/h are constant as z varies, since the fractional part of lg/h is fixed and the grid spacing exceeds eight. On all remaining segments each radius is strictly more than two away from the grid, so no shifted endpoint can change its polynomial piece there. Consecutive grid points are far enough apart that the isolated blocks do not overlap. When h is odd, there is an additional last segment running to floor(g/2)−1.
+
+To cover these segments for all z≥0, take each base radius r0 at g0 once, as in basis(h,g0). For an isolated offset around w_l use r=r0+2lz. For a remaining segment following w_l its left endpoint moves by 2lz and the right endpoint by (2l+d)z, with d=2 for a complete segment and d=1 for the last segment when h is odd. Cover it by
+ r=r0+2lz+d u,        z=u+v,        u,v nonnegative integers,
+with r0 ranging over that segment at g0. This covers every integer radius: the shifted intervals for successive u overlap or touch, since the base segment contains at least d integer points, a fact the code checks. Isolated offsets use the same rule with d=0. The map is affine in u,v and stays in the same polynomial piece.
+
+Newton test. Each returned entry on each such family is therefore a polynomial P(u,v) of total degree at most K=h+1. The identity
+ P(u,v)=Σ_{i+j≤K} (Δ_u^i Δ_v^j P)(0,0) binom(u,i) binom(v,j)
+uses ordinary forward differences in the two arguments. It follows by applying the univariate Newton expansion twice. Every basis product is nonnegative for nonnegative integer u,v. The program evaluates the triangular grid u+v≤K, takes all forward differences first along v and then along u, and verifies that all displayed coefficients are nonnegative. Together with the finite prefix this proves all required signs for unbounded g.

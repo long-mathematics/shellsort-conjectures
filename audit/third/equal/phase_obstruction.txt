@@ -1,0 +1,35 @@
+Two failures of conditioning in the unequal-column comparison
+
+For a paired direction let p=d/g, q=floor(hp), N=h−1 and
+B(p)=E|Bin(N,p)−q|. Conditioning on a phase can mean two different things.
+The all-phase tangent comparison does not follow by proving the same
+comparison separately at each phase in either interpretation.
+
+1. Fix the phase of the tagged key before choosing the paired direction.
+Take (h,g,n,d,t)=(5,4,11,1,1/10) and condition on tag phase 3, probability
+2/11. Only columns 2 and 3 can produce this event, with relative weights
+1 and 9. The two arcs are the singleton phases 0 and 3. Average equally
+over them. The mean count is μ=91/100, and the expected loss is
+35439017/50000000. This exceeds the same-mean binomial loss
+E|Bin(4,μ/4)−1|=7964621361/12800000000 by 1107766991/12800000000.
+
+Since equalizing Bernoulli parameters increases convex expectations, this
+conditional paired law cannot be a sum of four independent Bernoulli
+variables. It also exceeds the proposed tangent B(p)+(μ−Np)B'(p)/N=99/160.
+For the genuine mixture over all phases the loss is below the tangent by
+3626871/22000000. The obstruction is created by conditioning.
+
+2. Fix the start of the translated arc after choosing the orientation.
+Take (h,g,n,d,t)=(7,5,15,1,1/100) and condition on arc start 1. The marked
+key may be at either endpoint. The loss exceeds its tangent at that
+conditional mean by 12995041707397/10149250000000000. Each fixed-arc law
+is a mixture of single deletions of one fixed Bernoulli parameter list,
+hence it is Poisson-binomial. The condition on the omitted parameter can
+still fail. Here μ=520172/1014925 and hp−μ>μ, so the proposed omitted
+parameter cannot lie among the remaining parameters or between their
+extremes. The tangent comparison again holds after mixing over all arcs.
+
+Run python3 phase_obstruction.py to verify both witnesses exactly. It uses
+raw physical residues and the actual site probabilities M_i/n. The two
+examples do not disprove the sign conjecture or a global comparison that
+retains cancellations between phases.

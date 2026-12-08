@@ -1,0 +1,8 @@
+Fixed marked phase, h=5 g=4 n=11 d=1 t=1/10 j=3
+mass, mean, loss, tangent, same-mean binomial: 2/11 91/100 35439017/50000000 99/160 7964621361/12800000000
+conditional excess over same-mean binomial: 1107766991/12800000000
+unconditional excess over tangent: -3626871/22000000
+Fixed arc start, h=7 g=5 n=15 d=1 t=1/100 j=1
+mass, mean, loss, tangent: 40597/300000 520172/1014925 4959290782507397/10149250000000000 1545717419/3171640625
+conditional excess over tangent: 12995041707397/10149250000000000
+unconditional excess over tangent: -107738969401766059501/375000000000000000000

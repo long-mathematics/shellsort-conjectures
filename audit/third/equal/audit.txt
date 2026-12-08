@@ -1,0 +1,172 @@
+Audit of the equal-column comparison
+8 December 2026
+
+Reviewed the committed notes/equal.tex and audit/second/sign/bias.txt,
+interlace.txt and nonlinear.txt at 01eabde54b513b080fc860931ed379637eb18282.
+No substantive flaw found. The finite proof of the aggregate linear sign
+through h=1000 and the unrestricted spectral and nonlinear lemmas yield
+the stated conclusion at multiples of h. This audit does not extend that
+argument to the full unequal-column law.
+
+1. Tagged counts and the paired law
+
+Conditional on the marked column and t, all smaller-key counts are
+independent. This conditional qualification matters since the count in
+the marked column has one fewer trial. The telescoping initial count has
+exactly the crossing correction 1{J>J'}. A key starting in the marked
+column at rank equal to the number of smaller keys there enters physical
+residue J. Each smaller-key step changes the arc count only on departure
+from J or J'. Because the tag ends outside the arc, there is no missing
+diagonal term. The two sorted chains show that the discrepancy counts
+inverted partners. Across directions each inversion contributes at both
+ends, and reversal with complementation is a conditional bijection under
+t -> 1−t. This accounts for the factor n rather than n/2 on the half interval.
+
+The complement of the longer direction uses the short arc whose right
+endpoint is the marked phase. Its threshold is q since hp is nonintegral.
+For 2d=g the fair pairing gives the same loss and mean N/2. For other pairs
+the original two summands are twice the paired loss. In the marked
+polynomial the total weight is one because both endpoint probabilities
+sum to one over translated arcs for each fixed column. Substitution at
+1/(1−s) gives the generating function, interpreted at s=1 by continuity.
+
+2. Common interlacing and its scope
+
+Before smoothing, the relative phases 1,...,d−1 have value c, the
+unperturbed endpoint has a value between 0 and c, and the other endpoint
+can be arbitrary. Strict superlevel sets are cyclic intervals for both
+signs of c. This includes d=1, d=g−1 and g=2. At any threshold a further
+adjacent average contains the intersection of the old interval and its
+unit shift, and is contained in their union. Only the endpoints are free.
+This remains true for a singleton, its complement, the empty set and the
+whole cycle. Thus the property survives all m−1 steps.
+
+For one translated interval the number of columns is a difference of
+floors. It varies by at most one with the translation. A crossing of
+successive sorted ranks would give a threshold with counts differing by
+at least two, so the multisets have common interlacing. Adding a small
+positive multiple of the rank gives strict separation across ranks without
+requiring distinct phases. Taking a coefficient limit justifies the ties.
+The same proof works with the opposite endpoint. The unmarked polynomial
+is monic of degree h and has root sum hp by averaging each P over shifts.
+
+The extension in interlace.txt concerns uniform column marks. Its union
+case adds the multiplicity of raw residue ha among the b long columns,
+and its intersection case removes the multiplicity of h(a+l). The initial
+and final segment indicators in the union case cannot attain both 0 and 2
+in their sum. The two initial segment indicators in the intersection case
+are nested. For a shifted interval adding h to the b long physical sites
+replaces [0,h) by [b,b+h). These checks also cover b=0. Deleting an identical
+parameter from every eligible list preserves the difference of counts above
+every threshold, proving the single-orientation result conditional on marked
+length and smaller-key count. This does not give a fixed-phase result for
+the paired directions with true site weights.
+
+3. Residues, compression and bracketing
+
+The leading coefficient in the auxiliary variable Z is the average of
+products of ε+L_v, strictly positive even with zero L_v. No root can cross
+the real axis since the first argument remains in the upper half-plane
+when Z is real. At c=0 homogeneity gives the roots −X/(ε+a_i), with a_i
+real and nonnegative by the preceding interlacing and support argument.
+All stay strictly below the real axis. A root in the lower half-plane
+contributes a nonpositive imaginary part to the log derivative evaluated
+at zero. The sign of −H_z is therefore correct, and averaging the two
+endpoint derivatives multiplies by the positive normalizer g/h. A real
+pole of order above one would induce both signs along different upper
+half-plane rays, whereas a simple pole must have nonnegative residue.
+The asymptotic 1/X fixes the total weight. Multiple roots and canceled poles
+are covered by splitting the nonnegative residues, including zero weights.
+
+A fixed complete g-cycle exists because h>g. Its product C is independent
+of the translation, so it factors out before averaging. The other factor
+cannot place an extreme outside C's range. A simple extreme is contributed
+by exactly one phase and cannot also come from the other factor. Marking
+outside the cycle leaves C intact. Marking in the cycle gives the factor
+g/(2h) times the sum of the two endpoint probabilities at that phase.
+They are disjoint, including at d=g/2. Hence each simple extreme has weight
+strictly below 1/2.
+
+The compression formula follows by taking the cofactor in an orthonormal
+basis with first vector u. The product with the resolvent is a polynomial
+identity by continuity at the roots. Every compressed eigenvalue lies in
+[0,1], so the generating function gives independent Bernoulli parameters
+in law. The trace difference gives f. For an extreme of weight λ<1/2 the
+projected coordinate has squared norm 1−λ, and its Rayleigh quotient
+exceeds f by (1−2λ)(M−μ) for a maximum. For a minimum the sign reverses.
+Repeated extremes retain a vector perpendicular to u. This verifies both
+bounds even with zero weights, coincident roots or a constant polynomial
+root list.
+
+4. The nonlinear tangent
+
+After restoring an independent column the full mean is at least q for any
+fixed arc by the shared-shift coupling. This coupling is used only to sum
+marginals. The two possible arcs relative to the original tag are disjoint,
+so the restored mark contributes at most 1/2 on average, proving f≤α+1/2.
+Together with bracketing this justifies moving two extreme probabilities
+toward each other until one equals f. The other changes to their old sum
+minus f, still between the extremes. Each change increases a convex
+expectation weakly. The remaining average is x=(hp−2f)/(h−2) in [0,1].
+
+The single-coordinate derivative gives b(x)+(f−x)b'(x)/N. Taylor expansion
+at p cancels the constant and first derivative, leaving the second derivative
+with the sign of the claimed weighted integral. The constant in front of W
+is positive. The cases f=p, p=1/2 and h=3 are exhausted before the divisions.
+For x>p we have y=hp/(h−2)≤h/[2(h−1)]<1. The negative log derivative at y
+has numerator 1+α−y>0. The upper bound 2(2−y)/(h(1−y)) is largest at the
+stated upper endpoint, where comparison with 6/(h−1) reduces to h≥4.
+The exponential-tilt mean comparison has the correct direction. The sinh
+coefficient of z^(2j+1), multiplied by (2j+1)!, is 4j(j−1)/3 for j≥1,
+establishing the coth bound.
+
+For x<p and q=1 the weight increases even if x=0. Otherwise hp>2 ensures
+x>0. With c,u,r as defined, f=c+Nu and J≤Nc+u−1/2. Combining J≥1 with
+Nu≤1−c gives 3r/2≤1−c+cr². Since r<1 this gives r≤2/3. The independent
+constraint on p yields c(3−2c)(1+r)≤1. The derivative of the log ratio
+has the sign of a positive constant times (1−c)²−v² divided by c²−v²
+minus another nonnegative constant. This is increasing, so no interior
+maximum is missed. The atanh upper bound gives coefficient 1/3 at r³
+and 1/5 at every odd power from r⁵ onward, dominating the true series.
+
+The substitution Jr²≤(1−c)r+cr³−r²/2 follows by multiplying the bound
+on J by r² and using Nu≤1−c. For c≥1/3 the first domain restriction gives
+r≤2/7, and (3/4)(1−4/49)>4/9. For the remaining rectangle the stated
+interval checker is conservative. In particular its upper product is
+nonnegative because (1−c)r+cr³−r²/2≥0 there. I reran beta_cert.py and
+obtained 65 exclusions and 71 certified boxes. A separate short algebraic
+proof of this step in algebra.txt removes the computation if desired.
+Finally the reflected-weight comparison bounds the mean deficit by
+(1/2)tanh(1/N)≤1/(2N). This proves the tangent in each orientation pair.
+
+5. Linear sign and endpoint
+
+Summing both orientations gives exactly the directional slopes, including
+zero at an even midpoint. The reflection V(1−z)=V(z) absorbs the additional
+Bernoulli in the ordered-pair sum. The difference walk preserves decreasing
+radial profiles, with the two negative reflected contributions coinciding
+only for g=2. Peeling off levels then reduces to the centered intervals.
+The numerical proof uses a signed enclosure, not an assumption of a
+particular rounding direction for the normalized slope. I verified the
+binomial, circular-sum and interval arithmetic in the preceding review and
+reran the full certificate with undefined-behavior checks. The committed
+linear.cpp differs from that tested source only in a command-line comment.
+The 303,192-pair and 50,616,249-interval counts match direct summation.
+For arbitrary b the separate derivation in bias.txt checks out. See also
+unequal-audit.txt for the new wider linear certificate.
+
+The binomial central atom is at most 1/2 because at its maximum the two
+neighboring probabilities together are at least as large. Thus each
+absolute-loss summand is at least 1/2. The mean of the initial physical
+residues is strictly less than (g−1)/2 by the nonempty incomplete block.
+The endpoint triangle lies inside the half-interval because n≥3 and the
+gap δ is at most A. The factor n/(n−1) is retained in the stronger bound.
+
+6. Limitations and reproduction
+
+The fixed-phase route to the unequal-column case fails under both natural
+interpretations. See phase_obstruction.txt and run phase_obstruction.py.
+These examples retain the uniform-site weights and use the original raw
+residues. They do not refute a proof that exploits averaging over phases.
+The separate equal-length and linear arguments should not be read as
+an unconditional proof for all unequal lengths.

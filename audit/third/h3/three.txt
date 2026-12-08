@@ -1,0 +1,167 @@
+First gap three and every larger coprime second gap
+8 December 2026. Proposed proof for independent review.
+
+Theorem. For h=3, g>3, gcd(3,g)=1, and any n≥1, the Janson–Knuth deficit
+D_n=nψ(3,g)−E I_3 is strictly positive. The case g≥50 is analytic. The
+31 remaining gaps use a finite integer calculation covering all lengths.
+
+1. Definitions
+
+Use the directed counter identity in Section 1 of ranges.tex. Put n=3m+b,
+M_i=m+[i<b], i=0,1,2, and u=3^{-1} mod g. For a tag in column i of value t,
+the relative phases of the two other columns j are
+    U_j=(j−i)u+Y_j−S_i mod g,
+where Y_j has law Bin(M_j,t), S_i has law Bin(M_i−1,t), and all counts are
+independent. Put p_d=d/g, q_d=floor(3p_d), I_d={1,...,d}, Q_d=Σ_j [U_j∈I_d].
+Use the actual tag weights M_i/n. Write F(t)=Σ_d E|Q_d−q_d| and
+B=Σ_d E|Bin(2,p_d)−q_d|, with 1≤d<g. Thus D_n=n∫₀^{1/2}(B−F(t))dt.
+
+Put l=floor(g/3). Splitting at d=l and d=g−l gives
+    B/g = (g−1)(32g²+35g−4)/(81g³)    if g=3l+1,
+          (g+1)(32g²−35g−4)/(81g³)    if g=3l+2.
+Indeed the two outside contributions together give 2l(l+1)/g before
+division by g, and the middle summands are 1−2p_d+2p_d². For g≥50,
+B/g>.39. For n≤2 neither pass acts and E I_3=n(n−1)/4<nB/2, since the
+two edge terms and the nonempty middle already give B>1/2.
+Henceforth take m≥1 and set k=m−1, σ=kt(1−t)/g², s=.019.
+
+2. Initial interval for g≥50
+
+Let t₀ be the largest t in [0,1/2] with σ≤s. We bound the mean of F/g on
+[0,t₀] by .384. Represent a phase by its distance in {1,...,g}, with residue
+0 represented by g. If the two such distances in increasing order are x₁,x₂,
+the cost is
+    |x₁−c₁|+|x₂−c₂|,      c₁=ceil(g/3),  c₂=ceil(2g/3).
+Indeed Q_d and q_d are the cumulative counts at d of the two pairs of sites.
+For two ordered lists, summing absolute differences of their cumulative
+counts gives the sum of paired distances, by summing each unit layer.
+Any other matching gives an upper bound.
+
+For a fixed tag i match column j to the representative of u((j−i) mod 3).
+These two representatives are c₁,c₂ by checking g mod 3. The displacement
+from this matched value before reduction modulo g is
+    R=Y_j−S_i−[j<i]=Z+W,
+where Z is the difference of two independent Bin(k,t) variables and W is
+the residual from the extra trials and the indicated shift. Always |W|≤2
+and E|W|≤1. For different column lengths this follows directly from the
+order of the two runs. If both columns are short the extra is a Bernoulli
+minus [j<i]. If both are long it is Bin(2,t)−Ber(t) minus [j<i], with
+independent summands. The unshifted absolute mean is t+2t(1−t)²≤1 and
+the shifted mean is obtained by replacing t by 1−t.
+
+For the lower target c₁=l+1 the reduced distance exceeds |R| only possibly
+when R≤−l−1, and then by at most g−2(l+1)≤g/3. For the upper target
+c₂=g−l the analogous event is R≥l+1, with the same upper bound on excess.
+Indeed each target is at distance at most g−l−1 from either physical end.
+Thus the excess event is contained in one specified tail Z≥l−1 or Z≤1−l.
+By symmetry and E Z²=2kt(1−t), each tail probability is at most
+σg²/(l−1)²≤σ/.3² because l−1≥.3g for g≥50.
+The quantile Cauchy–Schwarz bound of Section 3 of ranges.tex gives
+E|Z|≤2√(kt(1−t)/3). Consequently
+    F(t)/g ≤ 4√(σ/3)+2/g+2σ/(3·.3²).
+Writing x=t/t₀ gives σ≤s x(2−x), since (1−xt₀)/(1−t₀)≤2−x.
+The integrals of √(x(2−x)) and x(2−x) on [0,1] are π/4 and 2/3. Thus
+the mean is at most π√(s/3)+.04+4s/(9·.3²)<.384 as claimed.
+
+3. Fourier expansion for g≥50 and σ≥s
+
+Fix the tag column i and write j,j' for the other two. All estimates below
+hold before averaging over i. Take 0≤t≤1/2. Put θ=π/g. For frequency a
+in Z/g use characters exp(2iθaz) (here i in the exponential denotes the
+imaginary unit). For a≠0 the coefficient of [z∈I_d] is
+    T_d(a)=exp(−i(aθ)(d+1)) sin(daθ)/(g sin(aθ)).
+Let C={l+1,...,g−l−1}. Put s_d=1 for d≤l, s_d=2p_d−1 for d∈C,
+s_d=−1 for d≥g−l, and define
+    V_a = (1/g) Σ_d s_d T_d(a),
+    W_ab = (2/g) Σ_{d∈C} T_d(a)T_d(b).
+For the normalized excess (cost minus B)/g the exact expansion is the
+expectation of
+    Σ_{a≠0} V_a [exp(2iθaU_j)+exp(2iθaU_j')]
+      + Σ_{a,b≠0} W_ab exp(2iθ(aU_j+bU_j')).
+For d∈C this follows by expanding |X+Y−1|=1−X−Y+2XY in centered
+indicators X−p_d,Y−p_d. Outside C the loss is affine.
+
+Put φ_a=1−t+t exp(2iθa), ρ_a=|φ_a|^k and ρ=ρ₁>0. The modulus after
+expectation is at most ρ_a² for a single relative phase and ρ_aρ_bρ_{a+b}
+for two, from the k common trials in each of the three independent columns.
+Frequencies with a+b=0 involve only the two unmarked columns. Separate
+the first pair terms a=±1 in the single sum and (a,b)=(1,−1),(−1,1)
+in the double sum.
+
+By s_{g−d}=−s_d,
+    V_a = exp(−iaθ) Σ_{1≤d<g/2} s_d sin(2daθ) / (g² sin(aθ)).
+In particular V_1=exp(−iθ)v with v>.063. To see this, the first l sine
+terms sum to (cos θ−cos((2l+1)θ))/(2 sin θ), at least
+(.998+.48)g/(2π) since (2l+1)/g≥.66. The absolute contribution from
+the negative terms is at most g/36+1/3 by integrating the decreasing
+positive part of 1−2x/g over [g/3,g/2] and adding the first height.
+Also W_{1,−1}>.049, since sin²(dθ)≥3/4 on C and |C|≥(g−1)/3.
+
+The argument of φ₁ lies in [0,θ]. In a single first-harmonic term the
+phase from V_1 and the extra trials is −θ+(M_j−M_i+1)arg φ₁ in [−θ,θ].
+In the opposite-frequency term it is (M_j−M_j')arg φ₁, also in that
+interval. Each nonzero initial column difference Δ∈{±1,±2} has
+Δu/g within 2/(3g) of ±1/3 modulo one because 3u=1 modulo g.
+All the resulting cosines are at most cos(2π/3−7π/(3g))<−.36.
+The extra trial moduli contribute a factor at least cos⁴ θ>.99 since
+there are at most four extra trials. Hence the first pair terms sum to
+at most
+    −.36·.99·(4·.063+2·.049)ρ² < −.124ρ².
+
+4. Remainder estimates
+
+For r=dist(a,0)≥1 put D_r=1/(g sin(rθ)) and H_r=ρ_a/ρ. Thus
+    |V_a|≤D_r/2,      |W_ab|≤.68 D_r D_{dist(b,0)}
+because |C|/g≤.34. For nonzero frequencies
+    H_r ≤ exp(−2s g²(sin²(rθ)−sin² θ)),   ρ≤.69.
+This follows by taking the ratio of the squared moduli 1−4t(1−t)sin²(rθ)
+and using 1−x≤exp(−x). The following upper bounds suffice.
+    r            1       2        3        4
+    D_r        .32     .16      .108     .081
+    H_r         1      .328     .053     .0042
+For r≥5 use D_r≤.1 and Σ_{r≥5} H_r<.0008, summing one copy of each
+distance. Indeed g sin(rπ/g) increases with g for fixed r, so evaluate at
+g=50 for r≤5. The distances 5 through 7 each have H_r≤.00018 by
+monotonicity. For r≥8 use g sin(rθ)≥2r. The first bound for H_8 is
+.00009 and the ratio of successive bounds is at most .08.
+
+After division by ρ² the remaining pair terms have total modulus at most
+    (2D₂+1.36D₂²)H₂²
+      +(2D₃+1.36D₃²)(H₃²+H₄²+.0008²) < .039.
+The two orientations of a frequency are counted even at a possible
+midpoint, where this overcounts. In this and the next display D_r and H_r
+may be replaced by their tabulated upper bounds.
+
+For the remaining triples put Z=2(D₃H₃+D₄H₄+.0008/10) and
+T=2(D₁+D₂H₂)+Z. Thus Z bounds the sum of D_rH_r over signed frequencies
+of distance at least 3, and T bounds the full sum. When either a or b has
+distance at least 3, use H_{dist(a+b,0)}≤1. Among a,b=±1,±2 omit
+a+b=0, already included in the pair terms. Equal absolute values have
+the same sign, and unequal ones give sums of absolute value 1 or 3.
+The normalized contribution of all triples is therefore at most
+    .68·.69 [2D₁² H₂ + 4D₁D₂ H₂(1+H₃) + 2D₂² H₂² H₄ + 2ZT] < .074.
+The factor .69 is the extra ρ in ρ_aρ_bρ_{a+b}/ρ². This completes the
+comparison because .039+.074<.124. On the initial interval the average
+deficit is strictly positive, and on the rest it is pointwise positive.
+The optional standard-library script constants.py checks the numerical
+bounds by rational Taylor estimates.
+
+5. Finite gaps
+
+For 4≤g≤49 with 3 not dividing g, apply Sections 5–7 of ranges.tex at h=3.
+Those arguments use coprimality and g≥4, with no use of h>g. In particular
+q_d∈{0,1,2}, opposite thresholds are complementary in N=2, the Fourier
+estimates and reciprocal-length variation still use k≥ceil(2g²/3),
+and the complementary cost 2−|Q−q_d| remains nonnegative. The column
+array has three entries and the residue array has room for 50 entries.
+The quadrature bound A=2(g−1)≤96 is below the one used there. The grid
+uses the smaller reciprocal interpolation allowance (g−1)/500 in both
+the grid radius and the acceptance test. The maximum k is 2,401,250 and
+the largest rule has 192 nodes. All integer-width estimates still apply.
+
+Run the following commands with Python, SciPy and a C++17 compiler with
+unsigned 128-bit integers.
+    python3 grid3.py 4 49 > grid3.in
+    g++ -O3 -std=c++17 -march=native -fopenmp all3.cpp -o all3
+    OMP_NUM_THREADS=12 ./all3 < grid3.in > all3.log
+The file all3.log gives a positive minimum slack in each of the 31 jobs.

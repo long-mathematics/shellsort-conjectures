@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={The second Janson--Knuth inequality for decreasing gaps}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\newcommand{\rep}[2]{\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/#1.pdf}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/#1}{#2}}
+\noindent{\LARGE\bfseries\color{navy}The sign inequality for decreasing gaps}\par
+\medskip
+\noindent{\large A proposed computer-assisted proof for three-pass Shellsort}\par
+\bigskip
+\noindent
+Start with a uniform random permutation of $n$ distinct keys. Let $I_3$
+be the number of inversions after sorting the residue classes first at gap
+$h$ and then at gap $g$. Equivalently this is the number of exchanges on
+the final pass at gap one. Define
+\[
+ B=2\psi(h,g)=\sum_{d=1}^{g-1}
+ \E\left|\Bin(h-1,d/g)-\lfloor hd/g\rfloor\right|.
+\]
+\sub{Theorem.}
+For coprime integers $h>g>1$ and $n\ge h$,
+\[
+ \boxed{\qquad \E I_3 < n\psi(h,g).\qquad}
+\]
+This proves the proposed sign in the usual decreasing order. The wording
+in \href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}
+only specifies coprimality. We do not have a proof for every $g>h$.
+This draft and its computations have had internal checks. Independent
+review is needed.
+
+\hd{1. How the proof fits together}
+\noindent
+The following ranges exhaust the theorem. All linked proofs and
+certificates are part of the argument.
+\begin{itemize}
+\item $g=2,3$. Use the \src{notes/three.tex}{paired-sign argument, Section 5},
+and the \src{notes/g3.tex}{three-residue certificate}, respectively.
+Both proofs work for $m=\lfloor n/h\rfloor=1$, $n=h$ included.
+They give pointwise non-strict comparisons. Strictness follows on page 2.
+\item $g\ge4$ and $h\le18$ or $h\ge1000$. Use
+\rep{sign-ranges}{Theorems B and A, respectively}. The smaller range
+includes a separate quadrature and reciprocal-length certificate.
+\item $4\le g<h$, $60\le h\le1000$. Use the
+\rep{unequal-linear}{linear estimate} and the
+\rep{quantitative-equalization}{quantitative equalization proof}.
+\item $4\le g<h$, $19\le h\le59$. Use the same linear estimate.
+Pages 2--6 below prove the remaining nonlinear comparison by summing
+over directions before estimating the Fourier coefficients.
+\end{itemize}
+The last two arguments use the actual lengths and tag probabilities.
+They require neither the equal-length interlacing theorem nor a cutoff
+on $n$. The extra overlap at $h=1000$ is intentional.
+\newpage
+\hd{2. The conditional loss}
+\noindent
+Write $n=mh+b$, $0\le b<h$, $N=h-1$, $e_j=\ind_{j<b}$ and
+$v_j=jh^{-1}\bmod g$, for $0\le j<h$. Use independent uniform keys.
+Condition a uniformly tagged site to have key $t$. Its column $i$ has
+probability $(m+e_i)/n$. Its phase is
+$J=v_i+\Bin(m-1+e_i,t)$ modulo $g$. The other phases are independent
+$v_j+\Bin(m+e_j,t)$. For direction $1\le d<g$, put
+\[
+ p=d/g,\quad q=\lfloor hp\rfloor,\quad
+ f_d(x)=\E|\Bin(N,x)-q|.
+\]
+Let $Q_d$ count the other phases in $J+\{1,\ldots,d\}$. Section 1 of the
+\rep{quantitative-equalization}{quantitative note} proves the counter
+identity by counting both ends of each inversion. Its Section 2 gives
+reversal symmetry. Thus, including the tag and phase averages,
+\[
+ F(t)=\sum_d\E|Q_d-q|,\qquad
+ n\psi-\E I_3=n\int_0^{1/2}(B-F(t))\,dt .
+\]
+At $t=0$ the cost for tag $i$ is $i\bmod g$, counting the smaller
+physical residues. Its mean on any prefix of the columns is at most
+$(g-1)/2$, strictly so for the full length $h$ by coprimality.
+The actual weights mix the full prefix with the first $b$ columns.
+Each reference loss is at least $1/2$ by the neighboring-atom estimate
+in \rep{equal-columns}{Section 6 of the equal-column note}.
+Thus any pointwise non-strict bound $F(t)\le B$ on this half interval
+gives strictness by continuity. This also applies for $g=2,3$.
+
+\sub{The mean and the spread.}
+Henceforth take $19\le h\le59$ and $4\le g<h$. Fix $i,J,d$.
+Write $z_j$ for the conditional arc probability of column $j\ne i$ and set
+\[
+ \mu=\sum_{j\ne i}z_j,\quad
+ \delta=\mu-Np,\qquad G=\sum_{j\ne i}(z_j-\mu/N)^2 .
+\]
+Then $|\mu-q|\le1$. Indeed restore a fresh full column $i$ and compute
+the sum of marginal probabilities using one shared $\Bin(m,t)$ shift
+$Y$ and one independent shared extra Bernoulli bit $Z$. The physical
+sites modulo $g$ fill a run of $h$ consecutive integers starting at
+$hY+bZ$. By telescoping, the arc contains $q$ or $q+1$ of them,
+and the deleted marginal belongs to $[0,1]$.
+\newpage
+\hd{3. A uniform saving at fixed mean}
+\noindent
+We prove the conditional estimate
+\begin{equation}
+ \E[|Q_d-q|\mid i,J,t]\le
+ f_d(p)+f'_d(p)\delta/N+ M_d\delta^2-c_dG .\label{loss}
+\end{equation}
+For $k=q-1$ and $L=N-2$ take
+\[
+ M_d=\frac{N-1}{N}\binom Lk(k/L)^k(1-k/L)^{L-k},
+ \qquad 0^0=1 .
+\]
+Indeed $f_d''(x)=2N(N-1)\Pr(\Bin(N-2,x)=k)$ by second differences.
+The mass is maximal at $k/L$. Taylor's formula therefore bounds
+$f_d(\mu/N)$ by the first three terms on the right of \eqref{loss}.
+
+For $c_d$ use the entry in
+\src{audit/third/moments/scalar.tsv}{the integer table} at
+$(h,\min(q,N-q))$, divided by 1000. Complementing all bits preserves
+$G$ and the absolute cost, so for this step assume $q\le N/2$.
+At fixed $\mu$ maximize the conditional loss plus $c_dG$ over Bernoulli
+vectors of sum $\mu$. Choose a maximizer with as many boundary entries as
+possible. At fixed sum of any pair the expression is affine in their
+product. Two different interior entries give an interior product, so
+the endpoint with one boundary entry would also maximize, a contradiction.
+Thus there are $a$ ones, $s$ identical trials and $N-a-s$ zeros.
+The case $s=N$ gives $f_d(\mu/N)$ exactly.
+
+\sub{Checking all means.}
+Write $\mu=b_0+y$, $b_0=q-\epsilon$, $\epsilon=0,1$, $0\le y\le1$.
+For $1\le s<N$ take $\max(0,b_0+1-s)\le a\le\min(b_0,N-s)$.
+This covers all interior possibilities and deterministic vectors at
+endpoints with $s=1$. With $u=b_0-a$ it suffices to check
+\[
+ \E|\Bin(s,(u+y)/s)-u-\epsilon|
+ +c_d\left(a+\frac{(u+y)^2}{s}-\frac{(b_0+y)^2}{N}\right)
+ \le f_d((b_0+y)/N).
+\]
+Substitute $y=x/(1+x)$ and multiply the difference by
+$1000N^Ns^s(1+x)^N$. The
+\src{audit/third/moments/scalar.txt}{coefficient calculation} checks
+every coefficient is nonnegative, using only integers. The two endpoints
+are included by continuity. All 522,664 cases for 769 entries pass.
+This proves \eqref{loss}.
+\newpage
+\hd{4. Separating the unbounded column length}
+\noindent
+Averaging and summing in \eqref{loss}, the first term gives $B$ and
+the linear term is nonpositive by the
+\rep{unequal-linear}{unequal-column certificate}. Since
+$G=\sum_{j\ne i}(z_j-p)^2-\delta^2/N$, it remains to bound the sum
+over $d$ of the expectation of
+\begin{equation}
+ (M_d+c_d/N)\delta^2-c_d\sum_{j\ne i}(z_j-p)^2 .\label{rem}
+\end{equation}
+Put $\omega=\exp(2\pi\mathrm i/g)$, $Z_k=1-t+t\omega^k$ and
+$T_{dk}=g^{-1}\sum_{a=1}^d\omega^{-ka}$. All frequency indices
+are modulo $g$. For $k,l\ne0$ and $r=-k-l$, define
+\begin{align*}
+ A_{kl}&=g^{-1}\sum_d (M_d+c_d/N)T_{dk}T_{dl},
+ &C_{kl}&=g^{-1}\sum_d c_d T_{dk}T_{dl},\\
+ P_{jk}&=\omega^{kv_j}Z_k^{1+e_j},
+ &R_{ir}&=\omega^{rv_i}Z_r^{e_i},\\
+ S_{ik}&=\sum_{j\ne i}P_{jk},
+ &U_{ikl}&=\sum_{j\ne i}P_{jk}P_{jl}.
+\end{align*}
+Fourier inversion of the arc indicator yields
+\[
+ z_j-p=\sum_{k\ne0}T_{dk}\omega^{-kJ}Z_k^{m-1}P_{jk},
+ \qquad \E[\omega^{rJ}\mid i,t]=Z_r^{m-1}R_{ir}.
+\]
+The products here are ordinary complex products. Squaring and averaging
+the two terms in \eqref{rem}, the total multiplied by $n/(mg)$ is
+\begin{align}
+ &\sum_{k,l\ne0}(Z_kZ_lZ_r)^{m-1}H_{kl}(t,1/m),\label{sum}\\
+ H_{kl}(t,x)&=\sum_i(1+e_ix)R_{ir}
+       (A_{kl}S_{ik}S_{il}-C_{kl}U_{ikl}).\nonumber
+\end{align}
+The factor $1+e_i/m$ incorporates exactly the site weights.
+No mode is divided out, so even vanishing modes at $t=1/2$ cause
+no problem. For fixed $x$, $H_{kl}$ has degree at most five in $t$,
+counting one extra tag trial and at most two trials in each unmarked
+factor. It is symmetric in $k,l$ and affine in $x$. We can therefore
+check $x=0,1$ with the same power $m-1$ in \eqref{sum}, and then
+interpolate the result at $x=1/m$.
+\newpage
+\hd{5. Prefix sums over the Fourier frequencies}
+\noindent
+Write $a(k)=\min(k,g-k)$ for $1\le k<g$ and $L_0=\lfloor g/2\rfloor$.
+Define
+\[
+ w_j=\left(1-4t(1-t)\sin^2(\pi j/g)\right)^{m-1}
+ \quad (1\le j\le L_0),\qquad w_{L_0+1}=0 .
+\]
+These numbers are nonnegative and nonincreasing. At $k+l=0$ the
+multiplier of $H_{kl}$ in \eqref{sum} equals $w_{a(k)}$ exactly.
+Otherwise its modulus is at most
+$|Z_kZ_l|^{m-1}\le(w_{a(k)}+w_{a(l)})/2$.
+By symmetry we may add the two halves as a single row sum. Thus the
+real expression in \eqref{sum} at either endpoint $x$ is bounded by
+\[
+ \sum_{k\ne0} w_{a(k)}
+ \left(\Re H_{k,-k}+\sum_{l\ne0,-k}|H_{kl}|\right).
+\]
+The signed term is essential. The frequency $g/2$ occurs once for even $g$.
+
+Write $H_{kl}=\sum_{j=0}^5\beta_{kl,j}\binom5j(2t)^j(1-2t)^{5-j}$
+on $0\le t\le1/2$. These basis functions are nonnegative and sum to one.
+At each actual $t$, keeping the weights $w$ fixed, the triangle inequality
+bounds the display by the Bernstein average of the corresponding
+expressions with $H_{kl}$ replaced by $\beta_{kl,j}$.
+For each $j$ put
+\[
+ P_s=\sum_{0<a(k)\le s}\left(\Re\beta_{k,-k,j}
+                +\sum_{l\ne0,-k}|\beta_{kl,j}|\right).
+\]
+The weighted expression for that coefficient is exactly
+$\sum_{s=1}^{L_0}(w_s-w_{s+1})P_s$. This is nonpositive if every
+prefix is nonpositive, for every $m\ge1$ at once.
+
+\sub{Result.}
+The test on page 6 verifies all $5{,}579{,}256$ prefixes across 894
+coprime gap pairs, every $0\le b<h$, both endpoints and all six indices.
+Even the largest upper bound is $-222586376495\cdot2^{-38}<0$,
+at $(h,g,b)=(19,18,6)$. Equations \eqref{rem} and \eqref{loss}
+now give $F(t)\le B$ and hence the theorem.\hfill$\square$
+\newpage
+\hd{6. Certificate and numerical safeguards}
+\noindent
+The \src{audit/third/moments/}{certificate directory} contains the code,
+integer table, transcripts and
+\src{audit/third/moments/implementation.txt}{full arithmetic audit}.
+The notation in \src{audit/third/moments/moment.txt}{the independent
+derivation} puts the factor $1/g$ outside the matrices. Here it is already
+in $A,C$. The checks use Python integers and rationals, then signed
+fixed-point arithmetic in C++17. From that directory, run
+\begin{verbatim}
+python3 scalar.py 19 59 > fresh.tsv
+cmp fresh.tsv scalar.tsv
+g++ -O3 -std=c++17 -fopenmp fourier.cpp -o fourier
+python3 inputs.py | ./fourier
+\end{verbatim}
+Keep assertions enabled and check both exit codes in the pipeline.
+The Python generator uses Machin's formula and degree-49 Taylor truncation
+at arguments of magnitude at most $\pi$. The root errors are below
+$2^{-80}$ before forming the two matrices. Products and sums are exact
+on the input lattice. Rounding to units of $2^{-38}$ leaves each complex
+entry and each root within one such unit of its target.
+
+\sub{Polynomial evaluation.}
+Separate the common factors $Z_k Z_l$ of $H_{kl}$. For the remaining
+three bits, expand at their two endpoints, including redundant bits for
+short columns. For each choice let $P,Q,U$ be the full sums of the
+first entries, second entries and their paired products. If column $i$
+has entries $X_i,Y_i$, the deletion expression is
+\[
+ A(P-X_i)(Q-Y_i)-C(U-X_iY_i)
+ = APQ-CU-A(X_iQ+Y_iP)+(A+C)X_iY_i .
+\]
+After multiplication by the tag character, all sums on the right reduce
+to character sums over short and long runs, using $k+l+r=0$.
+Collect by number of set bits, convolve with the two remaining factors,
+divide by $\binom5j$ and subdivide at $1/2$ by repeated averaging.
+
+\sub{Error control.}
+The arithmetic audit propagates absolute errors through this exact
+order of operations, giving less than $88{,}000{,}000\cdot2^{-38}<0.000321$
+per restricted coefficient. Each row entry receives an upward allowance
+exceeding $0.001$. The proposed integer square root for an upper modulus
+is checked by squaring integers. The sum of the absolute entries in any
+test is below $6{,}500{,}000$ in real units. The stored values fit signed
+64-bit integers and products use 128 bits. An independent rebuild with
+undefined-behavior checks gave the same largest prefix.
+\newpage
+\hd{7. Shorter inputs and the remaining question}
+\noindent
+\textbf{Corollary.} For every coprime $h>g>1$ and every $n\ge1$,
+$\E I_3\le n\psi(h,g)$. Equality is possible for $n<h$, for instance
+$(n,h,g)=(2,3,2)$.
+
+\sub{Proof.}
+For $n\le h$ only the $g$-pass acts. Let $A_m$ and $B_m$ be the mean
+inversions for alternating sorted chains of respective lengths $(m,m)$
+and $(m+1,m)$. The
+\src{audit/third/analytic/below.txt}{walk calculation} gives
+$A_0=B_0=0$ and
+\[
+ A_m=m4^{m-1}/\binom{2m}{m},\qquad B_m=2(m+1)A_m/(2m+1).
+\]
+For $n=mg+r$, $0\le r\le g$, the expected cost is
+$\binom{g-r}{2}A_m+r(g-r)B_m+\binom r2 A_{m+1}$
+by summing over pairs of columns. Its second difference in $r$ is
+$A_1$ for $m=0$ and $(m+2)A_m/(m(2m+1))$ for $m>0$. Thus the
+cost lies below each chord. It suffices to check $0,h$ and multiples
+$mg<h$. The first two are already covered.
+
+For $1\le mg<h$, condition on all but $mg$ trials in each reference
+binomial. The vector with $m(d-1)$ ones, $2m$ fair bits and
+$m(g-d-1)$ zeros has the same sum of probabilities as the $mg$ trials.
+Equalizing increases convex expectations. Since $m$ is a median of
+$X\sim\Bin(2m,1/2)$, the reference loss is at least
+\[
+ \E|X-m|=m\binom{2m}m/4^m\ge A_m/m,
+\]
+using $\binom{2m}m\ge4^m/(2\sqrt m)$ by induction. Summing gives
+$\psi(h,g)\ge(g-1)A_m/(2m)$ as required.\hfill$\square$
+
+The cases with increasing gaps require additional estimates. The next
+page records what the same method gives there.
+\newpage
+\hd{8. What remains for increasing gaps}
+\noindent
+A unit gap gives zero deficit. For $g>h>1$ the cases $h=2$ and $h=3$
+are treated in the \rep{remainders}{cycle note} and the
+\src{audit/third/h3/three.txt}{first-gap-three proof}. Theorem A in
+\rep{sign-ranges}{the bounds note} covers $h\ge1000$.
+
+\sub{When $n\le g$.}
+For $h\ge7$ the benchmark estimate on page 2 of the
+\rep{quantitative-equalization}{quantitative note} gives
+$B/(g-1)\ge\sqrt{\pi/32}(\sqrt{h-1}-2/\sqrt{h-1})>1/2$.
+The initial mean inversion count $n(n-1)/4$ therefore suffices, since
+each insertion exchange of an inverted pair reduces the total count.
+
+For $4\le h\le6$ we can also subtract the mean number of exchanges
+on the first pass. With column sizes $M_i$ this gives
+\[
+ \E I_3\le\frac{n(n-1)-\sum_iM_i(M_i-1)}4
+ \le \frac{n^2}4(1-1/h).
+\]
+Condition on all but three reference trials. For $0\le p\le1/2$ a
+median of $\Bin(3,p)$ is zero or one, so the loss is at least
+$\min(3p,3p-1+2(1-p)^3)\ge13p(1-p)/5$. For the second alternative
+the difference from the lower bound, with $x=p-3/8$, is
+$1/256+x/160+(127/20-2x)x^2>0$.
+Reflection gives the other half. Summing,
+$B\ge13(g^2-1)/(30g)>g(1-1/h)/2$ for $g\ge6$, and for $g=5,h=4$ as well.
+This proves strictness for all $n\le g$ in these cases.
+
+\sub{A further certificate for $n\ge h$.}
+The proof on pages 2--6 also works when
+$19\le h<g\le58$ and $2g\le3h-12$.
+Use the \src{audit/third/reverse/reverse.txt}{reverse-order linear
+certificate}. If $q=0$ or $q=N$, the loss on the support is affine,
+so take $M_d=c_d=0$ in those directions. All other scalar arguments
+and the Fourier test are unchanged. Run both \texttt{inputs.py} and
+\texttt{fourier} with \texttt{--reverse}. All 2,206,644 prefixes for
+213 coprime pairs pass. The largest upper bound is
+$-8165417549\cdot2^{-38}$ at $(19,20,2)$. The first Fourier weight
+is positive, so the strict prefixes give strictness directly without
+the endpoint argument on page 2.
+
+\sub{Open range.}
+A counterexample would require $n>g>h$ with $4\le h\le999$,
+outside the extra certificate. The linear term alone is controlled
+for $h\le18$ at every larger gap and also through $g=1000$ for the
+remaining first gaps. A uniform nonlinear comparison is still missing.
+\end{document}

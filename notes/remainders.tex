@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Cycle decompositions for unequal columns}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\newcommand{\Ber}{\operatorname{Bernoulli}}
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}Cycle decompositions for unequal columns}\par
+\medskip
+\noindent{\large New remainder classes for the second Janson--Knuth inequality}\par
+\bigskip
+\noindent
+Consider a uniform permutation on $n$ keys. Let $I_3$ be the number of
+inversions after Shellsort passes $h,g$, with $h,g$ coprime. Put
+$n=mh+b$, $0\le b<h$, $N=h-1$ and
+\[
+ B=2\psi(h,g)=\sum_{d=1}^{g-1}\E|\Bin(N,d/g)-\lfloor hd/g\rfloor|,
+ \qquad D_n=nB/2-\E I_3 .
+\]
+The second conjecture of
+\href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}
+asks whether $D_n\ge0$. This is a research draft for review.
+
+\sub{Theorem.}
+For $n\ge h>g>1$, $D_n>0$ under any of these conditions.
+\[
+ g\mid b,\qquad g\mid(h-b),\qquad
+ \big(h\equiv2\pmod g\ \text{and}\ b\equiv1\pmod g\big).
+\]
+In particular the first two conditions work for every residue of $h$
+coprime to $g$. Also, for the reverse gap order $h=2<g$, the strict
+bound holds for all $n\ge1$ and odd $g\ge3$.
+
+\hd{1. What has to be shown}
+\noindent
+Use independent uniform keys and condition a tagged site on its key $t$.
+There are $b$ long columns of size $m+1$, followed by $h-b$ short columns
+of size $m$. Write $M_i$ for the size and $v_i=ih^{-1}\bmod g$ for the
+initial phase of column $i$, starting at zero. For a tag in column $r$,
+chosen with probability $M_r/n$, use independent phases
+$X_i=v_i+\Bin(M_i-\ind_{i=r},t)$ modulo $g$.
+Let $Q_d$ count the other phases in $X_r+\{1,\ldots,d\}$ and put
+$F(t)=\sum_d\E|Q_d-\lfloor hd/g\rfloor|$. The
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/equal-columns.pdf}{equal-column note},
+Section 1, counts both endpoints of each inversion. The same count uses
+only the indicated independent phase laws, giving
+$D_n=n\int_0^{1/2}(B-F(t))\,dt$.
+
+Fix $1\le d\le g/2$, $p=d/g$, $q=\lfloor hp\rfloor$ and
+$J(z)=\E|\Bin(N,z)-q|$. Choose $Q_d$ or $N-Q_{g-d}$ with equal
+probability and call the result $Q$. Complementation changes the threshold
+to $q$ by coprimality. We will show for the stated decreasing cases that
+\begin{equation}
+ \E|Q-q|\le J(p)+(\E Q-Np)J'(p)/N.\label{tangent}
+\end{equation}
+\newpage
+\hd{2. From a marked polynomial to the tangent}
+\noindent
+Summing \eqref{tangent} with multiplicity two, or one at $2d=g$,
+bounds $F(t)-B$ by the aggregate linear term since the opposite slopes
+are negatives. For $h\le1000$ this term is nonpositive by the
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/unequal-linear.pdf}{unequal-column certificate}.
+At $t=0$ the cost for column $i$ is $i\bmod g$. The mean of these costs
+over the first $k$ columns is at most $(g-1)/2$ for every $k$ and strictly
+less for $k=h$. The tag weights are a mixture of these prefix laws at
+$k=h,b$, with positive weight at $h$. Each term of $B$ is at least $1/2$
+by the neighboring-atom bound of the equal-column note, Section 6.
+Continuity gives strictness. For larger $h$ use
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/sign-ranges.pdf}{Theorem A}
+if $g\ge4$ and the earlier pointwise comparisons for $g=2,3$ with the
+same endpoint argument otherwise.
+
+\sub{A sufficient condition.}
+For a degree-$k$ monic polynomial $P$, let its count generating function
+be $(1-s)^kP(1/(1-s))$. A real-rooted $P$ with roots in $[0,1]$
+represents a sum of independent Bernoulli variables. Suppose $G$ has
+$h$ such roots $z_i$ with sum $hp$, and $D$ represents the paired count
+on $N$ trials. It suffices that
+\[
+ D(X)/G(X)=\sum_i\lambda_i/(X-z_i),\quad
+ \lambda_i\ge0,\quad\sum_i\lambda_i=1,
+\]
+with weight at most $1/2$ on each simple extreme root.
+Indeed $D$ is the characteristic polynomial of the compression of
+$\operatorname{diag}(z_i)$ to the perpendicular space of
+$(\sqrt{\lambda_i})_i$, by the cofactor identity. Its eigenvalues
+bracket $f=hp-\E Q=\sum\lambda_i z_i$. A repeated extreme survives
+compression. For a simple maximum $z$ of weight $a$ and remaining
+weighted mean $w$, projecting its coordinate vector into the perpendicular
+space gives Rayleigh quotient $(1-a)z+aw\ge az+(1-a)w=f$.
+The minimum follows by reflection.
+
+For completeness, this bracketing lets us average two extreme parameters
+until one equals $f$, then equalize the rest to $x=(hp-2f)/(h-2)$.
+Averaging increases a convex expectation by the sign of its second
+difference. Also $f\le hp-q+1/2$. Indeed restore the omitted column
+with fresh full trials. At a fixed arc the sum of all marginal hit
+probabilities is at least $q$ by the consecutive-site coupling of
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/sign-ranges.pdf}{the bounds note},
+Section 2. The two arcs relative to the tag are disjoint, so the restored
+column contributes at most $1/2$ on average. For $p=1/2$, $f=p$ by symmetry.
+Now Sections 4--5 of the equal-column note give \eqref{tangent} for the
+equalized vector. That scalar inequality only uses $0\le f,x\le1$,
+$f\le hp-q+1/2$ and the stated condition at $p=1/2$.
+\newpage
+\hd{3. Full cycles and one homogeneous remainder}
+\noindent
+For a run of columns $E$, write $n_E=\sum_{i\in E}M_i$.
+For arc start $j$ let $P_{ij}$ be the probability that
+$v_i+\Bin(M_i,t)$ belongs to $j+\{1,\ldots,d\}$. Let $W_{ij}$ be the
+probability that $v_i+\Bin(M_i-1,t)$ equals either $j$ or $j+d$.
+The monic full and marked polynomials are
+\[
+ G_E=\frac1g\sum_j\prod_{i\in E}(X-P_{ij}),\qquad
+ D_E=\frac1{2n_E}\sum_j\sum_{i\in E}M_iW_{ij}
+       \prod_{k\in E\setminus\{i\}}(X-P_{kj}).
+\]
+The second endpoint implements complementation of the opposite arc.
+The full polynomial has root sum $|E|p$ by averaging translations.
+
+Split both length classes into complete runs of $g$ consecutive columns
+and remaining fragments. Pool the fragments as one residual run after
+discarding the intervening complete cycles, which do not change phases.
+For a complete cycle of size-$M$ columns the product for fixed $j$ is
+independent of $j$. The inner marked sum is likewise independent of $j$
+by relabeling. It follows exactly, with $G,D$ for all columns, that
+\[
+ G=\prod_E G_E,\qquad \frac{D}{G}=\sum_E\frac{n_E}{n}\frac{D_E}{G_E}.
+\]
+For a cycle, $D_E/G_E=\tfrac12\sum_v W_v/(X-P_v)$,
+where $v$ runs through all relative phases. Thus each simple pole
+coming from a single phase carries weight at most $1/2$ before weighting
+the component. This uses disjointness of the two endpoint events.
+
+\sub{If $g$ divides one of the two class sizes.}
+The residual run has $r=h\bmod g$ columns of a single length.
+The interlacing proof in Sections 2--3 of the equal-column note gives
+real roots of $G_E$ in the range of its hit probabilities and nonnegative
+residues of $D_E/G_E$ summing to one. The parts used here precede the
+extreme-weight argument. They require only that each translated phase
+interval have counts differing by at most one. This holds also for $r<g$
+because $rh^{-1}\equiv1\pmod g$. After translation, the count for an
+interval $\{a+1,\ldots,a+l\}$ is
+$\lfloor r(a+l)/g\rfloor-\lfloor ra/g\rfloor$. The case $r=1$ has
+$G_E=X-p$, $D_E=1$.
+
+A simple extreme of $G$ belongs to just one factor. If there is a complete
+short cycle, every long probability is an adjacent weighted average of
+short probabilities. The short cycle therefore supplies both extrema, so
+a simple extreme has the cycle bound. If all cycles are long, a long
+remainder also stays between the cycle extrema. A short remainder has total
+weight $mr/n<1/2$ since a full long cycle has $g(m+1)>mr$ sites.
+This proves the criterion in Section 2.
+\newpage
+\hd{4. Two columns of different lengths left over}
+\noindent
+Suppose $h\equiv2$, $b\equiv1\pmod g$. Then $g=2l+1$ and
+$u=h^{-1}\bmod g=l+1$. The remaining long and short columns have phases
+$0,u$ after translation. Denote their polynomials by $G_*=X^2-2pX+y$
+and $D_*=X-w$. We prove $G_*(w)\le0$ for the genuine site weights.
+
+Put $J_0=\{1-d,\ldots,d\}$ on the cycle. A relative phase contributes
+half its indicator of $J_0$ to the paired success probability. Let $Z$
+be the difference of two independent $\Bin(m-1,t)$ counts and set
+\[
+ a=t(1-t),\qquad A_j=\tfrac12\Pr(u+Z+j\in J_0).
+\]
+The law of $Z$ decreases weakly with cyclic distance from zero. Indeed it
+is obtained from a point mass by repeated symmetric steps with weights
+$a,1-2a,a$. Such a step preserves radial decrease by differencing adjacent
+masses (the end coefficients are nonnegative since $a\le1/4$).
+The complement of $J_0$ is the interval of radius $l-d$ about $u$, so
+$A_{-1}=A_1\ge A_0$.
+
+For a long tag the relative phase has law $u+Z+\Ber(t)-\Ber'(t)$.
+For a short tag it has law $u-1+Z+\Bin(2,t)$, using independent terms.
+The respective paired probabilities are therefore
+\[
+ w_L=(1-2a)A_0+2aA_1,\qquad w_S=2aA_0+(1-2a)A_1.
+\]
+Thus $w=((m+1)w_L+mw_S)/(2m+1)=(1-2\tau)A_0+2\tau A_1$ with
+$\tau=(m+2a)/(2(2m+1))$. Since $a\le\tau\le1/4$,
+$w_L\le w\le p$. The upper bound uses radial decrease after the
+step with weight $\tau$ and the $2d$ sites farthest from $u$.
+
+\sub{The constant coefficient.}
+For two full phases at difference $z$ the number of arc translations
+containing both is $K(z)=(d-\mathrm{dist}(z,0))_+$. Put
+$U=u+\Bin(m,t)-\Bin'(m,t)$. The difference has law $U-\Ber(t)$,
+and $U$ has the law of $1-U$, so $\E K(U-1)=\E K(U)$.
+Set $a_j=\Pr(U=j)=\Pr(U=1-j)$ for $1\le j\le d$. Then
+\[
+ w_L=\sum_{j=1}^d a_j,\qquad
+ y=\frac1g\sum_{j=1}^d(2d-2j+1)a_j\le p w_L.
+\]
+Indeed the masses increase with $j$, and the decreasing factors sum to
+$d^2$, so the reversed Chebyshev sum inequality applies.
+Hence $G_*(w)\le w^2-pw\le0$. The roots bracket $w$ and lie in
+$[0,1]$ since each product is positive outside that interval.
+The ratio has nonnegative residues, also after cancellation at a double
+root. At least one complete cycle remains and $gm\ge 2m+1$, so the
+entire residual weight is at most half. Section 2 now applies.
+\newpage
+\hd{5. Reversing the order when $h=2$}
+\noindent
+Let $g=2l+1\ge3$. Now $q=0$ in every paired direction,
+so the expected loss is precisely the paired hit probability. The
+reference cost per direction is $p$. For $n=2m+1\ge3$ the whole system
+consists of the two columns in Section 4 and $w\le p$ applies directly.
+For $n=2m$ the two equiprobable tags give relative phases with laws
+$u+Z+\Ber(t)$ and $u-1+Z+\Ber(t)$. Consequently
+$w=(A_0+A_1)/2$, the same radial comparison with $\tau=1/4$.
+Thus $F(t)\le B$ in both cases. At $t=0$ the two deterministic
+relative phases $u$ and $u-1$ can contribute only at $d=l$, and
+only the latter lies in $J_0$. Therefore $F(0)\le1/2$, whereas
+$B=(g^2-1)/(4g)>1/2$. Continuity yields $D_n>0$.
+For $n=1$ the result follows from $B>0$ and zero inversions.
+\hfill$\square$
+
+\hd{6. A limit of the compression argument}
+\noindent
+For the full mixture over tag columns, phases and orientations, consider
+\[
+ (h,g,n,d,t)=(13,12,23,1,1/2).
+\]
+Substitution in Section 3, reproduced with rational arithmetic in
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/audit/third/linear/failure.py}{the exact check},
+gives
+\[
+ G=X^{10}(X-1/2)(X-1/3)(X-1/4),\qquad
+ D=X^{10}\left(X^2-\frac{63}{92}X+\frac{21}{184}\right).
+\]
+The residues at the three listed nonzero roots are $12/23,5/23,6/23$.
+They are positive, but the first exceeds $1/2$. In fact
+$f=hp-\E Q=55/138$. At $X=f+z$ the quadratic becomes
+\[
+ z^2+\frac{31}{276}z+\frac1{19044}.
+\]
+All roots of $D$ lie strictly below $f$. Thus even positive residues
+for the genuine deletion law do not guarantee the bracketing used in
+Section 2. The right side of \eqref{tangent} still exceeds the left by
+$2239869020303/25633788788736$ in this example.
+
+Two further
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/audit/third/equal/phase_obstruction.txt}{rational examples}
+show why fixing either the tagged phase or the start of the translated
+arc can also lose the tangent comparison. These examples constrain
+possible proofs of the sign inequality. None gives a counterexample to it.
+\end{document}

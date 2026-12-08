@@ -1,6 +1,6 @@
 # Shellsort conjectures
 
-[Sign bounds and finite reduction, 9 pages](reports/sign-ranges.pdf) · [Equal columns, 7 pages](reports/equal-columns.pdf) · [Earlier proof audit, 21 pages](reports/three-pass-audit.pdf) · [Original research report, 30 pages](reports/shellsort-conjectures.pdf) · [Fifteen research questions](QUESTIONS.md) · [Literature check](LITERATURE.md) · [Reproduce the results](REPRODUCE.txt)
+[Decreasing gaps, 8 pages](reports/decreasing-gaps.pdf) · [Third audit and certificates](audit/third/) · [Earlier sign bounds, 9 pages](reports/sign-ranges.pdf) · [Equal columns, 7 pages](reports/equal-columns.pdf) · [Earlier proof audit, 21 pages](reports/three-pass-audit.pdf) · [Original research report, 30 pages](reports/shellsort-conjectures.pdf) · [Fifteen research questions](QUESTIONS.md) · [Literature check](LITERATURE.md) · [Reproduce the results](REPRODUCE.txt)
 
 These are AI-assisted research drafts. The audit is internal, and the proposed proofs need independent review. The papers linked in the [literature check](LITERATURE.md) establish the starting points. No priority claim is made.
 
@@ -15,21 +15,29 @@ $$
 [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) ask two questions about the difference $D_n=n\psi(h,g)-\mathbb{E} I_3$.
 
 * **Size of the error.** The [original argument](notes/three.tex) gives $|D_n|=O(g^3h^{3/2})$. A common random shift evaluates a sum of marginal expectations. Independent columns then give the variance bound. The [audit](audit/) found no substantive defect.
-* **Sign of the error.** The general inequality $D_n\ge0$ remains unresolved here. The latest drafts give a **finite reduction for decreasing gaps**. Any counterexample in that model must have $19\le h\le999$, $4\le g<h$, a nonzero remainder $n\bmod h$ and $n<4.5\cdot10^{22}$. This range is too large for direct enumeration. The argument does not bound all cases with $g>h$.
+* **Sign of the error.** Our [new computer-assisted proof](reports/decreasing-gaps.pdf) gives $D_n\ge0$ for **every coprime pair $h>g>1$ and every input length**. It gives the strict inequality $D_n>0$ for $n\ge h$. At shorter lengths equality is possible, for example $(n,h,g)=(2,3,2)$. The original wording only asks for coprimality. **The full conjecture remains open here for increasing gaps.**
 
-**The fixed-gap limit.** For every fixed coprime $h>g>1$ we obtain $\lim_{n\to\infty}D_n>0$. See [Theorem C and the explicit cutoff](reports/sign-ranges.pdf) and the [rational limit formula](notes/fixed.tex). The proof combines a uniform analytic estimate with a [spectral argument for equal column lengths](reports/equal-columns.pdf) and [integer certificates](audit/second/sign/). The earlier reports are snapshots. The table below gives the current coverage.
+### How the decreasing-gap argument works
 
-| Sufficient condition | Method |
+Write $n=mh+b$ with $0\le b<h$. A random site selects any particular long column with probability $(m+1)/n$ and any particular short column with probability $m/n$. The [linear certificate](reports/unequal-linear.pdf) retains these weights. For the nonlinear comparison the key is to quantify how much the variation in the individual hit probabilities saves in expected absolute loss. Summing over directions then pays for the error caused by shifting the mean.
+
+| Range for $n\ge h>g>1$ | Proof |
 |---|---|
-| $h\ge1000$ and $g\ge4$, even when $g>h$ | [Uniform estimate, Theorem A](reports/sign-ranges.pdf) |
-| $h\le18$ | [All-length certificate, Theorem B](reports/sign-ranges.pdf) and the small-gap results below |
-| $h$ divides $n$ | [Equal columns](reports/equal-columns.pdf), Theorem A and the small-gap results |
-| $n\ge h(1+45h^2g^4)$ | [Finite reduction, Sections 8–10](reports/sign-ranges.pdf) |
-| $h\equiv1\pmod{g}$ and $n\bmod h$ equals 0 or 1 modulo $g$ | [Complete cycles](notes/cycles.tex), including all of the original admissible experimental family |
-| $h\equiv-1\pmod{g}$ and $h$ divides $n$ | [Uniform deletion](notes/cycles.tex) |
-| $g=2$ or $g=3$ | [Pairing](notes/three.tex) and [an integer certificate](notes/g3.tex) |
+| $g=2$ or $g=3$ | [Pairing](notes/three.tex) and [the three-residue certificate](notes/g3.tex) |
+| $g\ge4$ and $h\le18$ | [Theorem B](reports/sign-ranges.pdf) and [the grid calculation](audit/ranges/) |
+| $g\ge4$ and $19\le h\le59$ | [Fixed-mean extremizers and Fourier prefix sums](reports/decreasing-gaps.pdf), with [integer and fixed-point verifiers](audit/third/moments/) |
+| $g\ge4$ and $60\le h\le1000$ | [Quantitative equalization](reports/quantitative-equalization.pdf) and [the two certificates](audit/third/convex/) |
+| $g\ge4$ and $h\ge1000$ | [Theorem A](reports/sign-ranges.pdf), also valid for $g>h$ |
 
-Except where indicated, the table assumes $n>h>g>1$. Exact enumeration also covered all 852 such coprime triples through $n=22$. The [leading cost](notes/full.tex) and [separation argument](notes/separation.tex) concern optimization over all decreasing triples. The approximate constant 0.60827 is numerical. The [400-cell certificate](checks/certify.py) addresses coprimality.
+For $n<h$ a [two-chain calculation](audit/third/analytic/below.txt) reduces the question to the result at $n=h$. No enumeration up to a cutoff on $n$ is needed. For every fixed coprime $h>g>1$ the earlier [Theorem C](reports/sign-ranges.pdf) and [limit formula](notes/fixed.tex) also give $\lim_{n\to\infty}D_n>0$.
+
+The [cycle argument](reports/remainders.pdf) gives another proof for several remainder classes and an exact obstruction at $(h,g,n)=(13,12,23)$. The restored parameter can lie outside the entire root interval of the marked polynomial. The sign inequality holds in that example. The [third audit](audit/third/README.txt) distinguishes the checks of existing results from the new proofs.
+
+### What remains when $g>h$
+
+The [last page of the new report](reports/decreasing-gaps.pdf) covers $n\le g$, the cases [$h=2$](reports/remainders.pdf) and [$h=3$](audit/third/h3/three.txt), and 213 further coprime pairs with $19\le h<g\le58$ and $2g\le3h-12$. A unit gap gives equality. Any counterexample must have $n>g>h$ with $4\le h\le999$ outside these additional cases. The [reverse-order linear estimates](audit/third/reverse/reverse.txt) cover more pairs than the full inequality.
+
+The [leading cost](notes/full.tex) and [separation argument](notes/separation.tex) concern optimization over all decreasing triples. The approximate constant 0.60827 is numerical. The [400-cell certificate](checks/certify.py) addresses coprimality. Older reports record the state of the research when written.
 
 ## Further results and open problems
 

@@ -1,0 +1,38 @@
+A direct proof of the polynomial inequality in Section 5 of equal.tex
+
+Let Δ(c,r) denote the left side minus the right side of the displayed
+polynomial inequality in that section. Assume the domain conditions there.
+In particular 0≤c≤1/2, 0≤r≤2/3 and
+    c(3−2c)(1+r)≤1,      c(1−r²)≤1−3r/2.
+The first follows by multiplying the third domain constraint by 2(1−c).
+
+At fixed r, Δ is strictly decreasing in c. Its partial derivative is bounded
+above by −3(1+r)(1−r²)+2r<0. Indeed the first term is exact for the left
+side, and on differentiating the subtracted product the two contributions
+are each at most r. The strict inequality follows even by 1+r≥1, 1−r²≥5/9
+and 2r≤4/3.
+
+For 0≤r≤6/11, increase c until c(3−2c)(1+r)=1. Such a c exists and is
+unique in [0,1/2], since c(3−2c) increases from 0 to 1. It is at least
+13/50, as (13/50)(3−26/50)(17/11)<1. At this new c put v=4c−1,
+so 1/25≤v≤1. Direct substitution of r=1/[c(3−2c)]−1 gives
+
+  163840 c⁴(3−2c)⁵ Δ(c,r) = (1−2c) P(v),
+  P(v) = −9v⁹ +183v⁸ −1332v⁷ +2476v⁶ +16082v⁵ −75598v⁴
+         +32796v³ +160956v² +71247v −2001.
+
+All four differences 183v⁸−9v⁹, 2476v⁶−1332v⁷, 160956v²−75598v⁴
+and 71247v−2001 are nonnegative on this interval. Thus Δ≥0.
+
+For 6/11≤r≤2/3 increase c to (1−3r/2)/(1−r²), in [0,1/2] throughout
+the interval. Substitution gives
+
+  10(1−r²) Δ(c,r) = −4r⁶ +6r⁵ −20r⁴ −30r³ +45r² +15r −15.
+
+The right side equals 204987/1771561 at 6/11. Its derivative is
+r⁴(30−24r)−80r³+90r(1−r)+15, at least −640/27+20+15>0.
+This proves Δ≥0 on the second interval as well.
+
+The proof uses no subdivision certificate. Both identities are ordinary
+polynomial expansions. The optional script algebra.py independently checks
+them by exact rational interpolation after clearing denominators.

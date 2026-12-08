@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Quantitative equalization for the Janson--Knuth conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}Quantitative equalization in three passes}\par
+\medskip
+\noindent{\large A pointwise sign bound for first gaps from 60 through 1000}\par
+\bigskip
+\noindent
+Let $n=mh+b$, $m\ge1$, $0\le b<h$, and let $h>g\ge4$ be coprime.
+For a uniform permutation, let $I_3$ count inversions after complete
+passes of gaps $h$ and $g$. For each $1\le d<g$ write
+\[
+ N=h-1,\quad p=d/g,\quad q=\lfloor hp\rfloor,\quad
+ f_d(x)=\E|\Bin(N,x)-q|,\quad B=\sum_{d=1}^{g-1}f_d(d/g).
+\]
+\textbf{Theorem.} For $60\le h\le1000$ and all such $n,g$,
+$\E I_3<n B/2$. This is a range of the second conjecture in
+\href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}.
+The proof uses the companion integer certificate for the aggregate
+linear term and two new calculations described in Sections 7--8.
+
+\hd{1. Counters and the linear term}
+\noindent
+Use independent uniform keys, tag a uniform original site and condition
+on its key $t$. First-pass column $i$ has $M_i=m+\ind_{i<b}$ sites,
+$0\le i<h$. The tag column $a$ has probability $M_a/n$.
+Set $v_i=ih^{-1}\bmod g$ and take independent phases
+\[
+ C_i=v_i+\Bin(M_i-\ind_{i=a},t)\pmod g.
+\]
+Let $Q_d$ count the other phases in $C_a+\{1,\dots,d\}$, and put
+$F(t)=\sum_d\E|Q_d-q|$. Then $\E I_3=(n/2)\int_0^1 F(t)\,dt$.
+Indeed, for physical residues $J=h C_a\bmod g$, $J'=J+hd\bmod g$,
+the arc $J+h\{1,\ldots,d\}$ contains
+\[
+ \left\lfloor\frac{J+hd-x}g\right\rfloor-
+ \left\lfloor\frac{J-x}g\right\rfloor\in\{q,q+1\}
+\]
+sites of $[x,x+h)$, by telescoping. At $x=0$ this is $q+\ind_{J>J'}$.
+Starting at $i$, advance each physical counter by $h$ for each smaller
+key in its column. Each departure from $J$ adds one and each departure
+from $J'$ subtracts one. The tag ends outside the arc. Thus $Q_d-q$
+equals the number of slots before the tag in chain $J'$ after the second
+pass minus the smaller-key count in that chain. Its magnitude counts
+inverted partners. Each inversion has two endpoints.
+
+The input from the companion note \emph{The linear term for unequal
+columns} is the following inequality for every $t$ in the stated range,
+with the actual tag weights.
+\begin{equation}
+ \sum_{d=1}^{g-1}\frac{f'_d(p)}{N}\big(\E Q_d-Np\big)\le0 .
+ \label{lin}
+\end{equation}
+\newpage
+\hd{2. Pairing directions and disposing of short columns}
+\noindent
+Take $d\le g/2$ and complement the count for direction $g-d$
+among the $N$ unmarked columns. Its threshold becomes $q$ since
+$\lfloor h(1-p)\rfloor=N-q$. Its arc becomes $C_a+\{1-d,\ldots,0\}$.
+Thus in the paired average the arc starts after $j=C_a$ or $C_a-d$
+with equal probabilities. Give this average multiplicity two if $2d<g$
+and one otherwise. Both the absolute loss and the linear term transform
+this way since $f_{g-d}(1-x)=f_d(x)$. Fix the tag, its count and the arc.
+Let $z_i$ be the unmarked hit probabilities, $\mu=\sum_{i\ne a}z_i$,
+and $Q$ the independent Bernoulli sum with these probabilities.
+
+Restore a fresh full column at the marked location. To sum the marginal
+probabilities, use common shifts $Y\sim\Bin(m,t)$ and
+$Z\sim\operatorname{Bernoulli}(t)$ independently for the basic count
+and the extra trials. The physical counters fill $h$ consecutive sites
+starting at $hY+bZ$ modulo $g$. Thus the full count is $q$ or $q+1$,
+and deleting one marginal gives $|\mu-q|\le1$.
+
+\sub{Short columns.}
+If $h<2g$ and $m\le6$, the following direct argument suffices.
+Each variance in $\V Q$ is half a disagreement probability. Sum these
+using independent copies $(Y,Z),(Y',Z')$ of the common shifts.
+All offsets in phase steps lie in an interval of width at most
+$W=|Y-Y'|+\ind_{Z+Z'>0}$. For $t\le1/2$, at either boundary of the
+arc only $W$ consecutive initial phases can cross. Each appears at most
+twice. With $y$ the quantile function of $Y$,
+\[
+ \E|Y-Y'|=2\int_0^1(2u-1)(y(u)-\E Y)\,du
+ \le 2\sqrt{mt(1-t)/3}.
+\]
+This follows by integrating over two uniforms and using Cauchy--Schwarz.
+Hence $\V Q\le2\E W\le2\sqrt2+3/2$, giving
+$\E|Q-q|\le\sqrt{2\sqrt2+5/2}<0.30\sqrt{60}$.
+On the other hand,
+\[
+ \frac{B}{(g-1)\sqrt h}\ge
+ \sqrt{\pi/32}\sqrt{1-1/h}-\frac{\sqrt{2\pi}}{4\sqrt{h(h-1)}}>0.30 .
+\]
+For completeness, putting $v=Np(1-p)$, integrate
+$(1-\cos(l\theta))/(1-\cos\theta)$ over $[0,\pi]$ to obtain $\pi|l|$
+for integral $l$. For $l=\Bin(N,p)-q$, the expected cosine is at most
+$e^{-v(1-\cos\theta)}$ by the characteristic function. Integration by
+parts with primitive $-\cot(\theta/2)$ and $x=2\sin(\theta/2)$ gives
+$f_d(p)\ge(2v/\pi)\int_0^2\sqrt{1-x^2/4}\,e^{-vx^2/2}\,dx
+\ge\sqrt{2/\pi}(\sqrt v-1/(4\sqrt v))$, by integrating the lower bound
+$1-x^2/4$ to infinity. Since $p$ is the mean of the $d$th order statistic
+of $g-1$ uniforms, Jensen and the uniform mixture of those order statistics
+give averages at least $\pi/8$ for $\sqrt{p(1-p)}$ and at most $\pi$ for
+its reciprocal. This proves the display. Reversal of positions and
+complementation of keys commute with both passes, so $F(t)=F(1-t)$.
+\newpage
+\hd{3. Lower bounds for individual atoms}
+\noindent
+We give the details used in quantifying the gain from equalization.
+For an independent Bernoulli sum $X$ of integer mean $k$ and variance $w$,
+\begin{equation}
+ \Pr(X=k)\ge\frac1{\sqrt{2\pi(w+1/4)}}.\label{atom}
+\end{equation}
+Fix the number of trials and the mean, and minimize
+$\Pr(X=k)\sqrt{w+1/4}$ over this compact set. The atom is positive since
+the support consists of consecutive integers containing the mean.
+At a fixed sum of two parameters, both the probability and $w$ are
+affine in their product and $w$ has slope two. The log of the objective
+is strictly concave in the product. Thus two distinct interior parameters
+cannot occur at a minimum, since their product lies strictly between
+the feasible endpoints. After removing deterministic terms, a minimizer
+is deterministic or binomial with integer mean. The former is immediate.
+
+For the latter let the numbers of successes and failures at the mean
+be $k',l'>0$, so $w=k'l'/(k'+l')\ge1/2$. Stirling's formula with
+logarithmic remainder $0<r_s<1/(12s)$ at $s!$ gives a lower bound
+$e^{-1/(12w)}/\sqrt{2\pi w}$ for the central atom. Since
+$e^{1/(6w)}\le1/(1-1/(6w))\le1+1/(4w)$, this proves \eqref{atom}.
+We also use the matching upper bound $1/\sqrt{2\pi w}$, since $r_s$
+decreases. To verify these remainder facts, Stirling's limit gives
+$r_s\to0$, and
+\[
+ r_s-r_{s+1}=(2s+1)\operatorname{atanh}(1/(2s+1))-1
+ =\sum_{i\ge1}\frac{(2s+1)^{-2i}}{2i+1}
+ <\frac1{12s(s+1)} .
+\]
+Sum from $s$ to infinity.
+
+\sub{Moving the mean to the target.}
+Suppose now that $X$ has $k+l$ trials, variance $v>2$ and
+$|\E X-k|=e\le2$. Its support endpoints are at distances at least $v$
+from its mean, by summing $p_i(1-p_i)\le\min(p_i,1-p_i)$ over the
+nondeterministic trials. Exponential tilting by $e^{\lambda X}$ preserves
+independence and reaches mean $k$ at a finite parameter. Indeed the mean
+is continuous with derivative equal to the positive variance and tends
+to the support endpoints. The derivative of the variance in $\lambda$
+is $\sum_i p_i(1-p_i)(1-2p_i)$ at the tilted probabilities. Thus variance
+is 1-Lipschitz as a function of the mean.
+
+The logarithmic increase in the target mass is the integral of $k-\E_\lambda X$
+in $\lambda$ along this tilt. Using $x$ for the distance already moved
+by the mean bounds the increase above by
+\[
+ \int_0^e\frac{e-x}{v-x}\,dx\le
+ 2-(v-2)\log\frac v{v-2}\le\frac2{v-1},
+\]
+since $\log(v/(v-2))=2\operatorname{atanh}(1/(v-1))\ge2/(v-1)$.
+The tilted variance is at most $kl/(k+l)$ by concavity of $p(1-p)$.
+Thus \eqref{atom} gives a lower bound on the original atom after
+multiplication by $e^{-2/(v-1)}$ with $w$ replaced by $kl/(k+l)$.
+\newpage
+\hd{4. Quantifying the gain from equalization}
+\noindent
+For the conditional experiment in Section 2 define
+\[
+ k=q-1,\qquad l=h-q-2,\qquad w_*=\frac{kl}{k+l},\qquad
+ V_*=\frac{k(N-k)}N .
+\]
+Here $k,l\ge0$ and $k+l=N-2$. Put
+\[
+ \delta=\mu-Np,\quad u=\mu/N,\quad G=\sum_{i\ne a}(z_i-u)^2,
+ \qquad M=\begin{cases}(2\pi w_*)^{-1/2}&kl>0,\\1&kl=0.\end{cases}
+\]
+Define
+\[
+ b(v)=\begin{cases}\exp(-2/(v-1))&v>2,\\0&v\le2,\end{cases}\qquad
+ \gamma=\frac{\int_0^1 b((1-x)V_*-1/2)\,dx}{\sqrt{2\pi(w_*+1/4)}}.
+\]
+We claim the pointwise bound
+\begin{equation}
+ \E|Q-q|\le f_d(p)+\frac{f'_d(p)}N\delta+M\delta^2-\gamma G .
+ \label{gain}
+\end{equation}
+First $f_d''(r)=2N(N-1)\Pr(\Bin(N-2,r)=k)$ by taking two forward
+differences. The mass is maximized at $r=k/(k+l)$ and is at most $M$
+by Section 3, including the trivial endpoint bound. Taylor's formula
+at $p$ proves the upper bound on $f_d(u)$ consisting of the first
+three terms in \eqref{gain}.
+
+Interpolate each unmarked probability by $z_i(s)=u+s(z_i-u)$ for
+$0\le s\le1$ and let $H(s)$ be the corresponding absolute loss in
+expectation. Writing $Q_{-ij}(s)$ for the sum omitting two unmarked
+terms, differentiation gives
+\[
+ H'(s)=-\frac{2s}{N}\sum_{i<j}(z_i-z_j)^2
+          \Pr(Q_{-ij}(s)=k).
+\]
+Indeed $\sum_i(z_i-u)\partial_i H$ equals
+$N^{-1}\sum_{i<j}(z_i-z_j)(\partial_i H-\partial_j H)$, where the
+partials are taken in the Bernoulli parameters. The difference of the
+partials is $2(z_j(s)-z_i(s))\Pr(Q_{-ij}(s)=k)$.
+
+The variance before omitting the pair is $Nu(1-u)-s^2G$.
+Since $G\le Nu(1-u)$ and $q-1\le\mu\le q+1$ with $q\le N/2$,
+this is at least $(1-s^2)V_*$. Removing two trials lowers variance by
+at most $1/2$ and leaves the mean within two of $k$. The atom estimate
+of Section 3 therefore applies whenever $(1-s^2)V_*-1/2>2$,
+and zero always suffices otherwise. Integrate with $x=s^2$, using
+$\sum_{i<j}(z_i-z_j)^2=NG$, to obtain \eqref{gain}.
+\newpage
+\hd{5. The mean correction averaged over a direction pair}
+\noindent
+Hereafter put $m_0=7$ if $h<2g$ and $m_0=1$ otherwise, and assume
+$m\ge m_0$ by Section 2. Write
+\[
+ r=h\bmod g,\quad C=\lceil h/g\rceil,\quad
+ \rho=\frac{m_0(h-r)}{m_0h+g},\quad K=(C+1/m_0)g/h,\quad
+ \alpha=|1-t+te^{2\pi i/g}|^m>0 .
+\]
+Convolution by the law of $Y=\Bin(m,t)$ on the cycle contracts
+the Euclidean norm of a centered function by a factor at most $\alpha$,
+by Parseval, since every nonconstant Fourier multiplier has modulus at
+most $\alpha$. Put $V=\{hp\}(1-\{hp\})$, with braces denoting fractional
+part. Let $X_j$ be the sum of all $h$ full column hit probabilities in
+the arc starting after $j$, minus $hp$. Under uniform $j$ it has mean zero
+and variance at most $V\alpha^2$. Indeed the initial counts are $q,q+1$
+of mean $hp$. By the common shifts in Section 2 these counts are smoothed
+by $Y$ and an independent shift $b h^{-1}Z$ in phase coordinates.
+
+\sub{Actual weights.}
+For either orientation $\rho/g\le\Pr(j=z)\le K/g$ at each phase $z$.
+For the common weight $m$ on all columns, use a common marked
+$\Bin(m-1,t)$ shift and a common extra bit for the long columns.
+The initial physical sites occupy $[0,h)$ or $[b,b+h)$ before the
+common binomial shift. The remaining unit weights of the long columns
+give a translated run of length $b$. Thus the density relative to uniform
+is between
+\[
+ \frac g n\big(m\lfloor h/g\rfloor+\lfloor b/g\rfloor\big)
+ \quad\text{and}\quad
+ \frac g n\big(mC+\lceil b/g\rceil\big).
+\]
+Writing $b=ag+c$, $0\le c<g$, the lower bound is at least
+$m(h-r)/(mh+g)$ since $h-r\le h$. The upper bound is at most
+$(C+1/m)g/h$ since $\lceil b/g\rceil\le b/g+1$ and $C\ge h/g$.
+This proves the claim.
+
+Let $B_a$ denote the fresh marked-column hit probability minus $p$,
+so $\delta=X_j-B_a$. By Section 7, for each fixed marked column
+and marked smaller-key count, the average over the two orientations
+of $B_a^2$ is at most $\beta\alpha^2$, where $\beta=.63$ for $g<15$
+and $.52$ otherwise. Within one length group and for each fixed marked
+count and orientation, $B_a$ is constant in the column index. The sum
+of $X_j$ over that group has magnitude at most $g\alpha\sqrt V/2$.
+Indeed remove complete cycles and center the indicator of the remaining
+distinct phases. Its Euclidean norm is at most $\sqrt g/2$.
+Cauchy--Schwarz gives the bound.
+\newpage
+\hd{6. A lower bound on the spread of the probabilities}
+\noindent
+Averaging the absolute value of $B_a$ over the orientations costs at most
+$\sqrt\beta\,\alpha$. Applying the group bound on page 5 to both types,
+with respective per-column weights $m/n,(m+1)/n$, gives
+$2|\E X_j B_a|\le(2m+1)g\alpha^2\sqrt{V\beta}/n$.
+Together with $\E X_j^2\le K V\alpha^2$ this implies
+\[
+ \E\delta^2\le D\alpha^2,\qquad
+ D=KV+\beta+(2+1/m_0)(g/h)\sqrt{V\beta}.
+\]
+
+Let $x_v=\Pr(v+Y\in\{1,\ldots,d\}\bmod g)-p$. Its mean square
+over the cycle is at least $A_1\alpha^2$, where
+\[
+ A_1=2\left(\frac{\sin(\pi p)}{g\sin(\pi/g)}\right)^2.
+\]
+These are the two first Fourier modes by the geometric sum formula.
+Also $\sum_v(x_v-x_{v+1})^2\le2\alpha^2$, since the first difference
+of the original arc indicator is centered with squared norm two.
+
+Consider the sum of squared deviations from $p$ over all $h$ full columns.
+For short columns the deviation is $x_{v_i-j}$. For a long column use
+\[
+ ((1-t)x_v+tx_{v+1})^2=(1-t)x_v^2+tx_{v+1}^2
+                   -t(1-t)(x_v-x_{v+1})^2,\qquad v=v_i-j.
+\]
+The negative correction summed over long columns has magnitude at most
+$C\alpha^2/2$, by the multiplicity bound $C$. The other terms form
+a convex combination of the squared sums over physical runs $[0,h)$
+and $[b,b+h)$, each translated by the arc start. The complete cycles
+contribute at least $(h-r)A_1\alpha^2$. Averaging $j$ for each orientation
+gives at least $\rho r A_1\alpha^2$ from the remaining $r$ sites by
+the density lower bound. Deleting the restored column subtracts $B_a^2$.
+Recentering the other probabilities at their own mean subtracts
+$\delta^2/N$. Thus
+\[
+ \E G\ge R\alpha^2,\qquad
+ R=\max\{0,(h-r+\rho r)A_1-C/2-\beta-D/N\}.
+\]
+
+\sub{Conclusion.}
+Put $w_d=2$ for $2d<g$ and $w_d=1$ for $2d=g$. Section 8 verifies
+\begin{equation}
+ \sum_{1\le d\le g/2} w_d(\gamma R-MD)>0 . \label{cert}
+\end{equation}
+Averaging \eqref{gain} and using \eqref{lin} now gives $F(t)<B$ since
+$\alpha>0$. Integration proves the theorem.\hfill$\square$
+\newpage
+\hd{7. The two finite calculations}
+\noindent
+\sub{The deleted probability.}
+For each fixed tag column and marked count, the two possible fresh-column
+hits have probabilities $a_1,a_2$ with $a_1+a_2\le1$, by disjointness.
+Thus the pair average of $B_a^2$ is at most $1/2-p(1-p)$ by convexity on
+the triangle. It suffices to consider
+$\alpha^2\le y=(1/2-p(1-p))/\beta<1$.
+For $1\le j<g$ put $r_j=\sin^2(\pi j/g)/\sin^2(\pi/g)$.
+The $j$th multiplier of a full column has modulus at most $\alpha^{r_j}$
+since $1-r_j x\le(1-x)^{r_j}$ for $x=4t(1-t)\sin^2(\pi/g)$,
+and an extra trial only contracts. Thus in either orientation
+\begin{equation}
+ |B_a|/\alpha\le
+ \sum_{j=1}^{g-1}\frac{|\sin(\pi jp)|}{g\sin(\pi j/g)}
+                   y^{(r_j-1)/2}\le\sqrt\beta .\label{env}
+\end{equation}
+The first inequality is Fourier inversion. For the second run
+\texttt{python3 envelope.py}, which uses rational bounds as follows.
+
+Pair frequencies $j,g-j$, counting a midpoint once. For $4\le g<32$
+check all $p=d/g\le1/2$ directly. For $g\ge32$ and $1\le j\le g/2$
+the denominator $g\sin(\pi j/g)$ is at least $a_j=32\sin(\pi j/32)$
+for $j\le16$, and at least $a_j=2j$ thereafter. The first bound follows
+since $\sin x/x$ decreases on $(0,\pi/2]$, by differentiating, and the
+second by concavity. Thus $r_j\ge(a_j/\pi)^2$. Use all terms up to
+$j=64$ twice with these bounds, even when some are unnecessary.
+The tail is less than $10^{-8}$ since $y\le25/26$,
+$r_j\ge0.4j^2$ and $(0.4j^2-1)/2\ge844+26(j-65)$ for $j\ge65$.
+For instance the geometric sum is at most
+$(25/26)^{844}/(65(1-(25/26)^{26}))$.
+On each interval $[i,i+1]/1000$, $0\le i<500$, use the decreasing
+$y$ at the left endpoint and increase the absolute numerator there by
+$\pi j/1000$, capping it at one.
+
+The script floors a lower bound on $16r_j$ and subtracts 16, replacing
+negative values by zero. Raise an upper bound on $y^{1/32}$ to this
+integer power, rounding upward on the $10^{-8}$ lattice. Binary search
+uses exact integer powers to enclose the root. All products and positive
+ratios bounding the summands are rounded upward. The script checks
+the square of the resulting sum against $\beta$, including the tail.
+\newpage
+\hd{8. Directed integer arithmetic and reproduction}
+\noindent
+Both scripts bound $\pi$ between $3.141592653$ and $3.141592654$.
+These decimals follow, for example, from ten terms of the alternating
+arctangent series with the next-term error at $1/5$ and $1/239$ in
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$. Sines reduce to $[0,\pi/2]$.
+Use the alternating Taylor polynomials through degrees 15 and 17
+at the lower argument, adding the argument error to the upper result
+by the unit Lipschitz bound. In \texttt{bounds.cpp} the argument is
+rounded down on the $10^{-9}$ lattice, so adding two units suffices.
+The positive Taylor term magnitudes are propagated with outward rounding
+before assigning their signs.
+
+\sub{The comparison across directions.}
+Compile and run the second certificate with assertions enabled.
+\begin{verbatim}
+g++ -std=c++17 -O3 bounds.cpp -o bounds
+./bounds 60 1000
+\end{verbatim}
+It checks \eqref{cert} in units of $P^{-2}$ for $P=10^6$. In units
+of $P^{-1}$ it rounds $M$, $\sqrt{V\beta}$ and $D$ upward, and
+$h-r+\rho r$, $A_1$ and $R$ downward. Square roots use binary search
+on integers. For $M$ use $2\pi>6.2831$ and for the denominator of
+$\gamma$ use $2\pi<6.2832$.
+
+To lower bound the integral defining $\gamma$, round $V_*$ down to a
+multiple of $1/100$ and use a right sum of 100 equal intervals.
+The integrand decreases in $x$ and increases in $V_*$. At a positive
+term with $v=(1-x)V_*-1/2>2$, use
+\[
+ e^{-2/(v-1)}\ge\left(1-\frac{2}{16(v-1)}\right)_+^{16}.
+\]
+Round the subtracted quantity up, and square four times rounding down.
+Multiply the lower sum by the lower bound for $(2\pi(w_*+1/4))^{-1/2}$.
+The final pairing and summation use exact signed integers.
+
+\sub{Widths and results.}
+The sine recurrence has argument at most $1.571\cdot10^9$ in integer
+units. Its largest multiplication is below $4\cdot10^{18}$. The
+sine-ratio squares and the scaled numerators for the two atom estimates
+use signed 128-bit arithmetic. For the other operations $V_*\le250$,
+$C\le250$, $D<4$, $R\le1000$, and $M,\gamma\le1$. Even the crude
+bound $1000(1000+4)P^2$ for the final sum fits signed 64-bit arithmetic.
+The recorded run checks 301,068 coprime pairs and 50,604,695 paired
+directions. The smallest lower bound in \eqref{cert} divided by $g-1$,
+rounded down to units of $10^{-12}$, is $3\,116\,751\,001$ units
+at $(h,g)=(60,37)$. The output files are \texttt{envelope.log}
+and \texttt{bounds.log}.
+\end{document}

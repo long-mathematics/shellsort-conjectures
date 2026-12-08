@@ -1,0 +1,67 @@
+Two residual columns of different lengths
+
+Claim. In addition to the cases g | b or g | (h−b), the same paired tangent
+comparison holds if h ≡ 2 and b ≡ 1 modulo g. Assume h>g>1 are coprime,
+n=mh+b with m≥1 and 0≤b<h. Here g is odd, g=2l+1, and u=h^{-1} mod g=l+1.
+Combining with the unequal-column linear certificate proves the sign for
+these remainders through h=1000. Above this range use Theorem A for g≥4
+and the earlier small-gap results otherwise.
+
+Factor out all complete g-cycles from the two column runs. Exactly two
+columns remain, one long and one short. Their phases, after a common
+translation, are 0,u respectively. Fix a paired direction 1≤d≤l, put
+p=d/g, and consider the residual full and marked polynomials, each monic.
+The full one is G(X)=X²−2pX+y. The marked one is D(X)=X−w, where w is the
+success probability when a uniformly marked site in the two columns is
+paired over the two orientations. We prove G(w)≤0.
+
+Let I={1,...,d} and J={1−d,...,d} in Z/g. A relative phase U contributes
+one half of the indicator of J to this paired success probability. Let
+Z be the difference of two independent Bin(m−1,t) counts, a=t(1−t), and
+A_j=Pr(u+Z+j in J)/2 for j=0,1,−1. The law of Z is symmetric decreasing
+in cyclic distance, by the argument for the operator T in equal.tex.
+The complement of J is the centered interval u+{−(l−d),...,l−d}.
+Thus A_1=A_{−1}≥A_0. Indeed shifting a centered interval by a single
+step replaces a boundary mass with one no closer to the center.
+
+For a long tag the relative phase has law u+Z+Ber(t)−Ber'(t), where
+all variables on the right are independent. Thus
+    w_L=(1−2a) A_0 + 2a A_1.
+For a short tag the relative phase is −u+Z+Bin(2,t)=u−1+Z+Bin(2,t)
+modulo g, giving
+    w_S=2a A_0 + (1−2a) A_1.
+The true conditional tag weights yield
+    w=((m+1)w_L+m w_S)/(2m+1)=(1−2τ) A_0+2τ A_1,
+    τ=(m+2a)/(2(2m+1)).
+Since a≤τ≤1/4, w≥w_L. Also w≤p, because adding a symmetric step with
+probabilities τ,1−2τ,τ to Z preserves the decreasing profile, and J
+selects the 2d sites farthest from u. These inequalities include m=1
+and both endpoints of the t interval.
+
+For the constant coefficient y, condition on the two full independent
+phases and average the common arc translation. If their difference is z,
+the number of translates of I containing both is K(z)=(d−dist(z,0))_+.
+With U=u+Bin(m,t)−Bin'(m,t) the full difference has law U−Ber(t),
+independently. The symmetry U equal in distribution to 1−U follows from
+2u=1 modulo g. Hence K(U−1) and K(U) have the same expectation. Put
+a_j=Pr(U=j)=Pr(U=1−j), j=1,...,d. Then
+    w_L=Σ a_j,        y=(1/g)Σ (2d−2j+1)a_j.
+The masses increase with j since the law is decreasing away from u.
+The other factors decrease and sum to d². The reversed Chebyshev sum
+inequality gives y≤p w_L. Therefore
+    G(w)=w²−2pw+y ≤ w²−p w ≤0.
+The residual roots are real, with w between them, and both lie in [0,1]
+since G is an average of products with two factors whose roots lie there.
+Thus D/G has only simple poles with nonnegative residues of total one,
+also when G has a repeated root and one factor cancels.
+
+In the full problem the ratio is a convex combination of the component
+ratios weighted by their site counts. A full cycle is independent of the
+translation even in its paired marked polynomial. The residual marking
+therefore factors exactly, without asserting independence of translations.
+Each complete-cycle contribution at a simple extreme has weight at most
+half its component mass, by disjointness of endpoint events. There is at
+least one complete cycle with at least gm≥2m+1 sites, so the entire
+residual mass is at most 1/2. A simple extreme can belong to only one
+component. This proves the required extreme-residue bound. Compression
+and the tangent theorem now apply to the actual site weights.

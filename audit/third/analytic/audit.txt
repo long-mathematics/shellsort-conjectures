@@ -1,0 +1,58 @@
+Independent audit of ranges.tex and Hibbard's table
+8 December 2026. Reviewed repository commit 01eabde54b513b080fc860931ed379637eb18282.
+
+Findings
+
+I found no substantive mathematical defect in the committed claims. The 4.5 times 10^22 cutoff can be reduced below 10^10 by a shorter comparison with equal-length columns, given below. I have not verified every remaining size.
+
+Sections 1–4. The reversal identity works even when some columns are empty. In the slope proof the two mass-ratio recurrences and the change-of-sign argument give the stated estimates for k≥l and k≤l. At k=1 or k=N−1 only one ratio comparison may be available and the residual tail has the required sign. Reflection uses coprimality to ensure hp is nonintegral. The upper bound on the covariance follows from the adjacent pair of Fourier atoms, with a factor of two cancelled by the cosine Jacobian. The lower bound follows from integration by parts with primitive −cot(θ/2). The endpoint estimate at h=1000 is greater than .074985 or .049483 according to the range of g. With the rounded estimates .0749 and .0494 the final margins are .05957 and .01771, so the strict .017 claim is safe. The Parseval split also checks at the exceptional g=4 cases m=2,3, where its upper bounds are .134044 and .125230.
+
+Sections 5–7. The total-variation contraction, Taylor 8T² bound and integrated tail all check. In the interpolation in 1/k the second-order score involves k+1 Bernoulli variables and indeed pairs with a difference evaluated on k−1 others. Summing oscillations over all columns gives 2A even with wrap-around. The ellipse exponent uses (n−1)τ≤h(S+1). The moment recurrence includes the total rounded weight, which controls both the low modes and the high-frequency truncation. I checked each operation of all_sizes.cpp against the stated downward recurrence. The conversion to a hit and miss pair uses the rounded distribution total, the complementary orientation uses the correct endpoint, and the descending coefficient indices preserve the old input. Integer widths suffice. The 64-bit unscaled h(k+1)+b expression is actually evaluated in signed int, where 18×100000000+17 still fits. Production k values are much smaller.
+
+I regenerated all 66 grids and independently tested their 31,066 samples, exact moment errors, coverage, benchmark values, thresholds and recorded output headers in check.py. I reproduced the first five pairs with a fresh C++ build and all 60 direct rational node checks. The minimum logged excess is 0.01030286652569, attained in the rerun subset. I did not repeat the entire 66-pair C++ run. I checked the larger equal-length linear checker against the exact error bounds in linear.txt, including the sliding sums and signed widths. Its full computation was not repeated in this audit.
+
+Sections 8–10. At zero the inversion cost of tag i is i modulo g and averaging gives the stated formula. The binomial atom maximum at q/N is at most one half by the two neighbor ratios. The triangular lower bound and the passage to the common fixed-gap limit are valid. The comparison with equal lengths correctly uses b/n as the replacement fraction for the tag law and the integrated error is bounded by Ahg^4/(2k). The displayed normalized endpoint estimate at h=19 is .156378. The integral cutoff m≤45h²g⁴ follows by integrality, since m−1 is strictly below that integer.
+
+Hibbard. I checked Pang's paper arXiv:2612.04763v1 from the source PDF, Lemmas 3.2, 5.3, 5.4 and equations (12), (47)–(49). Every chain count is on the actual prefix and all its pairwise covariances are nonnegative. The resulting mean footrule bound, charge at g=(h−1)/2, deterministic two-coin estimate and geometric split all follow. The proposed integral bound would imply the stated five-fourths estimate but is not established here. The Hibbard deduction is a valid upper bound without a priority claim.
+
+Proposed strengthening of the finite reduction
+
+Keep the note's notation and assume 19≤h≤999, 4≤g<h, gcd(h,g)=1, m≥1. Put C=ceil(h/g), L=C+1 and T=T_m. I claim that
+
+  |F(t)−F₀(t)| ≤ 4(g−1) T (L t+b/n).                            (a)
+
+Here F₀ is the equal-length law with the same m. Fix a direction, a tag column and its phase j. For each full length-m column write P_i(z)=Pr(i h^(-1)+Bin(m,t)=z mod g). Extending an unmarked column changes its arc probability by t(P_i(j)−P_i(j+d)). The expected absolute value is 1-Lipschitz in the individual probabilities by coupling. At each fixed z the sum over i of |P_i(z)−1/g| is at most 2CT since no phase occurs more than C times. Thus removing all extra unmarked trials costs at most 4CtT.
+
+With the unmarked trials now all of length m, the conditional cost as a function of the tag column and phase has oscillation at most 4T. Indeed, restore all h length-m arc probabilities, including a fresh probability at the marked location. The sorted lists for any two phases interlace by the elementary superlevel-set argument of interlace.txt at c=1 and z=0. No hyperbolicity or marked derivative result is needed. Their coordinatewise discrepancies sum to at most the full span, at most 2T, because corresponding rank intervals have disjoint interiors. Deleting a possibly different entry from each list increases a matching's total absolute discrepancy by at most the distance between the two deleted values, at most 2T. This follows by joining their former partners and applying the triangle inequality. The tag's extra Bernoulli trial therefore costs at most 4tT. Replacing the column weights costs at most 4T b/n by the same oscillation. This proves (a), including when m=1.
+
+Set a=√(π/32)√(1−1/h)−√(2π)/(4√(h(h−1))). Thus B/((g−1)√h)≥a. For h≥40 set (e,Q)=(2,1). For h≤39 set (e,Q)=(1,4). In the latter case, the common-copy argument in (3) yields V≤C E W≤2C√((m+3)t/3), by counting each phase with multiplicity at most C. Here C≤2h/g. In the former case use (3) directly. Thus in both cases
+
+  F(t)/((g−1)√h) ≤ √(e/h+2√(s/3)),      s=Q(m+3)t/g²,
+
+by Cauchy–Schwarz and |μ−q|≤1. Put u=a²−e/h>0 and c=u³/(8a). Use the actual unequal-length cost on 0≤s≤3u²/4. The deficit is positive in the interior. If the window covers the whole half interval we are done. Otherwise the saving divided by (g−1) is at least
+
+  √h g² c / (Q(m+3)).
+
+Indeed the tangent to the radical at a² bounds the normalized saving below by (u−2√(s/3))/(2a), whose integral over that window is c. Outside the window use the equal-column pointwise sign and (a). As T≤2exp(−8mt/g²), the entire loss per direction is at most
+
+  4∫(Lt+b/n)T dt ≤ (L g⁴/8+g²)/m².
+
+In the last step b/n≤1/m. Consequently a failure would require
+
+  m < 3 + Q(L g²/8+1)/(√h c),                                     (b)
+
+because m²/(m+3)>m−3. For h ranges 19–39, 40–99 and 100–299, one may use c>.00000418, .0000201 and .000161 respectively. Each c is minimized at the left endpoint since a increases and (a²−e/h)^3/a increases in a and h. With Lg≤3h these ranges give n<4×10^9. For h≥300, c>.000292. If g≤9 then Lg²≤10h and (b) suffices.
+
+Finally suppose h≥300 and g≥10. If m<4g² then n<4×10^9. Otherwise y=m/g²≥4 and Section 4 gives
+
+  T≤√(3/2) exp(−14.25 y min(t,1/4)).
+
+Indeed the clipped majorant is bounded by this exponential on either side of its switch at log(3/2). Therefore
+
+  y²∫₀^{1/2} t T dt ≤ √(3/2) [1/(14.25)²+(3/32)·16 exp(−14.25)] < 1/160,
+
+since y² exp(−14.25y/4) decreases for y≥4. This replaces Lg²/8 by Lg²/40 in (b). With Lg≤3h, c>.000292 and h≤999, the resulting n is below 8.2×10^9. In particular all cases admit the simple global bound n<10^10.
+
+Reproduction
+
+Run python3 ../../ranges/grid.py 5 18 | python3 check.py from this directory. check.log records the independent checks. subset.log and spot.log are the fresh C++ and rational checks described above.

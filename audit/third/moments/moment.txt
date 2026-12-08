@@ -1,0 +1,72 @@
+A Fourier test for the aggregate nonlinear remainder
+
+Fix h,g,b. Write N=h−1, e_i=[i<b], n=mh+b and v_i=ih^{-1} mod g.
+Use M_d and c_d from the conditional inequality, so the remainder beyond
+the constant and linear terms is at most
+    M_d δ_d² − c_d Σ_{j≠i}(p_{jd}−μ_d/N)²
+  = (M_d+c_d/N)δ_d² − c_d Σ_{j≠i}(p_{jd}−d/g)².                 (1)
+Here i is the tagged column, J is its phase, p_{jd} is the probability
+that the full column j hits J+{1,...,d}, μ_d=Σ_{j≠i}p_{jd} and
+δ_d=μ_d−Nd/g. We bound the sum of (1) over all directions, averaging
+over the tag and its phase. Conditioning on an individual phase need
+not give a nonpositive remainder.
+
+Fourier coefficients
+
+Set ω=exp(2πi/g), z_k=1−t+tω^k and
+    T_{dk}=g^{-1}Σ_{a=1}^d ω^{−ka}.
+Frequency subscripts are taken modulo g. For nonzero k,l put
+    A_{kl}=Σ_d (M_d+c_d/N) T_{dk} T_{dl},
+    C_{kl}=Σ_d c_d T_{dk} T_{dl},
+    P_{jk}=ω^{kv_j} z_k^{1+e_j},      R_{ir}=ω^{rv_i} z_r^{e_i},
+    S_{ik}=Σ_{j≠i}P_{jk},             U_{ikl}=Σ_{j≠i}P_{jk}P_{jl}.
+The products are ordinary products, without conjugation. Indeed
+    p_{jd}−d/g=Σ_{k≠0} T_{dk} ω^{−kJ} z_k^{m−1} P_{jk}.
+For r=−k−l we have E[ω^{rJ}|i]=z_r^{m−1} R_{ir}.
+Squaring the conditional probabilities in (1) and then averaging thus
+gives the exact sum, multiplied by n/m, as the real quantity
+    Σ_{k,l≠0} (z_k z_l z_r)^{m−1} B_{kl}(t,1/m),                (2)
+where
+    B_{kl}(t,x)=Σ_i (1+e_i x) R_{ir}
+                     [ A_{kl} S_{ik}S_{il} − C_{kl} U_{ikl} ].
+This includes the genuine site weights, since (n/m)(m+e_i)/n=1+e_i/m.
+There is no division by a Fourier mode. The identity therefore includes
+vanishing modes and m=1, with zeroth powers equal to one.
+
+The coefficients B_{kl} are symmetric in k,l. For fixed x each has
+degree at most five in t, counting one possible tag trial and at most
+two extra trials in each of the two unmarked factors. Each coefficient
+is affine in x. It is enough to establish an upper bound of zero in (2)
+with x=0 and x=1, keeping its power m−1 fixed. Interpolation then gives
+the result at x=1/m.
+
+Prefix inequalities
+
+Write R(k)=min(k,g−k) for the frequency radius and
+    w_j=(1−4t(1−t)sin²(πj/g))^{m−1},    1≤j≤floor(g/2).
+These numbers are nonnegative and nonincreasing in j. For k+l=0, the
+multiplier in (2) is w_{R(k)}. For k+l≠0 its absolute value is at most
+    |z_k z_l|^{m−1} ≤ (w_{R(k)}+w_{R(l)})/2.
+By symmetry, summing these two half contributions over all ordered
+off-diagonal pairs gives a single row sum. Consequently (2) is at most
+    Σ_{k≠0} w_{R(k)}
+        [ Re B_{k,−k}(t,x) + Σ_{l≠0, l≠−k}|B_{kl}(t,x)| ].   (3)
+In particular the entry with l=−k retains its sign. The even midpoint
+k=g/2, when present, occurs only once.
+
+On a subinterval of [0,1/2] use the degree-five Bernstein basis after
+affine rescaling. Let β_{kl,q} be the corresponding coefficient of B_{kl}
+at index q=0,...,5. The coefficients on smaller subintervals follow by
+de Casteljau subdivision. Since the basis is nonnegative and sums to
+one, (3) is at most the Bernstein average of the same expression with
+each B_{kl} replaced by β_{kl,q}. In this averaging the w_j are evaluated
+at the actual t and stay fixed. For each q and x=0,1 it therefore suffices
+to check, for every radius s,
+    P_s=Σ_{0<R(k)≤s} [ Re β_{k,−k,q} + Σ_{l≠0,l≠−k}|β_{kl,q}| ] ≤ 0.
+Indeed with w_{floor(g/2)+1}=0 the weighted sum is
+    Σ_s (w_s−w_{s+1}) P_s ≤ 0
+by summation by parts. Thus finitely many interval and coefficient tests
+give the nonpositive averaged nonlinear remainder for all m≥1 at once.
+Any common positive rescaling of these tests, including division by g,
+is harmless. Reversal and complementation justify restricting the final
+cost comparison to the indicated half interval.

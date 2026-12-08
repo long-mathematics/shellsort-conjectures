@@ -1,0 +1,38 @@
+First gap at least the input length
+8 December 2026
+
+Theorem. Fix coprime h>g≥2. If the Janson–Knuth comparison holds at input length h, then it holds at every n≤h. In particular the decreasing-gap sign result for n≥h extends to all n≥1. Equality is possible when n<h, for example (n,h,g)=(2,3,2).
+
+1. Interleaving two chains
+
+Let A_m denote the expected inversion count after sorting two alternating columns of length m, and B_m the analogous expectation if the first has length m+1 and the second length m. We have A_0=B_0=0 and for m≥1
+    A_m = m 4^(m−1)/binom(2m,m),     B_m = 2(m+1)A_m/(2m+1).         (1)
+
+Here is a direct derivation. List the column labels in increasing key order as a walk taking steps +1 for the first column and −1 for the second. All such walks with the indicated numbers of steps are equally likely. At a cut after j keys let r be the walk height, so the actual count of first-column keys in that prefix is (j+r)/2. The alternating target count is ceil(j/2). The absolute difference is |floor(r/2)| since j and r have the same parity. Sum over all cuts. This is exactly the number of inversions between the two sorted columns. Indeed, the positions of the first-column labels in the two orders match increasingly, and each cut sees only one direction of crossing. Equivalently each first-column key changes order with as many second-column keys as the absolute displacement of its position.
+
+Let G_r(z) count arbitrary walks from zero to r by length. Write D=sqrt(1−4z²) and x=(1−D)/(2z). Then G_r=x^|r|/D by the recurrence G_r=[r=0]+z(G_{r−1}+G_{r+1}), which uniquely determines all coefficients by degree. Also z=x/(1+x²) and D=(1−x²)/(1+x²). To sum over cuts at r of walks ending at e, multiply G_r G_{e−r}. For e=0, pairing r and −r gives
+    Σ_{m≥0} binom(2m,m) A_m z^(2m)
+      = D^(−2) Σ_{r≥1} r x^(2r) = z²/(1−4z²)².
+For e=1, pair r≥1 with 1−r. The costs coincide and
+    Σ_{m≥0} binom(2m+1,m) B_m z^(2m+1)
+      = 2 D^(−2) Σ_{r≥1} floor(r/2) x^(2r−1)
+      = 2 D^(−2) x³/((1−x²)²(1+x²)) = 2z³/(1−4z²)².
+Extracting coefficients gives (1).
+
+2. The maximum over shorter lengths
+
+For n≤h the first pass does nothing. Let I(n) denote expected inversions after the single g-pass. For n=mg+r, 0≤r≤g, considering every pair of columns in the original interleaving gives
+    I(n)=binom(g−r,2) A_m + r(g−r) B_m + binom(r,2) A_{m+1}.      (2)
+This uses only the uniform relative order within each pair. For m≥1 the second difference in r is
+    A_{m+1}−2 B_m + A_m = (m+2) A_m/[m(2m+1)] > 0.
+For m=0 it equals A_1=1/2. Hence on any subinterval of [mg,(m+1)g] the expected count lies below the chord between its two endpoints. An upper bound I(n)≤nψ(h,g) at the endpoints suffices throughout. On [0,h] it is enough to test zero, the positive multiples mg<h, and h. Zero is immediate, and the endpoint h is the hypothesis. Note that I(n)/n need not increase at the first step beyond a multiple of g.
+
+3. The positive multiples
+
+Fix 1≤m with mg<h, and one direction d in {1,...,g−1}. Put p=d/g and q=floor(hp). Condition on the extra h−1−mg trials in Bin(h−1,p). For the first mg trials the equal-parameter vector dominates in convex order the vector with m(d−1) ones, 2m fair probabilities and m(g−d−1) zeros. Both have total md, and averaging any two probabilities at fixed sum increases a convex expectation by its nonnegative second difference. Repeating on the extremes converges to the constant vector. Since m is a median of X=Bin(2m,1/2), it follows that
+    E|Bin(h−1,p)−q| ≥ E|X−m| = m binom(2m,m)/4^m.
+The equality follows by telescoping (j−m)binom(2m,j)=m[binom(2m−1,j−1)−binom(2m−1,j)] over j>m and using symmetry. The last expression is at least A_m/m, since binom(2m,m)≥4^m/(2√m). This central binomial bound is exact at m=1 and follows by induction because (2m+1)/(2m+2)≥√(m/(m+1)).
+
+Summing the direction bounds and dividing by two gives
+    ψ(h,g) ≥ (g−1) A_m/(2m) = I(mg)/(mg).
+This proves the comparison at every required endpoint and completes the proof.

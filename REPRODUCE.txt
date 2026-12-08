@@ -1,4 +1,4 @@
-SHELLSORT CONJECTURES   |   7 DECEMBER 2026
+SHELLSORT CONJECTURES   |   8 DECEMBER 2026
 Research drafts for review. The originals in the literature are linked in the notes.
 No files from the supplied paper or other preprints are needed to rebuild the PDF.
 
@@ -98,3 +98,58 @@ Further checks with Python's standard library
 The bias certificate covers just the linear term at unequal lengths. The
 obstruction concerns a stronger sufficient condition, not the conjecture.
 Logs are next to the scripts. The baseline reviews are in audit/second.
+
+THIRD AUDIT AND UNEQUAL COLUMNS
+From the root build the five reports with
+    sh build-unequal.sh
+Start with reports/decreasing-gaps.pdf. It cites the earlier small-gap
+calculations and the all-length grid, reproduced above. The third audit
+index is audit/third/README.txt. Keep all Python and C++ assertions enabled.
+Use Python 3.10+, g++ with OpenMP and signed 128-bit integers, and a Bash
+shell. Thread counts are optional. Run in a scratch checkout to avoid
+leaving local binaries and intermediate files. From the repository root
+    set -eo pipefail
+    export OMP_NUM_THREADS=12
+    cd audit/third
+    g++ -std=c++17 -fopenmp -O3 linear/unequal.cpp -o /tmp/jk-unequal
+    /tmp/jk-unequal 3 1000 | diff - linear/unequal-check.log
+    python3 convex/envelope.py | diff - convex/envelope.log
+    g++ -std=c++17 -O3 convex/bounds.cpp -o /tmp/jk-bounds
+    /tmp/jk-bounds 60 1000 | diff - convex/bounds.log
+    python3 moments/scalar.py 19 59 | diff - moments/scalar.tsv
+    g++ -std=c++17 -O3 -fopenmp moments/fourier.cpp -o /tmp/jk-fourier
+    python3 moments/inputs.py | /tmp/jk-fourier | diff - moments/fourier.log
+The generator reads the checked scalar.tsv next to the script. The peak
+Fourier prefix in fourier.log is already enlarged by all rounding allowances.
+For the sanitizer runs add these flags to the compilation command
+    -fsanitize=undefined -fno-sanitize-recover=all
+The separate sanitizer transcript for the long linear sweep uses 995 1000.
+The other certificate calculations above use the Python standard library.
+
+Increasing gaps, still from audit/third
+    g++ -std=c++17 -O3 -fopenmp reverse/reverse.cpp -o /tmp/jk-reverse
+    /tmp/jk-reverse 4 999 | diff - reverse/reverse-all.log
+    python3 reverse/infinite.py 2 18 | diff - reverse/verified.log
+    python3 moments/inputs.py --reverse | /tmp/jk-fourier --reverse | diff - moments/reverse.log
+    ( cd h3
+      python3 constants.py
+      python3 grid3.py 4 49 > grid.in
+      g++ -std=c++17 -O3 -fopenmp all3.cpp -o all3
+      ./all3 < grid.in | diff - all3.log
+      python3 verify.py )
+The h3 grid uses SciPy, as does the earlier grid. The same warning about
+possible changes in the last digits applies. verify.py checks every
+reference minimizer using the regenerated grid and the local executable.
+
+Supplementary checks, still from audit/third
+    python3 ../ranges/grid.py 5 18 | python3 analytic/check.py
+    python3 analytic/below_check.py
+    python3 equal/algebra.py
+    python3 equal/phase_obstruction.py
+    python3 equal/two_residual.py
+    python3 linear/failure.py
+    g++ -std=c++17 -O3 -fopenmp linear/small.cpp -o /tmp/jk-small
+    /tmp/jk-small | python3 linear/small.py
+    OPENBLAS_NUM_THREADS=1 python3 moments/moment_check.py moments/scalar.tsv
+The last numerical cross-check uses NumPy. Its final digits can vary by
+platform. The finite examples and numerical cross-checks are diagnostics.

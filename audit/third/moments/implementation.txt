@@ -1,0 +1,147 @@
+Fixed-point verification of the aggregate Fourier test
+
+1. Inputs and normalization
+
+The scalar certificate supplies c_d for q=min(floor(hd/g),N−floor(hd/g)),
+N=h−1. Complementation permits this reflection because the absolute loss
+and the squared dispersion are invariant under p_i -> 1−p_i and q -> N−q.
+Write k=q−1. Taylor's formula in the mean gives the coefficient
+    M_d=(N−1)/N · Pr(Bin(N−2,k/(N−2))=k),
+including k=0 with 0^0=1. This follows by maximizing the second-derivative
+atom before dividing by N². The script computes this rational exactly
+and verifies 0<c_d≤1 and M_d+c_d/N≤1. The lower-bound property of c_d
+comes from the separate scalar proof.
+
+Use R=2^80 in the input generator and S=2^38 in the C++ evaluator.
+All quantities in the error bounds below are in real units unless
+otherwise specified. The roots of unity are ω^i with ω=exp(2πi/g).
+Machin's formula and the two alternating arctangent enclosures give
+an error below 2^−100 in π. Arguments are reduced to [−π,π], so
+their errors are at most 2^−100 as well. The degree-49 sine and cosine
+polynomials have errors bounded by 4^50/50!<2^−90. After rounding each
+component to the nearest multiple of 1/R, the complex modulus of the
+root error is less than 1/R.
+
+The array F in inputs.py stores the unnormalized sums of d roots at
+scale R. Thus dividing those entries by Rg would give approximations
+to T_dk with error at most 1/R. The script multiplies two such entries
+and a weight at scale R, sums over d, and divides by R³g³. Two factors
+of g normalize the Fourier transforms. The third divides the entire
+comparison by g. Consequently the C++ entries a and c represent A_kl/g
+and C_kl/g in the notation of the Fourier test. All three true factors
+in each normalized product have modulus at most one. By expanding the
+product perturbation the error of this average before final rounding is
+at most (1+1/R)^3−1<4/R. Nearest-component rounding to scale S gives
+complex error less than 1/S for both matrices and the roots of unity.
+
+2. Evaluating the polynomial
+
+For a fixed b let e_d(k) denote the sum of ω^(kv_i) over columns with
+extra-length indicator d, for d=0,1. Moving one column between the sums
+increments b without further rounding. The stored values are exact sums
+of the rounded roots. For k,l≠0 let r=−k−l modulo g.
+
+The variables i,j,z in the inner loops are binary choices in three
+Bernstein factors. Set x=ω^(ik), y=ω^(jl). With the two common factors
+z_k z_l set aside, the full unmarked sums are
+    p=e_0(k)+xe_1(k),  q=e_0(l)+ye_1(l),
+    U=e_0(k+l)+xy e_1(k+l).
+For a possible tagged column t, remove its two terms X_t=ω^(kv_t)x^(e_t)
+and Y_t=ω^(lv_t)y^(e_t) from these sums. The resulting expression is
+    a(p−X_t)(q−Y_t)−c(U−X_t Y_t)
+      = base−a(X_t q+Y_t p)+(a+c)X_t Y_t,    base=apq−cU.
+Multiplying by ω^(rv_t) and summing separately over the two tag classes
+gives exactly f and v in fourier.cpp, since r+k=−l, r+l=−k and
+r+k+l=0. For the long class multiply v by ω^(zr). Its weight is one
+or two at the two affine endpoints. The short class is unchanged by z,
+which amounts to degree elevation by (1−t)+t. Thus poly[j] collects the
+coefficients of t^j(1−t)^(3−j) before division by binomial coefficients.
+
+The remaining two factors z_k z_l have homogeneous coefficients
+1, ω^k+ω^l and ω^(k+l). Their convolution followed by division by
+choose(5,j) gives the ordinary degree-five Bernstein coefficients.
+Successive leftmost entries of the midpoint subdivision triangle are
+the Bernstein coefficients on [0,1/2]. In-place averaging in ascending
+order reads both old operands before either is needed again. For r=0
+the real part is retained. For r≠0 the modulus bounds its contribution.
+Only k≤l is computed. When k<l the same value belongs to both row sums,
+even when the two frequency radii coincide. When k=l only one entry is
+present. This gives the required ordered-frequency prefix sums.
+
+3. Explicit error budget
+
+For a complex variable use a pair (B,E), where B bounds the moduli of
+both exact and stored values after rescaling and E bounds their absolute
+difference in units of 1/S. Addition adds the bounds and causes no new
+rounding. For a complex product one may use
+    (B₁ B₂ + 2/S, E₁ B₂ + E₂ B₁ + 2).
+Indeed each of the two integer divisions truncates by less than one unit.
+Multiplication by an integer is exact. Division by a positive integer d
+uses (B/d+2/S, E/d+2). The following rounded-up bounds apply to the
+actual parenthesization in the source.
+
+    quantity                                       B                E
+    root, a or c                                 1.01               1
+    e_0 or e_1                                     60              60
+    e_1 x or e_1 y                                 61             125
+    p, q or U                                      61             190
+    a p or c U                                     62             260
+    (a p) q                                     3,800          27,700
+    base                                        3,900          28,000
+    e_d(r) base                               235,000       1,920,000
+    e_1(−l) x q, or a shorter counterpart       3,800          20,000
+    a times the sum of two such products        7,700          50,000
+    (a+c) xy b, or (a+c)(h−b)                    121             400
+    f or v                                    245,000       2,000,000
+    longtag                                   248,000       2,300,000
+    one contribution to poly                  750,000       6,600,000
+    one entry of poly                       2,250,000      19,800,000
+    one unnormalized degree-five entry     10,000,000      87,000,000
+
+For p,q,U use the disjoint class sizes h−b and b. Their stored moduli
+are bounded by h·1.01²+2/S<61. There are at most three binary triples
+of any given weight in poly. For the last line, the three factors have
+moduli bounded by 1,2.02,1.01 and error budgets 0,2,1, respectively.
+Thus an error bound there is
+    19,800,000·4.03 + 2,250,000·3 + 4 < 87,000,000.
+The binomial division and at most five midpoint averages add at most
+12 units to the maximum error. Every restricted complex coefficient
+therefore has error below 88,000,000/S < 0.000321.
+
+Taking the real part or the modulus is 1-Lipschitz in complex modulus.
+The square root in upper() proposes an integer y, and exact integer
+checks establish 0≤y−sqrt(a²+b²)≤2 in stored units. Thus the addition
+floor(S/1000)+1 to each entry more than covers the error. A negative
+computed prefix proves a negative exact prefix.
+
+4. Integer widths and coverage
+
+Before normalization the largest modulus bound in the table is 10,000,000,
+less than 2^24. Division and averaging preserve this bound up to a few
+units. Even a sum of two such coefficients for midpoint division is below
+2^63 in integer units. Complex products and squared norms use signed
+128-bit integers. Each operand component is smaller than 2^62, so the
+sum or difference of two products is below 2^125. Index products are
+below 60³. All arrays have room for g≤58 and the constant degrees used.
+
+To bound row sums use |T_dk|≤1/(2 dist(k,0)), by the sine chord bound.
+Summing over k≠0 gives at most the harmonic number H_29<4. Hence the
+sum of moduli over all ordered pairs is at most 16 for each of A/g and
+C/g. Every degree-five Bernstein coefficient of a product of up to five
+probability factors z_k has modulus at most one, because after elevation
+it is an average of products of unit complex numbers. This remains true
+after subdivision. Expanding the original omitted-column expression
+before cancellation thus bounds the sum of the absolute exact coefficients
+at any one endpoint, b and Bernstein index by
+    2h · 16(N²+N) ≤ 6,460,736.
+The factor 2 allows for the long tags. Even with 0.002 added for each
+of the at most 57² ordered entries, the bound is below 6,500,000.
+This bounds every partial row accumulation and every prefix, including
+the actual errors and allowances, by less than 2^61 integer units.
+
+The program checks the input headers in order and runs every remainder
+0≤b<h. For 19≤h≤59 and 4≤g<h coprime there are 894 jobs. The number
+of prefixes is the sum of 12h floor(g/2), namely 5,579,256. A separate
+run with undefined-behavior checks and assertions enabled gave largest
+prefix −222586376495 in units of 2^−38 at (h,g,b)=(19,18,6). The limit
+is strictly below zero even after all per-entry error allowances.

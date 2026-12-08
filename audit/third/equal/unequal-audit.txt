@@ -1,0 +1,96 @@
+Independent audit of the unequal-column linear certificate
+8 December 2026
+
+Files checked were audit/third/linear/unequal.cpp and notes/unequal.tex.
+No blocking issue with the math or arithmetic. I found one artifact collision.
+The initial unequal.log in the working directory was a pdfTeX transcript when I
+checked it. The published transcript is ../linear/unequal-check.log. Use that file,
+or run the verifier with stdout redirected to a file distinct from the TeX
+job name. The count refers to required (h,g,b,r) combinations. A redundant
+b=h check in the code accounts for the apparent shift of the loop index.
+
+Identity and tests
+
+For an ordered pair, remove the difference of two independent Bin(m−1,t)
+counts. Its convolution operator is T^(m−1) and it preserves the reflection
+F(x)=F(1−x). The common m copies of both short-tag orders cancel the extra
+unmarked Bernoulli by reflection. In a long-long pair the same cancellation
+leaves T. For a mixed pair the two weighted-by-one contributions sum to
+(1−t)f(x)+f(x+1)+tf(x+2), where x is long minus short phase. Reflect both
+runs as in the proof. The difference becomes −1−x because hu=1 mod g,
+so f(x+2) sums to the same value as f(x). The remaining unit on each long
+tag contributes T in both cases (after order summation for the long-long
+case). Hence nL=T^(m−1)(mH_AA+maΔH_CC+TH_CA)(0). The tags have the actual
+weights M_i/n. The expression has not replaced them by uniform columns.
+
+The difference law is a nonnegative mixture of centered interval laws
+and the full uniform law. With interval sums −X,Y,D,W as defined in the
+note, the slope in m is −X+aD, and the value at m=1 is −X+Y+a(D+W).
+Checking both at a=0 and 1/4 gives exactly the four tests. For b=0,
+H_CA and H_CC vanish identically, so Y=D=W=0. The test X>=0 is sufficient
+and is performed for every radius before any prefix updates. In particular
+the b=0 case is covered even though no update has output index zero.
+
+Approximation and error signs
+
+The binomial mode can have a tie, which gives an outward ratio exactly one.
+Every ratio used by the recurrence is in [0,1]. A mass truncated to zero
+and all omitted following masses remain within the error bound by induction.
+Total absolute mass error is at most h² at the scale with modal mass 2^48.
+For the difference-over-sum slope both the signed numerator and denominator
+have errors at most h², both denominators are at least 2^48, and the
+absolute numerator never exceeds its denominator. The quotient bound and
+signed C++ truncation therefore give e0=1+ceil(2h²·2^30/2^48), at most 9.
+
+For x=g·suffix−sum(suffix), x/(128g)−[x%(128g)<0] in C++ is mathematical
+floor, even for negative x. Unrounded entries sum to zero, so the number
+of missing units is an integer from 0 to g−1. Adding one at distinct sites
+maintains per-entry rounding error at most one and restores a zero sum.
+The loss of reflection symmetry here is harmless because the identity is
+for the exact function and the later tests compare explicit enclosures.
+Thus the per-entry error in w is at most 1+ceil(2g e0/128)≤142.
+
+The operator applied to w uses h(h−1) ordered pairs at most. Write
+U=e h(h−1) and E=U min(2r+1,g−2r−1). The total-cycle cancellation applies
+to both X and Y, so their errors are bounded by E. Summing Δ on a centered
+interval leaves exactly four boundary values, so errors in D,W are bounded
+by 4U each, also when boundary values coincide. The four required margins
+are E, 4E+4U, 2E and 8E+8U, respectively. The three precomputed thresholds
+and the initial X assertion implement precisely these margins.
+
+Storage, indexing and overflow
+
+The two box operations use u and g−u and remove the diagonal h w. Before
+the update indexed k, v=ku mod g, w=(k+1)u mod g. The three pointer offsets
+g−v,g+w,g−w followed by z=0,...,g−1 lie in [1,3g−2]. Three copies of each
+cyclic array are sufficient. All stored array elements used in a job are
+initialized in that job. The H_CA update subtracts the diagonal w(z),
+and H_CC uses the old J_k before the two new offsets are added. At r=0
+the old boundary sum is twice the central entry. At r>0 it is the sum of
+the two entries at ±r. This proves the interval updates for Y,D,W. Final
+equality of both prefix vectors with the full one is independently asserted.
+
+The scalar index products are at most about 10^6 and remain in int32.
+The mass sums are below 2^58, and recurrence products and the scaled signed
+numerator use signed 128-bit. Centering before division is bounded by
+g²2^30<2^50. The asserted h²g max|w|<2^59 is checked in signed 128-bit
+before the box operations. Write K=2^59. It implies |X|,|Y|<K and
+|D|,|W|<4K/g. The first two box updates, prefix arrays, J and doubled
+endpoint values fit because their largest temporary sum is bounded by
+h(h+2)max|w| or 2h²max|w|. Even a conservative simultaneous bound for
+4Y+D+W minus its threshold, including the diagnostic subtraction on
+failure, is (8+8/g)K + 8(E+U). For g≥3 this is less than 2^63. The g=2
+case exits before these operations. The largest count is below 2^36.
+OpenMP creates one Data object per worker and only the two integer totals
+are reduced across workers.
+
+Checks performed
+
+The full run with g++ -std=c++17 -O3 -march=native -fopenmp and 12 workers
+is in ../linear/unequal-check.log. Independent summation of h floor(g/2) over the
+303,192 coprime pairs gave 37,984,888,984. A separate run on 995≤h≤1000
+with -fsanitize=undefined -fno-sanitize-recover=all passed 909,338,216
+combinations across 3,656 pairs. See unequal-ubsan.log. A direct check of
+the exact polynomial identity and interval inequalities for h≤12 is in
+the earlier spot verification, bias_direct.py. These tests and this
+certificate address the linear term only.

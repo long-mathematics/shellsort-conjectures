@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={A smaller finite cutoff for the Janson--Knuth inequality}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}A smaller finite cutoff for the sign conjecture}\par
+\medskip
+\noindent{\large Comparing the actual column lengths with equal lengths}\par
+\bigskip
+\noindent
+Take a uniform random permutation of $n$ keys and apply complete Shellsort
+passes at coprime gaps $h>g>1$. Let $I_3$ count the inversions remaining.
+Write $n=mh+b$, $0\le b<h$, and set
+\[
+ B=\sum_{d=1}^{g-1}\E|\Bin(h-1,d/g)-\lfloor hd/g\rfloor|,\qquad
+ D_n=nB/2-\E I_3 .
+\]
+The sign conjecture of
+\href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}
+asks if $D_n\ge0$.
+
+\sub{Theorem.}
+Suppose $19\le h\le999$, $4\le g<h$, $m\ge1$. Assume the pointwise
+equal-column comparison \eqref{eq:equal} below. Then
+\[
+ \boxed{\qquad n\ge 10^{10}\quad\Longrightarrow\quad D_n>0.\qquad}
+\]
+The \href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/equal-columns.pdf}{equal-column note}
+establishes this hypothesis throughout the stated range, using two finite
+certificates. Together with the other ranges in the
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/main/reports/sign-ranges.pdf}{bounds note},
+this confines any counterexample in the decreasing model $n>h>g>1$
+to $n<10^{10}$. This is a finite reduction. It leaves a substantial
+search unresolved.
+
+\hd{1. The pointwise comparison}
+\noindent
+Represent the keys by independent uniforms on $[0,1]$ and condition a
+uniformly tagged site to have key $t$. Column $i$ has
+$M_i=m+\ind_{i<b}$ sites for $0\le i<h$. Choose its tag column $r$
+with probability $M_r/n$. With $v_i=ih^{-1}\bmod g$, form the independent
+phases
+\[
+ X_i=v_i+\Bin(M_i-\ind_{i=r},t)\pmod g.
+\]
+For $1\le d<g$ put $p=d/g$, $q=\lfloor hp\rfloor$ and let $Q_d$
+count the phases other than the tag in $X_r+\{1,\ldots,d\}$. Define
+$F(t)=\sum_d\E|Q_d-q|$ and let $F_0(t)$ use $m$ sites per column,
+including uniform choice of the tag column. Our only equal-length input is
+\begin{equation}
+ F_0(t)\le B\qquad (0\le t\le1/2).\label{eq:equal}
+\end{equation}
+The counter identity gives
+\begin{equation}
+ D_n=n\int_0^{1/2}(B-F(t))\,dt. \label{eq:tag}
+\end{equation}
+We give the counting details on the next page.
+\newpage
+\hd{2. Counters and a comparison uniform in the tag}
+\noindent
+Given $X_r=j$, write $J=hj\bmod g$ and $J'=h(j+d)\bmod g$. The number
+of sites in any integer interval $[a,a+h)$ whose residues belong to
+$J+h\{1,\ldots,d\}$ is, by telescoping,
+\[
+ \lfloor(J+hd-a)/g\rfloor-\lfloor(J-a)/g\rfloor\in\{q,q+1\}.
+\]
+At $a=0$ it equals $q+\ind_{J>J'}$. Starting the counters at
+$0,\ldots,h-1$, advance a column's counter by $h$ for each key below $t$
+there. Each step adds one to the arc count on leaving $J$ and subtracts
+one on leaving $J'$. The tag finishes outside the arc. After the second
+pass $Q_d-q$ is the number of slots in chain $J'$ before the tag minus
+the number of smaller keys there. Its magnitude counts inverted partners.
+Summing over tags counts each inversion twice. Reversing positions and
+complementing keys preserves both passes and the inversion count at the
+corresponding tag. Hence $F(t)=F(1-t)$, proving \eqref{eq:tag}.
+
+Let $C=\lceil h/g\rceil$, $L=C+1$ and let $T$ denote the total variation
+distance of $Y=\Bin(m,t)\bmod g$ from uniform. We claim
+\begin{equation}
+ |F(t)-F_0(t)|\le 4(g-1)T(Lt+b/n).\label{eq:transfer}
+\end{equation}
+First fix $r,j,d$ and put $P_i(z)=\Pr(v_i+Y=z\bmod g)$. Extending
+an unmarked column from $m$ to $m+1$ changes its arc probability by
+$t(P_i(j)-P_i(j+d))$. For each $z$,
+$\sum_i|P_i(z)-1/g|\le2CT$ by the maximum multiplicity of the $v_i$.
+The expectation of an absolute deviation is 1-Lipschitz in each Bernoulli
+parameter, by coupling. Removing all extra unmarked trials thus costs
+at most $4CtT$ per direction.
+
+\sub{The conditional equal-length cost.}
+With all unmarked columns now of length $m$, this cost has oscillation
+at most $4T$ over every choice of $(r,j)$. To see this restore a fresh
+column at $r$ and sort the $h$ arc probabilities for each $j$.
+For any threshold the number of entries strictly above it differs by
+at most one between lists. Indeed the function
+$z\mapsto\Pr(z+Y\in\{1,\ldots,d\})$ has cyclic intervals as all its
+strict superlevel sets. This holds for the initial indicator and survives
+each adjacent averaging step with weights $1-t,t$. For an old interval
+$I$, the new set lies between $I\cap(I-1)$ and $I\cup(I-1)$, with
+only the two ends undecided. The possible sites for a singleton are
+adjacent. Empty and full intervals stay unchanged. For every translated
+interval the telescoping formula above counts the initial phases in it
+up to a choice of floor or ceiling, as required.
+\newpage
+\hd{3. Completing the comparison and estimating the variance}
+\noindent
+Between two sorted lists the larger entry at each rank is no greater
+than the smaller entry at the next rank, by the threshold property.
+The intervals joining corresponding entries have disjoint interiors.
+Consequently the sum of the absolute discrepancies is at most the span
+of all entries, at most $2T$ since each is within $T$ of $p$.
+Deleting one entry from each list costs at most a further $2T$.
+Indeed if these entries were paired to different partners, join those
+partners together and apply the triangle inequality through the two
+deleted values. The sum of discrepancies increases by at most the
+distance between the deleted values. Coupling the matched Bernoulli trials
+proves the claimed $4T$ oscillation.
+
+An extra marked trial shifts the tag phase with probability $t$, at cost
+at most $4tT$ per direction. The original tag law is the uniform column
+law with fraction $b/n$ replaced by the uniform law on the first $b$
+columns. This costs at most $4Tb/n$, with no term if $b=0$.
+Summing proves \eqref{eq:transfer}.
+
+\sub{A variance estimate at the endpoint.}
+Fix $r,j,d,t$ and use the actual unequal lengths. Let $\mu=\E Q_d$
+and $V=\V Q_d$ under this conditioning. To sum the hit probabilities
+use a common shift $Y$ and a common independent extra trial $Z$ of
+parameter $t$ for the first $b$ columns, restoring the marked column.
+The physical counters then occupy $h$ consecutive sites starting at
+$hY+bZ$ modulo $g$. The full count is $q$ or $q+1$, so deleting one
+marginal gives $|\mu-q|\le1$.
+
+The unmarked variables are independent in the actual experiment.
+Each variance is half the disagreement probability for two independent
+copies. To sum the disagreements use two common shifts $(Y,Z),(Y',Z')$,
+taking the binomials before reduction modulo $g$. All displacements in
+phase steps lie in an interval of width at most
+$W=|Y-Y'|+\ind_{Z+Z'>0}$. At each of the two arc boundaries, the initial
+phases that could cross it occupy at most $W$ successive residues.
+The number of columns is at most both $CW$ and $1+hW/g$, by multiplicity
+and telescoping. These bounds still hold for $W\ge g$. Thus
+\[
+ V\le\min\{C\E W,\,1+(h/g)\E W\},\qquad
+ \E W\le 2\sqrt{(m+3)t/3}.
+\]
+For the second bound the quantile function $y$ of the binomial gives
+$\E|Y-Y'|=2\int_0^1(2v-1)(y(v)-\E Y)\,dv\le 2\sqrt{mt(1-t)/3}$
+by integrating two independent uniforms and applying Cauchy--Schwarz.
+Add $2t$ and use $\sqrt{m(1-t)}+\sqrt{3t}\le\sqrt{m+3}$.
+\newpage
+\hd{4. A positive interval for the unequal lengths}
+\noindent
+Define
+\[
+ a=\sqrt{\pi/32}\sqrt{1-1/h}-\frac{\sqrt{2\pi}}{4\sqrt{h(h-1)}}.
+\]
+We first verify $B/((g-1)\sqrt h)\ge a$. For $v=(h-1)p(1-p)$
+the binomial characteristic function has modulus at most
+$\exp[-v(1-\cos\theta)]$, by $1-x\le e^{-x}$. Use the identity
+$|l|=\pi^{-1}\int_0^\pi(1-\cos(l\theta))/(1-\cos\theta)\,d\theta$
+for integral $l$, obtained by integrating a squared geometric sum.
+Replace the expected cosine by the modulus bound, integrate by parts
+with primitive $-\cot(\theta/2)$ and substitute $x=2\sin(\theta/2)$.
+This yields
+\[
+ \E|\Bin(h-1,p)-q|\ge
+ \frac{2v}{\pi}\int_0^2\sqrt{1-x^2/4}\,e^{-vx^2/2}\,dx
+ \ge\sqrt{2/\pi}\left(\sqrt v-\frac1{4\sqrt v}\right).
+\]
+The last step integrates $1-x^2/4$ on $[0,\infty)$ against the Gaussian.
+For uniform $d$, $d/g$ is the conditional mean of the $d$th order statistic
+among $g-1$ uniforms. The mixture of those order statistics is uniform.
+By Jensen the averages of $\sqrt{p(1-p)}$ and its reciprocal are at
+least $\pi/8$ and at most $\pi$, respectively. This proves the bound.
+
+Choose $(e,Q)=(1,4)$ for $19\le h\le39$ and $(2,1)$ for $h\ge40$.
+Put
+\[
+ s=Q(m+3)t/g^2,\qquad u=a^2-e/h>0,\qquad c=u^3/(8a).
+\]
+The variance bounds on page 3 and $C\le2h/g$ give, by Cauchy--Schwarz,
+\[
+ \frac{F(t)}{(g-1)\sqrt h}\le\sqrt{e/h+2\sqrt{s/3}}.
+\]
+On $0\le s\le3u^2/4$ the tangent at $a^2$ bounds the normalized
+saving from below by $(u-2\sqrt{s/3})/(2a)$. If this window covers
+$[0,1/2]$ in $t$, we have strict positivity by \eqref{eq:tag}.
+Otherwise this lower bound integrates to $c$ in the variable $s$, so
+the window saves at least
+\begin{equation}
+ \frac1{g-1}\int_{0}^{3u^2g^2/(4Q(m+3))}(B-F(t))\,dt
+ \ge\frac{\sqrt h\,g^2 c}{Q(m+3)}.\label{eq:gain}
+\end{equation}
+This part of the estimate uses the actual site weights at every length.
+\newpage
+\hd{5. Integrating the possible loss}
+\noindent
+For $1\le j\le g/2$ we have $g^2\sin^2(\pi j/g)\ge8j$.
+Use monotonicity of $g\sin(\pi/g)$ for $j=1$ and $4j^2$ otherwise.
+Fourier inversion and $t\le1/2$ give, with $y=m/g^2$,
+\[
+ T\le\sum_{j=1}^{\lfloor g/2\rfloor} e^{-2mt(1-t)\sin^2(\pi j/g)}
+ \le \frac{e^{-8yt}}{1-e^{-8yt}}.
+\]
+Combining with $T\le1$ yields $T\le2e^{-8yt}$. By \eqref{eq:equal}
+and \eqref{eq:transfer}, the loss outside the window per direction is at most
+\[
+ 4\int_0^{1/2}(Lt+b/n)T\,dt\le (Lg^4/8+g^2)/m^2,
+\]
+using $b/n\le1/m$. By \eqref{eq:gain} and $m^2/(m+3)>m-3$, any failure
+of strict positivity requires
+\begin{equation}
+ m<3+\frac{Q(Lg^2/8+1)}{\sqrt h\,c}.\label{eq:bound}
+\end{equation}
+
+\sub{One refinement when $g\ge10$ and $y\ge4$.}
+Now $g^2\sin^2(\pi j/g)\ge9.5j$, using monotonicity from $g=10$
+for $j=1,2$ and $4j^2$ thereafter. By Cauchy--Schwarz and Parseval,
+\[
+ T^2\le\tfrac14\sum_{j=1}^{g-1}|1-t+te^{2\pi i j/g}|^{2m}
+ \le\frac{1}{2(e^x-1)},\qquad x=28.5y\min(t,1/4),
+\]
+since $t(1-t)\ge(3/4)\min(t,1/4)$. Clipping this bound by one gives
+$T\le\sqrt{3/2}\,e^{-x/2}$, by splitting at $x=\log(3/2)$.
+Hence
+\[
+ y^2\int_0^{1/2} tT\,dt
+ \le \sqrt{3/2}\left(\frac1{14.25^2}
+        +\frac3{32}\cdot16e^{-14.25}\right)<\frac1{160}.
+\]
+We extended the initial exponential integral to infinity, then bounded
+the flat portion using that $y^2e^{-14.25y/4}$ decreases for $y\ge4$.
+In \eqref{eq:bound} this replaces $Lg^2/8$ by $Lg^2/40$.
+
+\sub{Numerical bounds.}
+On the successive ranges $19$--$39$, $40$--$99$, $100$--$299$ and
+$300$--$999$, the respective lower bounds on $c$ are
+$0.00000418$, $0.0000201$, $0.000161$ and $0.000292$.
+It suffices to substitute the left endpoint since $a$ increases and
+$(a^2-e/h)^3/a$ increases with both $h$ and $a$ when $u>0$.
+Using $Lg\le3h$ and $n<h(m+1)$, \eqref{eq:bound} gives $n<4\cdot10^9$
+on the first three ranges. On the last range the same conclusion follows
+for $g\le9$ using $Lg^2\le10h$, or for $m<4g^2$ directly. Otherwise
+the refined bound gives $n<8.2\cdot10^9$, proving the theorem.\hfill$\square$
+\end{document}

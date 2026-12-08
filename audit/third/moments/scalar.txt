@@ -1,0 +1,24 @@
+Exact equalization constants for 19≤h≤59
+8 December 2026
+
+Let N=h−1 and 1≤q≤floor(N/2). For independent Bernoulli parameters z_i with sum μ∈[q−1,q+1], put
+  G=Σ(z_i−μ/N)²,    f(μ)=E|Bin(N,μ/N)−q|.
+The file scalar.tsv gives an integer C for every such (h,q) with
+  E|Σ Ber(z_i)−q| + (C/1000)G ≤ f(μ).
+Each C is the largest valid nonnegative integer numerator at denominator 1000. The calculation covers all 769 (h,q), with 522,664 deterministic and binomial configurations. This inequality holds for arbitrary independent Bernoulli parameters in the specified mean interval.
+
+Reduction to one binomial. At fixed μ maximize the left side over the compact cube slice. Among maximizers choose one with the greatest number of boundary coordinates. At fixed sum of two parameters the loss is affine in their product, as is G. If distinct interior coordinates exist, the product is strictly inside its feasible interval, so both endpoints would also be maximizers. One endpoint puts a coordinate on the boundary, a contradiction. Thus the vector consists of a ones, n identical probabilities, and N−n−a zeros. The case n=N is equality. A wholly deterministic vector is covered at an endpoint with n=1, treating one coordinate as the remaining trial. For μ=0 or N choose the adjacent unit interval inside [0,N]. At an interior integer μ one can represent the deterministic vector on either side by choosing the remaining coordinate to be zero or one.
+
+For d∈{0,1}, put b=q−d and write μ=b+y, 0≤y≤1. For each 1≤n<N take
+  max(0,b+1−n)≤a≤min(b,N−n),    u=b−a.
+Then 0≤u<n, and the nonconstant loss is E|Bin(n,(u+y)/n)−(u+d)|. These ranges cover every nondeterministic configuration, using an appropriate side at integer μ.
+
+Integer coefficients. Put y=x/(1+x) for x≥0. For the last loss the polynomial after multiplying by n^n(1+x)^n has coefficient at x^j equal to binom(n,j) times the unnormalized loss from the distribution
+  (n−u+u z)^{n−j} (n−u−1+(u+1)z)^j
+in z. This follows by expansion of each Bernoulli trial as a mixture of its endpoint laws. Starting at j=0 the program divides out the first linear factor and replaces it by the second, checking each integer division by substitution. Multiply by (1+x)^{N−n} by repeated adjacent addition. The full equalized term uses the same construction with n=N,u=b.
+
+Now scale both sides by N^N n^n(1+x)^N. Let A be 1000 times the coefficient vector of the equalized loss minus the reduced loss, and B the vector for G. The latter is obtained from
+  G=a+(u+y)²/n−(b+y)²/N.
+Thus B comes from the binomial rows of orders N,N−1,N−2 shifted right by 0,1,2 and multiplied by the corresponding cleared coefficients of 1,y,y². The program verifies A_j,B_j≥0 and takes the minimum of floor(A_j/B_j) over B_j>0. Nonnegative coefficients of A−CB prove the claimed lower bound, including y=1 by continuity. Separately the code verifies that the same minimum occurs at an endpoint with positive spread, giving the corresponding upper bound on C.
+
+Reproduce with python3 scalar.py 19 59 > scalar.tsv. Python standard-library integers only. Keep assertions enabled.

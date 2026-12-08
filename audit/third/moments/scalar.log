@@ -1,0 +1,10 @@
+through 20 2487 cases
+through 25 12902 cases
+through 30 31437 cases
+through 35 62022 cases
+through 40 108262 cases
+through 45 175667 cases
+through 50 268712 cases
+through 55 394587 cases
+through 59 522664 cases
+cache CacheInfo(hits=520142, misses=59826, maxsize=None, currsize=59826)

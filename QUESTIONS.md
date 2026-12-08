@@ -24,9 +24,11 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 **Partial.** Our [entropy bounds](directions/mean.txt) exclude coefficient 1 with fewer than $c\log_2 n$ passes for fixed $c<1/2$. A second argument compares local permutations with an inversion-weighted law and excludes 1 when the number of gaps per dyadic interval is uniformly bounded. It leaves the possibility of increasingly dense groups of gaps, and does not establish a limit.
 
-### 6. Is the second Janson–Knuth sign conjecture true?
+### 6. Does the second Janson–Knuth inequality hold when the larger gap comes second?
 
-**Partial.** For coprime $h,g$, is $D_n=n\psi(h,g)-\mathbb{E} I_3\ge0$? For $n>h>g>1$ we have a [finite reduction](reports/sign-ranges.pdf). A counterexample must have $19\le h\le999$, $4\le g<h$, a nonzero remainder $n\bmod h$ and $n<h(1+45h^2g^4)$. The range remains far too large for a direct check. The [equal-column argument](reports/equal-columns.pdf) controls the nonlinear term when $h$ divides $n$. In unequal columns the uniform tag selects longer columns more often. The [linear certificate](audit/second/sign/bias.txt) through $h=100$ leaves that nonlinear issue open. For the broader formulation in [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105), the large-gap proof applies whenever the first gap satisfies $h\ge1000$ and $g\ge4$, including $g>h$.
+**Draft result for decreasing gaps.** For coprime $h>g>1$ the [new argument](reports/decreasing-gaps.pdf) gives $D_n=n\psi(h,g)-\mathbb{E} I_3\ge0$ at every input length, strictly for $n\ge h$. It accounts for the different chances of tagging long and short columns. The proof combines [a linear estimate](reports/unequal-linear.pdf), [Fourier prefix sums](audit/third/moments/), [quantitative equalization](reports/quantitative-equalization.pdf) and the [earlier ranges](reports/sign-ranges.pdf). It awaits independent review.
+
+**Open in the wider formulation.** [Janson and Knuth, Section 10](https://arxiv.org/pdf/cs/9608105) impose coprimality without specifying the gap order. The remaining case here is $n>g>h$ with $4\le h\le999$, excluding the certified pairs with $19\le h<g\le58$ and $2g\le3h-12$. The [reverse-order argument](audit/third/reverse/reverse.txt) controls the linear term for every $g>h$ when $h\le18$, and through $g=1000$ for the other first gaps in this range. A general nonlinear comparison is missing. The [bracketing example](reports/remainders.pdf) shows why directly extending an equal-column proof can fail.
 
 ## Other questions
 

@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Unequal columns in the linear term of the Janson--Knuth inequality}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}8 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\newcommand{\Ber}{\operatorname{Bernoulli}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}The linear term for unequal columns}\par
+\medskip
+\noindent{\large A finite sign certificate for arbitrary input lengths}\par
+\bigskip
+\noindent
+Let $h>g\ge2$ be coprime, $n=mh+b$, $m\ge1$, $0\le b<h$.
+For a uniform permutation represented by independent uniform $[0,1]$ keys,
+condition a uniformly tagged key to have value $t$. Let
+$A=\{0,\ldots,h-1\}$, $C=\{0,\ldots,b-1\}$ and $M_i=m+\ind_{i\in C}$.
+A first-pass column $i$ is tagged with probability $M_i/n$. Put
+$v_i=ih^{-1}\bmod g$ and, for $1\le d<g$, set
+\[
+ p_d=d/g,\qquad q_d=\lfloor hp_d\rfloor,\qquad
+ s_d=1-2\Pr(\Bin(h-2,p_d)\le q_d-1).
+\]
+Given tag column $i$, let $Q_d$ count the other columns $k$ with
+$v_k-v_i+Y_k-S_i\in\{1,\ldots,d\}$ modulo $g$, where
+$Y_k\sim\Bin(M_k,t)$, $S_i\sim\Bin(M_i-1,t)$ independently.
+The slopes $s_d$ are the first partial derivatives of the absolute
+loss from $q_d$ at equal Bernoulli parameters $p_d$, by conditioning on the
+other $h-2$ coordinates.
+
+\sub{Theorem.}
+For all the above inputs with $h\le1000$, and every $t\in[0,1]$,
+\[
+ \boxed{\qquad L=\sum_{d=1}^{g-1}s_d\big(\E Q_d-(h-1)p_d\big)\le0.\qquad}
+\]
+This controls the aggregate linear term in the
+\href{https://arxiv.org/pdf/cs/9608105}{Janson--Knuth comparison}.
+The nonlinear remainder requires a separate argument.
+
+\hd{1. Reduction to a centered cyclic sum}
+\noindent
+Write $R(0)=0$, $R(x)=\sum_{d=x}^{g-1}s_d$ for $1\le x<g$, and
+$F=R-g^{-1}\sum_x R(x)$. As $q_{g-d}=h-1-q_d$, the slopes are
+antisymmetric and $F(x)=F(1-x)$. Summing the arc indicators gives $R$,
+whose uniform mean is $\sum_d s_dp_d$. Thus $nL$ is the sum over
+ordered pairs $i\ne k$ of $M_i\E F(v_k-v_i+Y_k-S_i)$.
+For $U,V\subseteq A$ define
+\[
+ H_{UV}(z)=\sum_{i\in U,\ k\in V,\ k\ne i} F(v_k-v_i+z).
+\]
+Put $a=t(1-t)$, $\Delta f(z)=f(z-1)+f(z+1)-2f(z)$ and
+$T=I+a\Delta$. We claim the identity
+\begin{equation}
+ nL=\left[T^{m-1}\big(mH_{AA}+ma\Delta H_{CC}+T H_{CA}\big)\right](0).
+ \label{main}
+\end{equation}
+\newpage
+\hd{2. Pairing short and long columns}
+\noindent
+In every ordered pair, take out the difference of two independent
+$\Bin(m-1,t)$ variables. This replaces $F$ by $f=T^{m-1}F$,
+which still has $f(1-x)=f(x)$. First use weight $m$ for every tag.
+For two short columns the remaining Bernoulli trial in $Y_k$
+does not change the sum over both orders, since $f(1+x)=f(-x)$.
+For two long columns the remaining difference is one step of $T$
+plus a Bernoulli trial. The latter is absorbed in the same manner.
+This gives the correction $ma\Delta H_{CC}$ in \eqref{main}.
+
+For a mixed pair write $x=v_{\rm long}-v_{\rm short}$.
+For a short tag the expectation is
+$(1-t)^2 f(x)+2a f(x+1)+t^2 f(x+2)$.
+For a long tag it is
+$Tf(-x)=a f(x)+(1-2a)f(x+1)+a f(x+2)$.
+Their sum is
+\[
+ (1-t)f(x)+f(x+1)+t f(x+2).
+\]
+Reflect long indices $i\mapsto b-1-i$ and short indices
+$k\mapsto h+b-1-k$. This permutation of mixed pairs sends
+$x\mapsto-1-x$, changing $f(x+2)$ to $f(x)$. Thus the sum over all
+mixed pairs reduces to the one with contributions $f(x)+f(-x)$.
+Finally the additional unit of tag weight on each long column gives
+$Tf$ for long-to-short pairs and, by ordered summation, for long-to-long
+pairs. This proves \eqref{main}.
+
+\hd{3. Eliminating the column length and tag value}
+\noindent
+The cyclic law of the difference of two independent $\Bin(m-1,t)$
+variables is symmetric decreasing in distance from zero. Starting at a
+point mass, each step with weights $a,1-2a,a$ transforms successive
+differences of the profile by the same weights. At either end a missing
+difference is the negative of the boundary difference, or zero at the far
+end for odd $g$. The resulting coefficients are nonnegative, including
+$1-4a$ for $g=2$. By peeling off level sets the law is a nonnegative
+combination of the uniform law and uniform laws on intervals
+$[-r,r]$ for $0\le r<\lfloor g/2\rfloor$. Each $H$ has mean zero.
+
+For each such interval denote the sums of
+$H_{AA},H_{CA},\Delta H_{CC},\Delta H_{CA}$ by $-X,Y,D,W$, respectively.
+The desired interval sum is $m(-X+aD)+Y+aW$.
+It suffices to bound the coefficient of $m$ and the value at $m=1$,
+each at $a=0,1/4$. Thus we need only the following four inequalities.
+\begin{equation}
+ X\ge0,\qquad D\le4X,\qquad Y\le X,\qquad 4Y+D+W\le4X. \label{tests}
+\end{equation}
+The program \texttt{unequal.cpp} checks these inequalities by integer bounds
+for all $2\le g<h\le1000$ with $\gcd(h,g)=1$.
+\newpage
+\hd{4. Certified arithmetic}
+\noindent
+The program uses $M=2^{48}$ and $S=2^{30}$. For $d<g/2$, scale the
+binomial masses at $p_d$ to have mass $M$ at the mode
+$\lfloor(h-1)d/g\rfloor$. With $l=h-2$, the ratios outwards from
+index $k$ to $k-1$ and $k+1$ are respectively
+\[
+ \frac{k(g-d)}{(l-k+1)d},\qquad
+ \frac{(l-k)d}{(k+1)(g-d)} .
+\]
+Each used ratio is at most one. Floor every new mass, stopping in a
+direction at the first computed zero. By induction each error is bounded by
+the distance from the mode, and the total absolute error by $h^2$.
+Subtract the mass below $q_d$ from the mass at or above it and divide by
+the total. The ratio changes by at most $2h^2/M$, as both denominators
+are at least $M$ and each absolute numerator is at most its denominator.
+Scaling by $S$ and truncating toward zero approximates $S s_d$ with error
+at most $e_0=1+\lceil2h^2 S/M\rceil$. Use antisymmetry for the remaining
+slopes, with zero midpoint slope if present.
+
+Form the suffix sums of these integer slopes, subtract their exact mean,
+and divide by 128. Floor every entry and restore zero sum by adding one
+to as many distinct entries as necessary. The resulting vector $w$
+approximates $2^{23}F$ with error per entry at most
+$e=1+\lceil2g e_0/128\rceil$. The adjustment need not preserve reflection
+symmetry. The inequalities already reduced in Section 3 are checked
+by enclosures, without using that symmetry again.
+
+Apply the same linear sums to $w$, denoting the resulting integers
+by hats. Put $U=e h(h-1)$ and $E=U\min(2r+1,g-2r-1)$.
+The error per entry for any $H$ at this scale is at most $U$.
+By the zero full-cycle sums, the errors in $\widehat X,\widehat Y$
+are at most $E$. For $\widehat D,\widehat W$ they are at most $4U$ since
+\[
+ \sum_{z=-r}^r\Delta H(z)=H(r+1)+H(-r-1)-H(r)-H(-r).
+\]
+The code therefore checks
+\begin{align*}
+ \widehat X&\ge E,&
+ \widehat D&\le4(\widehat X-E-U),\\
+ \widehat Y&\le\widehat X-2E,&
+ 4\widehat Y+\widehat D+\widehat W&\le4(\widehat X-2E-2U).
+\end{align*}
+For $b=0$ only the first bound is needed in \eqref{tests}.
+The two prefix sums are updated for $b=1,\ldots,h$,
+including the redundant check at $b=h$. The slopes vanish for $g=2$,
+so this case is immediate.
+\newpage
+\hd{5. Implementation and reproduction}
+\noindent
+Set $u=h^{-1}\bmod g$ and write
+$B_u w(z)=\sum_{i=0}^{h-1} w(z+iu)$. Evaluate this operator on the
+cycle by $B_u w(z+u)=B_u w(z)+w(z+hu)-w(z)$.
+Then $B_{-u}B_u w-hw$ is the computed vector for $H_{AA}$.
+
+\sub{Prefix updates.}
+Let $P_b$ and $Q_b$ denote the computed vectors for $H_{CA}$ and $H_{CC}$
+at prefix length $b$, both initially zero. Set $J_0=0$.
+For $0\le b<h$ the updates are
+\begin{align*}
+ P_{b+1}(z)&=P_b(z)+B_u w(z-bu)-w(z),\\
+ Q_{b+1}(z)&=Q_b(z)+J_b(z),\\
+ J_{b+1}(z)&=J_b(z)+w(z+(b+1)u)+w(z-(b+1)u).
+\end{align*}
+Indeed $P$ gains one tag with all its partners except itself, and
+$Q$ gains all pairs with the new index in either position.
+The program uses duplicated cyclic storage to avoid modular reduction
+inside the update loop. After the last step it asserts that both computed
+vectors coincide with the one for $H_{AA}$.
+
+\sub{Integer ranges.}
+The binomial mass sums are at most $1000M$, and all products before
+division use signed 128-bit arithmetic when necessary. The suffix sums
+are bounded by $gS/2$ in absolute value by antisymmetry.
+After rescaling, the program enforces
+$h^2 g\max|w|<2^{59}$. Thus $|\widehat X|,|\widehat Y|<2^{59}$,
+and $|\widehat D|,|\widehat W|<4\cdot2^{59}/g$ from the boundary formula.
+The intermediate prefix sums have at most $h(h-1)$ terms, and the
+sliding sums with intermediate additions are bounded by
+$h(h+2)\max|w|$. Also $e_0\le9$, $e\le142$ and $E\le 142\cdot10^9$.
+All these sums and comparisons fit signed 64-bit arithmetic.
+
+\sub{Reproduction.}
+Run the following in the directory containing \texttt{unequal.cpp}.
+The thread count only affects run time.
+\begin{verbatim}
+g++ -O3 -std=c++17 -fopenmp -march=native unequal.cpp -o unequal
+OMP_NUM_THREADS=15 ./unequal 3 1000
+\end{verbatim}
+The saved output \texttt{unequal-check.log} reports 303,192 coprime pairs
+and 37,984,888,984 combinations of a legal remainder and a centered
+interval, counting the trivial $g=2$ cases. All checks passed.
+Equations \eqref{main} and \eqref{tests} give the stated theorem.\hfill$\square$
+\end{document}
