@@ -35,7 +35,7 @@ The [cycle argument](reports/remainders.pdf) gives another proof for several rem
 
 ### What remains when $g>h$
 
-The [last page of the new report](reports/decreasing-gaps.pdf) covers $n\le g$, the cases [$h=2$](reports/remainders.pdf) and [$h=3$](audit/third/h3/three.txt), and 213 further coprime pairs with $19\le h<g\le58$ and $2g\le3h-12$. A unit gap gives equality. Any counterexample must have $n>g>h$ with $4\le h\le999$ outside these additional cases. The [reverse-order linear estimates](audit/third/reverse/reverse.txt) cover more pairs than the full inequality.
+The [last page of the new report](reports/decreasing-gaps.pdf) covers $n\le g$, the [two-column case](reports/remainders.pdf) $h=2$ and [three-column case](audit/third/h3/three.txt) $h=3$, and 213 further coprime pairs with $19\le h<g\le58$ and $2g\le3h-12$. A unit gap gives equality. Any counterexample must have $n>g>h$ with $4\le h\le999$ outside these additional cases. The [reverse-order linear estimates](audit/third/reverse/reverse.txt) cover more pairs than the full inequality.
 
 The [leading cost](notes/full.tex) and [separation argument](notes/separation.tex) concern optimization over all decreasing triples. The approximate constant 0.60827 is numerical. The [400-cell certificate](checks/certify.py) addresses coprimality. Older reports record the state of the research when written.
 
