@@ -34,7 +34,7 @@ This is the research agenda as of 8 December 2026 in New York. The first six are
 
 ### 7. What happens at the worst-case pass transition?
 
-**Partial.** Put $p\sim c(\log n/\log\log n)^2$. The [transition argument](directions/worst.txt) proposes an upper exponent $\min(3+1/\sqrt{c},2+\sqrt{2/c})+o(1)$ on $\log n$ in the cost per key. The lower exponent from the [earlier draft](notes/worst.tex) is $\max(2,1/\sqrt{c})$ up to a vanishing error. [Zhao and Ni](https://arxiv.org/abs/2608.10696v2) study a restricted class of grids.
+**Partial.** Put $p\sim c(\log n/\log\log n)^2$. The [transition argument](directions/worst.txt) proposes an upper exponent $\min(3+1/\sqrt{c},2+\sqrt{2/c})+o(1)$ on $\log n$ in the cost per key. The lower exponent from the [earlier draft](notes/worst.tex) and [fixed-pass audit](audit/fixed-budget/README.md) is $\max(2,1/\sqrt{c})$ up to a vanishing error. [Zhao and Ni](https://arxiv.org/abs/2608.10696v2) study a restricted class of grids.
 
 ### 8. What are the actual rates for unmodified Tokuda gaps?
 

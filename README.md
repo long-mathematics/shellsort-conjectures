@@ -56,6 +56,8 @@ The [leading cost](notes/full.tex) and [separation argument](notes/separation.te
 
 ## Further results and open problems
 
+The [fixed-pass worst-case audit](audit/fixed-budget/README.md) checks the lower bound, the exponent recurrence and two matching constructions. It also gives an explicit polynomial choice for every fixed budget. The unrestricted worst-case order remains open.
+
 * [Exceptional gaps](papers/exceptional-gaps/exceptional-gaps.pdf) gives a matching lower bound for Yu’s coefficient for every fixed exception list.
 * [Two interleaved sorted chains](papers/two-chains/two-chains.pdf) gives a proposed proof that every finite odd block can be improved. The [second audit](audit/second/two/audit.txt) checked both perturbation cases and [reproduced the witness](audit/second/two/independent_two.log) by direct insertion passes. The exact infimum remains unknown here.
 * [One infinite sequence](notes/infinite.tex) gives optimal mean order at a density-one set of lengths under Yu’s spectral theorem. [Deterministic selection](directions/construction.txt) covers several explicitly supplied input laws.
