@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={The fixed-gap inversion deficit}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}The fixed-gap inversion deficit}\par
+\medskip
+\noindent{\large A finite equation and an effective bound for the remainder}\par
+\bigskip
+\noindent
+For fixed coprime $h>g>1$ let $D_n=n\psi(h,g)-\E I_3$ as in the preceding
+notes. We show that $D_n$ has a rational limit with error $O_{h,g}(1/n)$.
+The limit is positive for all 31 such pairs with $h\le11$ by a finite
+certificate. Positivity for any fixed pair reduces the full sign problem
+for that pair to finitely many input sizes.
+
+\hd{1. A potential on the counter states}
+\noindent
+Use phases in $\mathbb Z/g\mathbb Z$, writing $x_i^0=ih^{-1}\bmod g$
+for the initial phase of column $i$ ($0\le i<h$). For a vector $x$ of phases put
+\[
+ c_i(x)=\sum_{d=1}^{g-1}\left|
+ \#\{j\ne i:(x_j-x_i)\bmod g\in\{1,\ldots,d\}\}
+ -\lfloor hd/g\rfloor\right|,\qquad f_i=2\psi-c_i .
+\]
+Under the product uniform law $\pi$, $\pi f_i=0$ by the binomial formula.
+Let $\Delta_i u(x)=u(x+e_i)-u(x)$ where $e_i$ advances one coordinate, and
+$\mathcal L=\sum_i\Delta_i$. Define $u$ by
+\[
+ -\mathcal L u=f=\sum_i f_i,\qquad \pi u=0.
+\]
+This has a unique rational solution. Indeed the continuous-time process with
+generator $\mathcal L$ adds independent rate-one Poisson counts to the phases.
+It is irreducible, has uniform stationary law, and the equations have rational
+coefficients. For any centered right side $F$, the centered solution equals
+$\int_0^\infty \exp(s\mathcal L)F\,ds$ and has supremum norm at most
+$hg^3\|F\|_\infty$. To see convergence and this bound, each nonzero Fourier
+frequency of a Poisson count modulo $g$ has modulus at most
+$\exp(-8s/g^2)$ by $1-\cos(2\pi/g)\ge8/g^2$.
+Fourier inversion and a product coupling bound twice the total variation
+distance to $\pi$ by $hg\exp(-8s/g^2)$. Integration even gives a factor $1/8$.
+
+\sub{Theorem.}
+Write $n=mh+b$, $0\le b<h$, $m\ge2$, $\alpha=4(m-1)/g^2$,
+$a_i=f_i+\Delta_i u$, $A=\max_i\|a_i\|_\infty$ and $U=\|u\|_\infty$. Then
+\[
+ \boxed{\displaystyle |D_n-u(x^0)|
+ \le hg\left(Ue^{-\alpha/2}+A\left(\frac b\alpha+\frac{2n}{\alpha^2}\right)\right).}
+\]
+In particular there is no dependence on $n\bmod h$ in the limiting constant.
+For a conservative explicit cutoff use $e^{-\alpha/2}\le 2/\alpha$,
+$b<h$ and $n<(m+1)h$ on the right. The resulting expression decreases to zero.
+One may also use $U\le hg^3\,h(h-1)(g-1)$ and $A\le(h-1)(g-1)+2U$.
+\newpage
+\hd{2. Differentiation and the two ends of the input}
+\noindent
+Write $m_i=m+\ind_{i<b}$. Let $X(t)$ start at $x^0$ and add independent
+$\Bin(m_i,t)$ counts in the coordinates. For $X^{(i)}(t)$ omit one trial
+in column $i$. This is precisely the law of the counters for a tag in $i$
+of value $t$. By the directed identity and counting both endpoints,
+\[
+ D_n=\frac12\int_0^1\sum_i m_i\E f_i(X^{(i)}(t))\,dt
+     =\int_0^{1/2}\sum_i m_i\E f_i(X^{(i)}(t))\,dt.
+\]
+For the second equality reverse the original positions and complement all
+keys. Each pass commutes with this operation, which preserves inversions,
+permutes tagged positions and exchanges $t$ with $1-t$.
+
+Differentiating one Bernoulli trial at a time gives
+$(\E u(X(t)))'=\sum_i m_i\E\Delta_i u(X^{(i)}(t))$.
+Since $\sum_i a_i=0$ pointwise, restoring the omitted trial gives
+\[
+ \sum_i m_i\E a_i(X^{(i)}(t))
+ =\sum_{i<b}\E a_i(X(t))-t\sum_i m_i\E\Delta_i a_i(X^{(i)}(t)).
+\]
+All three functions $u,a_i,\Delta_i a_i$ are centered under $\pi$.
+On $0\le t\le1/2$, each coordinate has at least $m-1$ trials, so the binomial
+Fourier bound of the large-gap note bounds each nonzero mode by $e^{-\alpha t}$.
+For either product law the absolute expectation of a centered function $G$
+is therefore at most $hg e^{-\alpha t}\|G\|_\infty$. Integrating the derivative
+term gives $u(x^0)-\E u(X(1/2))$. Bounding the two remaining integrals using
+$\int_0^\infty(1,t)e^{-\alpha t}\,dt=(1/\alpha,1/\alpha^2)$ proves the theorem.
+
+\hd{3. Checking the sign of the limit}
+\noindent
+The script \texttt{fixed\_limit.py} groups states by the occupancies $z_j$
+of the phases up to cyclic rotation. The equation is invariant under rotation
+and column permutation. Every orbit of occupancy vectors has size $g$ since a
+shorter period would give a nontrivial divisor of both $h$ and $g$. Its mass is
+$g h!/(g^h\prod_j z_j!)$. From phase $j$ a particle moves to $j+1$ at rate $z_j$.
+
+A floating-point iteration proposes a vector, which is rounded to a rational
+$v$ with denominator $10^{11}$. Only the next calculation is used as evidence.
+Using integers, evaluate the residual $r=f+\mathcal L v$ at every orbit.
+It is centered, so the bound on page 1 applied to $u-v+\pi v$ gives
+\[
+ |u(x^0)-(v(x^0)-\pi v)|\le hg^3\|r\|_\infty .
+\]
+The resulting intervals are strictly positive for all tested pairs. For example
+$7.91842\le u(x^0)\le7.91843$ for $(h,g)=(7,5)$.
+These intervals certify eventual signs. Checking every smaller $n$ via the
+conservative cutoff is a separate computation and was not performed here.
+\end{document}

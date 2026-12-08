@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={A finite sign theorem for complete cycles}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THE SECOND CONJECTURE}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}A finite sign theorem for complete cycles}\par
+\medskip
+\noindent{\large Two families satisfying the second Janson--Knuth conjecture}\par
+\bigskip
+\noindent
+Let $n>h>g>1$ and use a uniform random permutation. Write $I_3$ for the
+inversions remaining after passes $h,g$, and
+\[
+ \psi(h,g)=\tfrac12\sum_{d=1}^{g-1}
+ \E\left|\Bin(h-1,d/g)-\lfloor hd/g\rfloor\right|.
+\]
+Random variables in sums below are independent unless stated otherwise.
+
+\sub{Theorem 1.} If $h\equiv1\pmod g$ and $r=n\bmod h$ satisfies
+$r\equiv0$ or $1\pmod g$, then $\E I_3\le n\psi(h,g)$.
+This covers $g=2$ and all admissible experimental sizes $h=g^2+1$, $n=g^2h$ in
+\href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, \S10}.
+
+\sub{Theorem 2.} The same conclusion holds when $h\equiv-1\pmod g$ and $h\mid n$.
+Section 5 adapts the proof by introducing a uniform deletion.
+
+\hd{1. A binomial tangent bound}
+\noindent
+Let $N\ge2$, $1\le q\le N/2$ integral, $p=q/N$, and
+$B(z)=\E|\Bin(N,z)-q|$. For $0\le f\le1/2$, requiring $f=p$ if $p=1/2$, put
+$x=p+2(p-f)/(N-1)$. We claim
+\begin{equation}
+ \E|\Bin(N-1,x)+\Ber(f)-q|\le B(p)+(p-f)B'(p)/N,
+ \qquad B'(p)\ge0.\label{bound}
+\end{equation}
+For $p=1/2$ the result follows by symmetry since $f=p$.
+Henceforth assume $p<1/2$, so $N\ge3$ and $0\le x<1$.
+
+The left side is $B(x)+(f-x)B'(x)/N$ by differentiating the binomial expectation
+one parameter at a time. Since $f-x=-(N+1)(x-p)/2$, Taylor's formula with integral
+remainder reduces the first assertion for $x\ne p$ to
+\[
+ \int_0^1\left(s-\frac{N-1}{2N}\right)w(s)\,ds\ge0,\qquad
+ w(s)=B''(p+s(x-p)).
+\]
+A second differentiation gives
+$B''(z)=2N(N-1)\binom{N-2}{q-1}z^{q-1}(1-z)^{N-q-1}$.
+If $x<p$, then
+$x\ge p-(1-2p)/(N-1)\ge(q-1)/(N-2)$, the mode of $B''$.
+Thus $w$ is increasing and its weighted mean of $s$ is at least $1/2$.
+
+If $x>p$, the negative logarithmic derivative of $B''$ is increasing on $[p,x]$.
+Using $x\le y=p+2p/(N-1)$ and $p\le(N-1)/(2N)$ gives
+\[
+ -\frac{w'(s)}{w(s)}\le
+ (y-p)\frac{1-q+(N-2)y}{y(1-y)}
+ =\frac{2(N-1-2p)}{(N+1)(N-1-(N+1)p)}\le\frac4{N+1}.
+\]
+The fraction increases with $p$. Integrating by parts now gives
+$\int_0^1 (s-1/2)w(s)\,ds
+ =\tfrac12\int_0^1 s(1-s)w'(s)\,ds
+ \ge-\frac1{2(N+1)}\int_0^1 w(s)\,ds$, as required.
+\newpage
+\hd{2. The sign of the tangent}
+\noindent
+Since $B'(0)=-N$ and $B'(1)=N$, it suffices that the density proportional to $B''$
+places at least half its mass below $p$. Under $z(u)=pe^u/(1-p+pe^u)$, this density
+times the Jacobian becomes $L(u)\propto e^{qu}/(1-p+pe^u)^N$. For $u\ge0$,
+\[
+ \frac{d}{du}\log\frac{L(u)}{L(-u)}
+ =2q-N\bigl(z(u)+z(-u)\bigr)\le0,
+\]
+since $z(u)+z(-u)-2p$ has the sign of
+$p(1-p)(1-2p)(e^u+e^{-u}-2)$. This proves \eqref{bound}.
+
+\hd{3. Marking a uniformly chosen key}
+\noindent
+Use independent continuous uniform keys and condition the marked key to have
+value $t$. For each first-pass column $k$ let $Y_k$ count its smaller keys.
+These are independent binomials of parameter $t$ with trial counts equal to column
+lengths, less one in the marked column $i$. The mark enters second-pass column
+$j=(i+Y_i)\bmod g$ since $h\equiv1\pmod g$. For direction $d$, the number of
+inversions of this tag against column $(j+d)\bmod g$ after the second pass is
+\[
+ \left|\#\{k\ne i:(k+Y_k-j)\bmod g\in\{1,\ldots,d\}\}-q\right|,
+ \qquad N=h-1,\quad q=Nd/g.
+\]
+Indeed the initial counters $k\bmod g$ occupy this arc $q+\mathbf1_{j+d\ge g}$
+times. Advancing a counter for each smaller key adds the smaller-key population
+of column $j$ and subtracts that of column $(j+d)\bmod g$. The tagged counter
+ends outside the arc. The wrap term is exactly the extra earlier slot of the other
+column. Comparing its smaller-key count to the number of its slots before the tag
+proves the identity since that column is sorted. Summing over tags and directions
+counts each inversion twice.
+
+Pair $d$ with $g-d$, taking $1\le d\le g/2$ and $p=d/g$.
+For the opposite direction take the complement among the $N$ unmarked columns.
+Since the new centering constant is $N-q$, this gives the same absolute-value
+function with arc $\{1-d,\ldots,0\}$ in place of $\{1,\ldots,d\}$.
+If $2d=g$, averaging the two representations of this single direction is harmless.
+
+The column lengths are constant on two consecutive runs of lengths $r$ and $h-r$.
+By hypothesis partition these into consecutive groups of $g$ columns each and a
+single leftover column. Every intact group contains all phases modulo $g$ once,
+so its arc membership probabilities sum to $d$, for either arc and fixed $j$.
+When the tag is in the singleton, the $N$ probabilities thus sum to $q$.
+Their independent sum has mean absolute deviation from $q$ at most $B(p)$
+by equalizing probabilities. Indeed for any convex test function the conditional
+expectation for a pair at fixed probability sum increases with the product of
+the two probabilities by convexity. Repeatedly averaging the two extreme
+probabilities converges to equality, by the decrease of their sum of squares.
+\newpage
+\hd{4. The incomplete group}
+\noindent
+Suppose the tag lies in one particular group of $g$ columns of common length $M$.
+Condition on its own count $Y_i=S\sim\Bin(M-1,t)$. The phase $i\bmod g$ is uniform because all
+columns in the group have the same length. Thus $j$ is uniform even given $S$.
+The laws of the intact group totals are independent of $j$, since changing $j$
+just permutes their Bernoulli parameters. In the marked group the omitted column
+has phase $-S$ relative to $j$, and all other phases occur exactly once except
+this one. Thus its total law is also independent of $j$. Averaging over $j$ makes
+the singleton a Bernoulli variable of parameter $p$, independent of these totals.
+
+Let $Y\sim\Bin(M,t)$, independent of $S$, and put
+$u_v=\Pr((v+Y)\bmod g\in\{1,\ldots,d\})$ for cyclic phases $v$.
+The first arc omits $u_{-S}$ from the full list. The second arc is the first translated
+by $-d$, so it omits $u_{-S+d}$ after relabelling phases. Each intact group's law
+is identical for both choices. In the average of the two directions we can therefore
+retain all parameters other than these two and add one independent Bernoulli with
+parameter
+\[
+ f(S)=\frac{u_{-S}+u_{-S+d}}2
+ =\tfrac12\Pr\bigl((Y-S)\bmod g\in\{1-d,\ldots,d\}\mid S\bigr).
+\]
+Here the two arcs are disjoint, so $0\le f\le1/2$, with equality if $2d=g$.
+The remaining $N-1$ probabilities, including the singleton, sum to $q+p-2f$.
+Equalizing these probabilities as before and applying \eqref{bound} bounds the
+paired average conditional on $S$ by $B(p)+(p-f(S))B'(p)/N$.
+
+\sub{Averaging over the marked count.}
+In distribution $Y-S=Z+D$, where $Z$ is the difference of two independent
+$\Bin(M-1,t)$ variables and $D$ is an independent $\Ber(t)$.
+The cyclic law of $Z$ is symmetric and nonincreasing with cyclic distance from
+zero. Indeed it is obtained from a point mass by repeated convolution with masses
+$a,1-2a,a$ at $-1,0,1$, where $a=t(1-t)\le1/4$.
+For a symmetric mass function $v$, the adjacent differences
+$\Delta_k=v(k)-v(k+1)$ transform to
+$a\Delta_{k-1}+(1-2a)\Delta_k+a\Delta_{k+1}$.
+For $0\le k<\lfloor g/2\rfloor$ the only boundary differences required are
+$\Delta_{-1}=-\Delta_0$ and $\Delta_{\lfloor g/2\rfloor}$, which is zero for odd
+$g$ and the negative of the preceding difference for even $g$. The resulting
+coefficients are nonnegative, also for $g=2$ where the coefficient is $1-4a$.
+
+By symmetry the probability of $\{1-d,\ldots,d\}$ is unchanged by adding $D$.
+These are $2d$ most probable residues of $Z$, with either tied endpoint allowed.
+Hence $\E f(S)\ge d/g=p$. The nonnegative tangent slope finishes the comparison
+with $B(p)$ for every $t$ and paired direction. Integrating and dividing by two
+for double counting proves the theorem.\hfill$\square$
+\newpage
+\hd{5. One missing phase}
+\noindent
+\textbf{Theorem 2.} If $h\equiv-1\pmod g$ and $h\mid n$, then
+$\E I_3\le n\psi(h,g)$.
+
+\sub{Uniform deletion.}
+Use phases $k h^{-1}\bmod g$ so each counter again advances one phase at a time.
+For $1\le d\le g/2$, put $N=h-1$, $p=d/g$ and $q=(N+2)p-1=\lfloor hd/g\rfloor$.
+The directional formula on page 2 holds with these phases and this $q$. Indeed
+the initial counters are full cycles with physical residue $g-1$ missing.
+The arc from physical column $j$ consists of $j-1,\ldots,j-d$ modulo $g$, so its
+initial count is $q+\mathbf1_{j>(j-d)\bmod g}$. The opposite threshold is $N-q$ by coprimality.
+
+All columns have equal length. Since the formula uses only relative phases, we
+can rotate the missing phase uniformly. Relabelling equal-length columns preserves their joint law. Equivalently, start with $N+2$ sites in
+complete cycles, delete a uniformly chosen site, then mark a uniform remaining site.
+Interchanging the two choices has the same law. Conditional on its count $S$,
+the tag therefore leaves a list of $N+1$ parameters from which one is to be deleted
+uniformly. As on page 3, averaging the two arcs replaces the alternative omissions
+due to the tag by one $\Ber(f)$, with $0\le f\le1/2$ and $\E f\ge p$.
+This averaging commutes with the remaining uniform deletion, since its expectation
+is affine in the one parameter on which the two lists differ.
+
+The other $N$ probabilities have sum $(N+2)p-2f$. Equalizing them before the
+random deletion is valid. For any two chosen entries, deletion elsewhere preserves
+the usual convexity argument. Deleting one of the two with equal probability makes
+their contribution depend only on their sum. Put $x=p+2(p-f)/N$ and again let
+$B(z)=\E|\Bin(N,z)-q|$. The resulting bound, by conditioning on whether the
+$\Ber(f)$ entry survives, is
+\[
+ B(x)+\frac{f-x}{N+1}B'(x)
+ = B(x)-\frac{N+2}{2(N+1)}(x-p)B'(x).
+\]
+
+\sub{The new tangent.}
+This expression is at most $B(p)+(p-f)B'(p)/(N+1)$.
+For $p=1/2$ use $f=p$. Otherwise $q\ge1$ since $h>g$.
+In the argument of page 1 the required weighted mean is now $N/(2(N+1))$.
+For $x<p$ use $x\ge q/N\ge(q-1)/(N-2)$, so the weight increases.
+For $x>p$ use $y=p+2p/N=(q+1)/N$ to obtain
+\[
+ -w'(s)/w(s)\le (y-p)\frac{1-q+(N-2)y}{y(1-y)}
+ =\frac4{N+2}.
+\]
+The same integration by parts suffices. Finally $B'(p)\ge B'(q/N)\ge0$
+by convexity and page 2. Averaging over $S$ proves Theorem 2.
+\hfill$\square$
+\end{document}

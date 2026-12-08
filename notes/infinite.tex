@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={One infinite sequence for almost all input lengths}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad INFINITE TABLES}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\noindent{\LARGE\bfseries\color{navy}One infinite sequence for almost all lengths}\par
+\medskip
+\noindent{\large A concentration consequence of Yu's spectral contraction}\par
+\bigskip
+\noindent
+Consider ordinary Shellsort with a fixed infinite increasing sequence beginning
+with 1. At length $n$, use exactly the gaps below $n$ in decreasing order.
+Allow the nonfinal gaps to come from an eventually periodic catalogue with
+period $q$, nonempty allowed residue set $R$, and $\gcd(q,R)=1$.
+This includes unrestricted gaps. The question of every length is posed in
+\href{https://arxiv.org/pdf/2612.04444}{Yu, Section 6}.
+
+\sub{Partial theorem.}
+There is a single such sequence and a constant $C$ for which the uniform
+mean is at most $Cn\log n$ except on a set of lengths whose fraction in
+$[N,2N)$ is $O(\exp(-a(\log\log N)^2))$ for some $a>0$.
+One can simultaneously require this bound on the cost at \emph{every}
+length of a prescribed set having at most $(1+\log N)^B$ members per dyadic
+interval, for any fixed $B$. For instance the set can include every power
+of two. The result allows an infinite exceptional set outside the prescribed set.
+
+\hd{1. Exposing a random infinite sequence}
+\noindent
+Use the blocks of Yu, Section 5. Fix a large multiple $c_0$ of $q$ above
+the exceptional range, with $c_0\ge2q$, and $a_0\in R\subset[0,q)$.
+At $c=c_0 8^j$, $j\ge0$, take the anchors
+$\{3c+a:a\in R\}\cup\{3c+a_0+q\}$ and one independent uniform gap in
+$[c,2c)$ with allowed residue. All anchors lie in $[3c,4c)$ and their gcd
+is one. Join these blocks and include 1. Fix $n$ and expose from the top.
+A partial top block costs $O(n)$ since its gaps are at least $n/4$. We may
+treat every block with $4c\ge n$ that has any gap below $n$ in this way.
+The first remaining center satisfies $n/32\le c<n/4$ for large $n$.
+
+For a permutation of ranks let $Q$ be the sum of squared displacements and
+$F$ the sum of absolute displacements. At the entrance to a complete block
+put $X=\E_\pi Q/(nc^2)$, averaging over inputs with all earlier gaps fixed.
+Then $X_0\le 32^2$. Normalize the next value $X'$ at $c/8$, even after
+the last complete block. By monotonicity $X'\le64X$. Yu's Theorem 4.1 and
+$\E_\pi F\le nc\sqrt X$ give, conditional on all past choices,
+\[
+ \E[X'\mid\mathrm{past}]\le64(\alpha X+\beta\sqrt X),\qquad
+ \alpha=O(l/D+(1+D^2)2^{-l}),\qquad \beta=O(D+l)
+\]
+for any positive integers $D,l$. These constants depend only on the catalogue.
+Here the menu has size $c|R|/q$, and the anchor and menu size parameters
+in that theorem are $4$ and $2$ respectively. We rely on the preprint's
+spectral estimate as an input to this result.
+\newpage
+\hd{2. A uniform tail and concentration along scales}
+\noindent
+Take $D=\lceil(2+X)^{1/4}\rceil$ and
+$l=\lceil 2\log_2(2+X)\rceil$. These only tune the inequality, leaving
+the random schedule unchanged. For absolute exponents and a catalogue-dependent $K$,
+\[
+ \E[X'\mid\mathrm{past}]\le K(1+X)^{7/8}\le X/2+K_1.
+\]
+For $X=x$ large, Markov's inequality gives
+$\Pr(X'>x^{15/16}\mid\mathrm{past})=O(x^{-1/16})$.
+Take $V(x)=\exp(\eta\log^2(1+x))$ where $0<2\eta\log 64<1/16$.
+Then $V(64x)/V(x)=O(x^{2\eta\log 64})$, and
+$V(x^{15/16})/V(x)\to0$. Splitting at $x^{15/16}$ proves
+$\E[V(X')\mid\mathrm{past}]\le V(X)/2+K_2$, using $X'\le64X$ also
+on the bounded range. Iteration yields a uniform bound on $\E V(X_j)$.
+
+Let $k$ be the number of complete blocks, of order $\log n$, and $M=k^{1/4}$.
+Thus
+\[
+ \Pr\{\max_{0\le j\le k} X_j>M\}
+ \le (k+1)K_3/V(M)=O(\exp(-a_0' \log^2 k))
+\]
+for some $a_0'>0$. Write $\mathcal F_j$ for the history at block $j$,
+starting at $0$. The differences
+\[
+ Z_{j+1}=\ind_{\{\max_{0\le i\le j}X_i\le M\}}
+ \left(X_{j+1}-\E[X_{j+1}\mid\mathcal F_j]\right)
+\]
+are conditionally centered with bound $64M$. The Azuma--Hoeffding
+inequality gives\par\noindent $\Pr(\sum_{j<k} Z_{j+1}>k)\le\exp(-\sqrt{k}/8192)$.
+Outside these two events, summing the linear drift gives
+$\sum_{j=0}^k X_j\le 2X_0+2(K_1+1)k$.
+Each pass in a complete block costs at most $n+2\E_\pi F/c$ in mean using
+the entrance footrule, by Yu's Proposition 3.1. The last pass costs
+$O(n(1+\sqrt{X_k}))$ since $c_0$ is fixed. Thus the probability over
+sequences that the mean exceeds $Cn\log n$ is $O(\exp(-a_1\log^2 k))$.
+
+\sub{One realization.}
+On $[2^j,2^{j+1})$ the expected exceptional fraction is
+$O(\exp(-a_2\log^2 j))$. Markov's inequality with threshold
+$\exp(-(a_2/2)\log^2 j)$ gives summable probabilities. The union bound
+over the prescribed lengths also gives a summable series. Borel--Cantelli
+and an increase of $C$ for finitely many lengths prove both conclusions.
+Two adjacent dyadic intervals cover $[N,2N)$. This argument cannot rule out
+a single exceptional length per interval.
+\end{document}

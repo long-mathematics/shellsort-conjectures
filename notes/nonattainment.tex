@@ -1,0 +1,114 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Nonattainment of the two-chain block infimum},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{navy}SHELLSORT\quad / \quad TWO SORTED CHAINS}\rhead{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}\rfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\LARGE\bfseries\color{navy}No finite block attains the two-chain optimum}\par
+{\large An endpoint perturbation of repeated odd gap tables}
+
+\hd{The variational problem}
+Let $n=2m$. Start from a uniformly random permutation increasing on the even
+positions and on the odd positions. A fixed decreasing table of positive gaps below
+$n$, ending in $1$, sorts each chain by ordinary insertion. The cost counts all
+key comparisons from this partially sorted input. Write $U_{2,m}$ for the minimum
+mean cost. Pang Wei proves in
+\href{https://arxiv.org/pdf/2611.40195}{\emph{Shellsort on Random Interleavings of Sorted
+Chains}, Theorem 7.5} that
+\[
+ \lim_{m\to\infty}\frac{U_{2,m}}{n\log m}=\gamma
+ =\inf_{B,H}\frac{p+\mu(B,H)}{2\log B}.
+\]
+Here and throughout, logarithms are natural. A block consists of an odd integer
+$B\ge3$ and odd gaps $B>h_1>\dots>h_p=1$ forming $H$. For any integer $d$ put
+$d_0=d$ and define
+\[
+ b_j=\left\lfloor\frac{d_{j-1}+(h_j-1)/2}{h_j}\right\rfloor,
+ \qquad d_j=d_{j-1}-b_j h_j,
+\]
+\[
+ f_H(d)=\frac12\sum_{j=1}^p|b_j|,\qquad
+ \mu(B,H)=\frac1B\sum_{|d|\le(B-1)/2}f_H(d).
+\]
+Each $d_j$ is the centered residue of $d_{j-1}$ modulo $h_j$. The cited paper
+asks whether some finite block attains the infimum.
+
+\textbf{Theorem.} Every finite block has a strictly better finite block. Hence the
+infimum is never attained.
+
+\hd{1. Two elementary facts}
+The function $f_H$ is even by symmetry of centered residues. Moreover
+\[
+ |f_H(d+1)-f_H(d)|=1/2.
+\]
+To see this, follow the two routes up to the first differing quotient. Such a step
+exists because the final residues are both zero. The incoming values still differ by
+one, so at that step the quotients are consecutive and the outgoing residues are
+opposite endpoints of the centered interval. The two remaining costs are equal
+by symmetry. The absolute values of consecutive integer quotients differ by one.
+
+Also put $A=p+\mu(B,H)$. We have $2A>\log B$. Indeed, the $B$ routes are
+distinct because $d=\sum_j b_j h_j$. Thus by convexity of the exponential,
+\[
+ B e^{-2A}\le
+ \sum_{|d|\le(B-1)/2}e^{-2p-2f_H(d)}
+ \le \left[e^{-2}\left(1+\frac{2}{e-1}\right)\right]^p<1 .
+\]
+These two facts are independent of any asymptotic comparison bound.
+
+\newpage
+\hd{2. Repetition and perturbation}
+Put $L=B^k$ and concatenate $B^{k-1}H,B^{k-2}H,\ldots,H$ to obtain the
+strictly decreasing table $G$. Here $tH$ means multiplying every gap by $t$.
+For odd $t$ and $|e|\le(t-1)/2$, taking a centered residue modulo $th$ sends
+$td+e$ to $t\,\mathrm{rem}_h(d)+e$, with the same quotient as for $d$ at
+gap $h$. Indeed this proposed residue lies in the centered interval modulo $th$.
+
+Every integer in the centered interval modulo $L$ has a unique expansion
+$\sum_{i=0}^{k-1} B^i a_i$ with $|a_i|\le(B-1)/2$, by repeated centered division.
+Applying the scaled table to each digit from the most significant down therefore
+gives $f_G(d)=\sum_i f_H(a_i)$. All digit vectors occur exactly once, and the
+right endpoint has all digits equal to $(B-1)/2$. Hence with
+$F=f_H((B-1)/2)$,
+\[
+ \mu(L,G)=k\mu(B,H),\qquad f_G((L-1)/2)=kF.
+\]
+The ratio $c=A/\log B>1/2$ is unchanged by repetition. We compare ratios
+without the factor $1/2$.
+
+\textbf{If $F>\mu(B,H)$}, keep $G$ and replace $L$ by $L-2$. For all sufficiently
+large $k$ this is legal, since $L-B^{k-1}h_1\ge2B^{k-1}$. Removing the two
+endpoints reduces the numerator $kp+\mu(L,G)$ by
+\[
+ \frac{2k(F-\mu(B,H))}{L-2}.
+\]
+The decrease in the denominator is $\log(L/(L-2))\le2/(L-2)$.
+Choosing $k(F-\mu(B,H))>c$ therefore strictly lowers the ratio.
+
+\textbf{If $F\le\mu(B,H)$}, keep $G$ and increase $L$ to $L+2$. Each new
+endpoint costs at most $kF+1/2$ by Section 1, so the numerator increases by
+at most $1/(L+2)$. The denominator increases by
+$\log(1+2/L)\ge2/(L+2)$. Since $c>1/2$, the new ratio is strictly smaller.
+This proves the theorem.\hfill$\square$
+
+\hd{3. A numerical upper bound with an integer witness}
+Take $B=3287$ and $H=(503,59,7,1)$. Directly summing the absolute quotients
+over $d=1,\ldots,1643$ gives $12092$, so $\mu=12092/3287$. Thus
+\[
+ \gamma<\frac{25240}{6574\log 3287}\approx0.47412879.
+\]
+The inequality is strict by the theorem. This improves the upper bound
+$1094/(387\log387)\approx0.47443301$ in the cited preprint.
+The four sums are $2667,3355,3345,2725$ in order. To check the improvement
+with integers, use $387^{53}<3287^{39}$ and
+$53/39>(25240\cdot387)/(6574\cdot1094)$. The exact value of $\gamma$ remains open.
+\end{document}

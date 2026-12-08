@@ -40,3 +40,26 @@ All differences subtract the 701 variant from the 644 variant. The interaction
 is A's paired difference minus B's. Approximate normal intervals are per contrast.
 
 The research notes contain proposed proofs. They have not undergone peer review.
+
+THREE-PASS AUDIT AND EXTENSIONS
+From the repository root run
+    sh build-supplement.sh
+This creates reports/three-pass-audit.pdf. The original collection still builds
+with sh build.sh. For the supplement checks use Python 3.10+ with NumPy, and
+SciPy for tangents.py. Run with assertions enabled throughout.
+    python3 audit/independent.py
+    python3 audit/combinatorics.py
+    OPENBLAS_NUM_THREADS=1 python3 audit/quadrature.py
+    OPENBLAS_NUM_THREADS=1 python3 audit/tangents.py
+    python3 audit/check_g3.py
+    python3 audit/check_g3_independent.py
+    python3 audit/check_g4.py
+    python3 audit/fixed_limit.py
+    python3 directions/check_block.py
+    python3 directions/tokuda_blocks.py
+Each script has a matching .log file. The two coefficient checks are proof
+steps. The independent g=3 checks test transformations at selected inputs.
+fixed_limit.py rounds a floating-point candidate to integers before checking
+the residual. Only the resulting interval is certified. Last digits of the
+numerical probes may depend on the platform. The block script checks both
+finite witnesses with integers. The Tokuda run is exploratory.

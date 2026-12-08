@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={The exact third-pass inequality for second gap four},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{navy}SHELLSORT\quad / \quad SECOND GAP FOUR}\rhead{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}\rfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\LARGE\bfseries\color{navy}Two exact sign cases for second gap four}\par
+{\large An integer certificate for every array length}
+
+\hd{Result}
+Let $h=5$ or $7$, $n>h$, and let $I_3$ count the inversions left after sorting
+a uniform permutation at gaps $h$ and $4$. We prove the second conjecture in
+\S10 of \href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth,
+\emph{Shellsort with three increments}} for these two gap pairs, namely
+\[
+ \E I_3\le n\psi(h,4),\qquad
+ \psi(h,4)=\tfrac12\sum_{d=1}^3\E|\Bin(h-1,d/4)-\lfloor hd/4\rfloor|.
+\]
+
+\hd{1. A reduction to four probabilities}
+Write $n=mh+b$ with $0\le b<h$. Represent the permutation by independent
+continuous uniform keys. Tag a uniformly chosen original site and condition on
+the value $t$ of its key. The tag column $i$ is selected with weight
+$m+\one_{i<b}$ among the columns $0,\ldots,h-1$.
+As in the accompanying three-pass note, multiply the residue labels modulo
+four by $h^{-1}=h\bmod4$. The independent counter phases are
+\[
+ C_j=hj+X_j+B_j\bmod4,\qquad X_j\sim\Bin(m-1,t)\bmod4,\qquad
+ B_j\sim\Bin(1+\one_{j<b}-\one_{j=i},t).
+\]
+Indeed $X_j+B_j$ records the number of smaller keys modulo four in column $j$.
+For each direction $d$ count the nontag phases in
+$\{C_i+1,\ldots,C_i+d\}\bmod4$. The absolute difference of this count from
+$\lfloor hd/4\rfloor$ counts inverted partners of the tag in that direction
+by the directed counter identity. Summing over tags counts each inversion twice.
+
+Let $p_r=\Pr(X_j=r)$. Writing $\mathrm i^2=-1$, we have
+\[
+ |p_0-p_1+p_2-p_3|=|1-2t|^{m-1}
+ \le |1-t+\mathrm i t|^{m-1}
+ \le |p_0-p_2|+|p_1-p_3|.
+\]
+Consequently the two largest masses can be chosen at adjacent residues.
+Indeed if the two even masses strictly exceed both odd masses, the left side
+exceeds the right side by twice the gap between the smaller even mass and
+the larger odd mass. The odd case is the same, and a tie allows either choice.
+All expressions are invariant under translating every phase by a common residue.
+Hence we need only the four decreasing orders $A=(0,a,4-a,2)$ or
+$(0,a,2,4-a)$ with $a=1,3$.
+
+\newpage
+\hd{2. The coefficient calculation}
+In each order $A$, put $v_s$ equal to the uniform probability vector on the
+first $s$ listed residues. The ordered simplex is the convex hull of
+$v_1,v_2,v_3,v_4$, since the weights are the successive differences of the
+sorted masses times their indices, appending a zero. For orders with last
+residue $2$ keep this simplex. For each other order split the edge between
+$v_1$ and $v_3$ at $w=(v_1+3v_3)/4$. Replacing either endpoint by $w$
+gives two simplices covering the original one. This gives six cases.
+
+Let $V_\ell$ be the four vertices of one case scaled by $12$, so every entry is
+integral. Write $p=\sum_\ell a_\ell V_\ell/(12\sum_\ell a_\ell)$ and $t=v/(u+v)$
+in nonnegative homogeneous variables with positive denominators. Put
+$D=12(\sum_\ell a_\ell)(u+v)^2$. The probability that $C_j$ belongs to a set $S$
+times $D$, with $f=1+\one_{j<b}-\one_{j=i}$, equals
+\[
+ P_j(S)=(u+v)^{2-f}\sum_{z\in S}\sum_{r=0}^f\binom fr u^{f-r}v^r
+ \sum_\ell a_\ell V_\ell(z-hj-r\bmod4).
+\]
+For each $d=1,2$ and $s=0,1,2,3$ let $S=\{s+1,\ldots,s+d\}$ modulo four.
+Take $J=\{s,s+1\}$ if $d=1$ and $J=\{s\}$ if $d=2$. The second tag choice
+at $d=1$ accounts for $d=3$, since complementing its arc leaves only the
+tag's phase and $h-1-\lfloor3h/4\rfloor=\lfloor h/4\rfloor$.
+For $N=h-1$, $q=\lfloor hd/4\rfloor$, form
+\[
+ M_i(y)=P_i(J)\prod_{j\ne i}\big(D-P_j(S)+yP_j(S)\big),\qquad
+ B_d=\sum_{l=0}^N\binom Nl d^l(4-d)^{N-l}|l-q|.
+\]
+The comparison after clearing positive factors is precisely
+\[
+ \sum_{d=1}^2\sum_{s=0}^3\sum_{i=0}^{h-1}\omega_i
+ \sum_{r=0}^N [y^r]M_i(y)\,\big(B_d-4^N|r-q|\big)\ \ge\ 0 .
+\]
+Check weights $\omega_i=1$ and $\omega_i=1+\one_{i<b}$ separately. The actual
+weights are $m-1$ copies of the first plus one of the second.
+
+The accompanying \texttt{check\_g4.py} expands these polynomials using Python
+integers. By homogeneity set $u=a_0=1$ and retain the other exponents.
+For all $b$, six simplices and both weights the checker verifies all
+$12h\binom{h+3}{3}(2h+1)$ coefficients are nonnegative. It checks $36\,960$
+slots at $h=5$ and $151\,200$ at $h=7$, including zeros. Thus the comparison
+holds at every $t$, including boundaries by continuity. Integration over $t$
+and division by two for double counting give the result.
+\end{document}

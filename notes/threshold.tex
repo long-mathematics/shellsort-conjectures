@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={A uniform sign bound for large first gaps}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad THREE PASSES}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}A uniform sign bound for large first gaps}\par
+\medskip
+\noindent{\large A quantitative refinement of the three-pass error estimate}\par
+\bigskip
+\noindent
+For a uniform permutation of $n\ge1$ keys, let $I_3$ count the inversions left
+by passes $h,g$. We allow any positive coprime gaps with $g\ge2$. Set
+\[
+ N=h-1,\qquad
+ \psi(h,g)=\frac12\sum_{d=1}^{g-1}\E|\Bin(N,d/g)-\lfloor hd/g\rfloor|,
+ \qquad L=\min(1,hg^2/n).
+\]
+\textbf{Theorem.} For $h\ge100\,000$ we have
+\[
+ n\psi(h,g)-\E I_3\ \ge\ 10^{-5}ng\sqrt h\,L.
+\]
+Our earlier note gave $h\ge2^{54}$ for decreasing gaps. Two improvements
+are useful. The sensitivity of the binomial comparison to a small bias is
+typically of order $h^{-1/2}$. Also, the two column lengths can be treated
+together in the boundary variance estimate.
+
+\hd{1. Tagged counts and discrepancy}
+\noindent
+Write $n=mh+b$, $0\le b<h$, and $R=\min(1,g^2/m)$, taking $R=1$ if $m=0$.
+Thus $L\le R\le2L$. Use independent uniform $[0,1]$ keys, tag an original
+site in column $r$ and condition on its value $t$ and its column's number
+$Y_r$ of smaller keys. Then $j=(r+hY_r)\bmod g$ is fixed. For $1\le d<g$ put
+$p=d/g$, $q=\lfloor hp\rfloor$, $j'=(j+hd)\bmod g$, and
+\[
+ H=\{(j+hs)\bmod g:1\le s\le d\},\quad
+ Q=\sum_{0\le k<h,\ k\ne r}\ind_{(k+hY_k)\bmod g\in H},
+ \quad Y_k\sim\Bin(m+\ind_{k<b},t)
+\]
+with independent unmarked counts. The tag has $|Q-q|$ inverted partners
+in column $j'$. Indeed for any integer $a$ the number of residues in $H$
+counted with multiplicity among $[a,a+h)\cap\mathbb Z$ is
+\[
+ \lfloor(j+hd-a)/g\rfloor-\lfloor(j-a)/g\rfloor\in\{q,q+1\},
+\]
+by telescoping over the $d$ sites of the arc. At $a=0$ the count is
+$q+\ind_{j>j'}$. Advancing each counter $k$ by $h$ for every smaller key
+adds one when leaving $j$ and subtracts one when leaving $j'$. The tag's
+counter ends outside the arc. Thus $Q-q$ equals the number of slots in $j'$
+before the tag minus the smaller-key count there. This works also for empty columns.
+
+Put $\mu=\E Q$ and let $T$ be the total variation distance from
+$Y\bmod g$ to uniform for $Y\sim\Bin(m,t)$. To sum the marginals, include
+a fresh full column at $r$ and use a common $Y$ and an independent common
+$B\sim\mathrm{Bernoulli}(t)$ for the extra trial at $k<b$. The raw counters
+fill $[hY+bB,hY+bB+h)$ at integer sites. Its arc count has oscillation at most
+one and mean $hp$ under a uniform residue for $Y$. Removing one marginal
+therefore gives $|\mu-q|\le1$ and $|\mu-Np|\le2T$.
+\newpage
+\hd{2. The cost of a small bias}
+\noindent
+Use $F(z)=\E|\Bin(N,z)-q|$. We claim that for $|Nz-q|\le1$,
+\begin{equation}
+ |F'(z)|/N\le 4/\sqrt{h p(1-p)}. \label{slope}
+\end{equation}
+Write $A=hp(1-p)$. The derivative divided by $N$ is an average of first
+differences of the absolute value, so $A\le16$ is immediate. Otherwise
+$1<q<N-1$, and
+\[
+ F'(z)/N=1-2\Pr(\Bin(N-1,z)\le q-1),\quad
+ F''(z)/N=2(N-1)\Pr(\Bin(N-2,z)=q-1).
+\]
+The density $F''/(2N)$ is beta with parameters $q,N-q$. Its median lies
+between $a=(q-1)/(N-2)$ and $b_0=q/N$. For completeness suppose $q\le N/2$,
+using reflection for the other case. If $f$ is this density, then for $0<u<a$
+\[
+ \frac{d}{du}\log\frac{f(a+u)}{f(a-u)}
+ =2(N-2)\left(\frac{a^2}{a^2-u^2}
+      -\frac{(1-a)^2}{(1-a)^2-u^2}\right)\ge0 .
+\]
+There is at least as much mass to the right of $a$ as to its left.
+For the other bound use $z(v)=b_0e^v/(1-b_0+b_0e^v)$.
+The transformed density $D(v)$ is proportional to $e^{qv}/(1-b_0+b_0e^v)^N$.
+For $v\ge0$ the logarithmic derivative of $D(v)/D(-v)$ is
+$2q-N(z(v)+z(-v))\le0$, by clearing denominators and using $b_0\le1/2$.
+Thus at least half the mass lies below $b_0$.
+
+Since $F'(0)=-N$, the median is a zero of $F'$. Both $a,b_0$ lie within
+$1/N$ of $q/N$. For any $w$ between this zero and $z$, $|Nw-Np|\le2$.
+By the unit Lipschitz bound for $w(1-w)$,
+$(N-2)w(1-w)\ge A-2-3/4>A/2$. Every atom of a binomial of variance $v>0$
+is at most $\sqrt{\pi/(8v)}$. Indeed Fourier inversion bounds it by
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}e^{-2v\sin^2(\theta/2)}\,d\theta
+ \le\frac1{2\pi}\int_{\mathbb R}e^{-2v\theta^2/\pi^2}\,d\theta.
+\]
+Integration of $F''/N$ over distance at most $2/N$ proves \eqref{slope}.
+
+\sub{Total possible excess.}
+Averaging two Bernoulli probabilities at fixed sum increases the expectation
+of a convex function of their independent sum, since the coefficient of their
+product is a nonnegative second difference. Repeatedly averaging extremes
+converges to equality by decrease of the sum of squares. Hence
+\[
+ \E|Q-q|-F(p)\le F(\mu/N)-F(p)\le8T/\sqrt{hp(1-p)}.
+\]
+For $m>0$ Fourier inversion gives
+$T\le\sum_{a\ge1}\exp(-8a^2mt(1-t)/g^2)$ by pairing frequencies and using
+$\sin(\pi a/g)\ge2a/g$ up to $g/2$. Integrating on both halves gives
+$\int T\,dt\le\min(1,\pi^2g^2/(12m))\le R$, also clear for $m=0$.
+Since $\sum_d[p(1-p)]^{-1/2}\le\pi g$ by rectangular sums towards the
+midpoint, the integrated positive part summed over directions is at most
+$8\pi gR/\sqrt h$ per tag.
+\newpage
+\hd{3. Savings near the two endpoints}
+\noindent
+For $t\le1/2$ let $(Y',B')$ be an independent copy of $(Y,B)$ from page 1.
+Compute $V=\operatorname{Var}Q$ as a sum of individual variances. Each is half
+a disagreement probability, so the common copies may be used to count these
+disagreements in expectation. For fixed copies the two offsets in steps of $h$
+are $Y,Y'$ at $k\ge b$ and $Y+B,Y'+B'$ at $k<b$. All four lie in an integer
+interval of width at most
+\[
+ W=|Y-Y'|+\ind_{B+B'>0}.
+\]
+A disagreement requires crossing one of the two boundaries of $H$. For each
+boundary the possible initial residues $k$ lie on a step-$h$ arc of length
+at most $W$ (use the entire cycle if $W\ge g$). The telescoping count on page 1
+bounds the number of such $k$ by $1+hW/g$ per boundary. Thus
+\[
+ V\le1+(h/g)\left(\sqrt{2mt(1-t)}+2t\right).
+\]
+For $t\ge1/2$ start at $k+h\ind_{k<b}$, again $h$ consecutive sites, and
+subtract missing successes from the common full shift $hm$.
+This gives the same bound with $t$ replaced by $1-t$.
+Consequently, writing $s=\min(t,1-t)/R$, we have
+\[
+ \E|Q-q|\le\sqrt{V+1}\le\sqrt h\,\sqrt{2/h+\sqrt{2s}+s}.
+\]
+For $0\le s\le\delta=1/250$ the mean of the radical
+is at most $\sqrt{2/h+(2/3)\sqrt{2\delta}+\delta/2}<0.25$ by concavity.
+
+\sub{A central binomial lower bound.}
+For $1/4\le p\le3/4$ we have $F(p)\ge0.34\sqrt h$.
+Indeed put $l=N-1$, $k=\lfloor Np\rfloor$, $v=lp(1-p)$ and $x=k/l$.
+By summing the centered upper tail of $X\sim\Bin(N,p)$,
+\[
+ \E|X-Np|=2Np(1-p)\Pr(\Bin(l,p)=k).
+\]
+Stirling's bounds with log remainder between $0$ and $1/(12k)$ for $k!$
+give the following lower bound for the atom,
+\[
+ \frac{\exp(-1/v-1/(12k)-1/(12(l-k)))}{\sqrt{2\pi(v+1)}}
+ \ \ge\ \frac{0.999}{\sqrt{2\pi v}}.
+\]
+Indeed $|k-lp|\le1$, $lx(1-x)\le v+1$, and $\log u\le u-1$ bounds
+$l[x\log(x/p)+(1-x)\log((1-x)/(1-p))]$ by $1/v$.
+Here $v>18\,000$ and $k,l-k>24\,000$. Subtracting at most one for recentering
+gives the claimed bound.
+
+At least $2g/5$ directions are central, by counting for $2\le g\le9$ and
+using $g/2-1$ thereafter. The two intervals save at least
+$2\delta(2/5)(0.34-0.25)gR\sqrt h$ in total per tag.
+Subtracting the possible excess elsewhere and counting each inversion twice
+gives a coefficient at least $(0.000288-8\pi/h)/2>10^{-5}$, as claimed.
+\hfill$\square$
+\end{document}

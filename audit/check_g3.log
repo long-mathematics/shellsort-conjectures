@@ -1,0 +1,6 @@
+H=4, 20 scenarios, 12500 coefficient slots passed.
+H=5, 24 scenarios, 23328 coefficient slots passed.
+H=7, 52 scenarios, 1397760 coefficient slots passed.
+H=8, 60 scenarios, 2809080 coefficient slots passed.
+H=10, 76 scenarios, 8110872 coefficient slots passed.
+All 12353540 coefficient slots nonnegative.

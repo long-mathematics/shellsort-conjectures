@@ -1,0 +1,2 @@
+Passed 1020 cleared cost checks against direct binomial sums.
+Passed 762 tag-count checks in 15 parameter cases against direct bit-pattern enumeration.

@@ -1,0 +1,194 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={The exact third-pass inequality for second gap three},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{navy}SHELLSORT\quad / \quad SECOND GAP THREE}\rhead{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}\rfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\LARGE\bfseries\color{navy}The exact third-pass inequality for second gap three}\par
+{\large Reducing arbitrarily many columns to a finite coefficient check}
+
+\hd{Result}
+For integers $n>h>3$ with $3\nmid h$, consider ordinary Shellsort with gaps
+$(h,3,1)$ on a uniform permutation of $n$ keys. Write $I_3$ for the number of
+exchanges on the final pass. We prove, with a reproducible integer computation,
+\[
+ \E I_3 \ \le\ n\psi(h,3)
+   = n\,\E\left|\Bin(h-1,1/3)-\lfloor h/3\rfloor\right|.
+\]
+This is the second conjecture in \S10 of
+\href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, \emph{Shellsort with three increments}}
+for this second gap. The equality of the two binomial contributions in their (0.2)
+follows by complementation.
+
+\hd{1. Counters with three possible values}
+Use independent continuous uniform keys. Choose a uniformly random tag from the
+original $n$ sites and condition on its value $t$. Write $n=mh+b$ with $0\le b<h$.
+Column $i$ has length $m+\one_{i<b}$ for $0\le i<h$.
+The tag lies in column $i$ with probability proportional to that length.
+
+For a given tag column $i$, give each column $j$ the phase
+\[
+ C_j= hj+X_j+B_j \pmod 3,\quad
+ X_j\sim\Bin(m-1,t)\bmod 3,\qquad
+ B_j\sim\Bin(1+\one_{j<b}-\one_{j=i},t)
+\]
+independently. This is the counter for the number of keys below $t$ in that
+column, with the residue label multiplied by $h^{-1}=h\bmod 3$.
+Choose $z$ to be $C_i$ or $C_i+1$ modulo three with equal probabilities, and put
+$S=\sum_{j\ne i}\one_{C_j=z}$. Then, conditionally on $t$,
+the average number of remaining inversions incident to a tag, divided by two,
+is $\E|S-\lfloor h/3\rfloor|$.
+
+Indeed the directed counter formula in the accompanying three-pass note counts
+other phases in $\{C_i+1\}$ for direction $1$, or in $\{C_i+1,C_i+2\}$ for
+direction $2$. Complement the latter count and use
+$h-1-\lfloor 2h/3\rfloor=\lfloor h/3\rfloor$. Each inversion has two endpoints.
+It therefore suffices to prove the binomial comparison for each fixed $t$.
+We allow the $X_j$ to have \emph{any} common law on three residues, independently.
+This removes the unbounded column length $m$ from their distribution.
+
+\newpage
+\hd{2. Removing complete triples}
+Call the first $b$ columns long and the others short. Each run consists of
+cyclic repetitions of the three initial phases $hj\bmod 3$. In any three consecutive
+nontag columns of one run with all three phases represented, the three success
+probabilities conditional on $z$ sum to one. The same holds for any selection
+of three nontag columns containing one of each initial phase within a run.
+Their indicator sum is dominated in convex order by $\Bin(3,1/3)$.
+Indeed, replacing two Bernoulli probabilities by their average increases the
+expectation of a convex function of the sum, as the coefficient of their product
+is a nonnegative second difference. Iteration gives the assertion.
+
+If $h=4,5$, keep all columns. For $h\ge7$ shorten each run by whole triples,
+keeping a run of length below three unchanged and otherwise leaving a length
+in $\{3,4,5\}$. If the resulting total is below seven, restore one triple from
+a shortened run. The retained length $H$ is then $7,8$ or $10$ because
+$3\nmid h$. Write $h=H+3k$ and let $b'$ be the retained long length.
+For a tag of any given type (run and initial phase), choose its representative
+in the retained columns. This is possible because each shortened run retains
+all three phases. The remaining columns can be grouped into $k$ nontag triples
+to remove, with the retained multiset unchanged. Thus we may replace the removed
+sum by an independent $Z\sim\Bin(3k,1/3)$ for an upper bound.
+
+The unnormalized tag weights on the retained columns are a nonnegative combination
+of the following vectors. We check each separately since the asserted inequality
+is linear in the tag weights.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item All weights one, or long weights two and short weights one. Together these
+give the retained length weights, by taking $m-1$ copies of the first and one of the second.
+\item Equal weights one on a single complete triple in either run, zero elsewhere.
+Each removed triple supplies the common column length of its run ($m+1$ or $m$) times this vector, since its three tag
+types have retained representatives. This case is needed only when $H\ge7$.
+\end{itemize}
+
+Let $T$ count successes among the other $H-1$ retained columns, with tag and $z$
+sampled as above, and put $q=\lfloor H/3\rfloor$. Let $T^*\sim\Bin(H-1,1/3)$
+independent of $Z$. The required comparison is now
+\begin{equation}
+ \E|T+Z-(q+k)|\le \E|T^*+Z-(q+k)|. \tag{1}
+\end{equation}
+For $H=4,5$ only $k=0$ occurs. The replacement of each removed triple was
+conditional on the tag column and $z$, and its new law does not depend on either.
+
+\newpage
+\hd{3. Accounting for the removed triples}
+Put $P_k=\Pr(Z=k)$ and $C_k=\Pr(Z>k)-\Pr(Z<k)$ for $Z\sim\Bin(3k,1/3)$.
+We first establish $-1/9\le C_k/P_k\le0$. For $k=0$ this is immediate.
+For $k\ge1$, convolve with an independent $\Bin(3,1/3)$ whose four probabilities
+are $(8,12,6,1)/27$. The probability ratios at $k+1,k-1,k-2$ relative to $k$
+are $k/(k+1),2k/(2k+1),2k(k-1)/((2k+1)(k+1))$, respectively. Substitution gives
+\[
+ \frac{C_{k+1}-C_k}{P_k}=\frac{3k-1}{27(2k+1)(k+1)},\qquad
+ \frac{P_k-P_{k+1}}{P_k}=\frac{27k+15}{27(2k+1)(k+1)}.
+\]
+The first difference is nonnegative and at most one ninth of the second.
+Both $P_k$ and $C_k$ tend to zero by the central limit theorem, so summation
+proves the bound.
+
+For $0\le s<H$, write $x=s-q$. After subtracting the common value $\E|Z-k|$
+and dividing by $P_k$, the cost at $s$ in (1) becomes
+\[
+ G_s= |x|+x\,C_k/P_k+
+  2\sum_{j=1}^{|x|-1} (|x|-j)R_j^{\operatorname{sgn}x}(k).
+\]
+For $x=0$ the sum is empty. This identity separates the atom at zero and the
+atoms whose sign changes when $x$ is added to $Z-k$. The ratios at $k-j$ and
+$k+j$, respectively, are
+\[
+ R^+_j(k)=\prod_{i=0}^{j-1}\frac{2k-2i}{2k+i+1},\qquad
+ R^-_j(k)=\prod_{i=0}^{j-1}\frac{2k-i}{2k+2i+2}.
+\]
+Beyond the support the products vanish at nonnegative integer $k$.
+
+It suffices by linearity to substitute both $-1/9$ and $0$ for $C_k/P_k$.
+For the two small sizes use $0$ only. With $L=\max(q,H-1-q)-1$ clear
+denominators by the common positive factor
+\[
+ 9\prod_{i=0}^{L-1}(2k+i+1)(2k+2i+2).
+\]
+The resulting polynomial vector is tested at integers $0\le k<H$ and, for
+$k\ge H$, by expanding at $k=H+w$ and checking the coefficients of $w$.
+The latter test works for all real $w\ge0$ after clearing denominators.
+The coefficient test is applied to the \emph{difference} of the two expectations
+in (1), in the order right minus left.
+
+\newpage
+\hd{4. The integer certificate}
+The following details specify the finite part of the proof. The accompanying
+\texttt{check\_g3.py} implements these polynomial operations using Python integers.
+
+By a simultaneous cyclic shift of all phases, a most probable residue of $X_j$
+can be taken to be $0$. Let $A\in\{1,2\}$ be a least probable residue.
+Every such probability vector is a convex combination of the uniform law,
+the point mass at $0$, and the uniform law on the two residues other than $A$.
+In fact the weights are three times the smallest probability, the difference
+of the largest and middle probabilities, and twice the difference of the middle
+and smallest. Use nonnegative homogeneous weights $a,b_1,c$ in this order.
+Write $t=v/(u+v)$ for nonnegative $u,v$ with positive sum.
+
+Multiply each column probability by $D=6(a+b_1+c)(u+v)^2$. For column $j$
+and tag $i$ the polynomial for phase $z$, with $f=1+\one_{j<b'}-\one_{j=i}$, is
+\[
+ P_j(z)=(u+v)^{2-f}\sum_{r=0}^f\binom fr u^{f-r}v^r
+ \left(2a+6b_1\one_{\ell=0}+3c\one_{\ell\ne A}\right),
+ \qquad \ell=z-Hj-r\bmod 3.
+\]
+For a fixed tag $i$ compute the coefficients $V_{i,s}$ of $y^s$ in
+\[
+ \sum_{z=0}^2 \big(P_i(z)+P_i(z-1)\big)
+ \prod_{j\ne i}\big(D-P_j(z)+yP_j(z)\big).
+\]
+These are unnormalized probabilities with total $2D^H$. Thus the coefficient
+multiplying $G_s$ in the comparison, up to a common positive factor, is
+\[
+ \sum_i \omega_i\left[\binom{H-1}s 2^{H-1-s}\sum_r V_{i,r}
+                       -3^{H-1}V_{i,s}\right],
+\]
+where $\omega$ is any of the tag vectors in Section 2. Homogeneity permits
+setting $a=u=1$ while retaining the powers of $b_1,c,v$. Boundary cases follow
+by continuity. For $H=4,5$ multiply the comparison also by $(u+v)^{16}$ before
+checking coefficients. This strictly positive factor is used to make the
+coefficient test conclusive.
+
+The checker enumerates $0\le b'\le H$, both values of $A$, and all applicable
+tag vectors. It verifies nonnegativity in every coefficient slot, including
+structural zeros.
+\[
+\begin{array}{c|rrrrr}
+ H&4&5&7&8&10\\ \hline
+ \text{Tag and parameter cases}&20&24&52&60&76\\
+ \text{Coefficient slots}&12500&23328&1397760&2809080&8110872
+\end{array}
+\]
+All tests pass. Hence (1) holds for each $t$, and integration proves the claim.
+The computation requires Python 3 and NumPy, and uses no numerical quadrature.
+\end{document}

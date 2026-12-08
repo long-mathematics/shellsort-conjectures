@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153F59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Three-pass Shellsort | Proof audit and extensions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}SHELLSORT\quad / \quad PROOF AUDIT}
+\fancyhead[R]{\small\color{navy}7 DECEMBER 2026}
+\fancyfoot[L]{\small\color{navy}Research draft \quad $\cdot$ \quad For independent verification}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}Three-pass Shellsort: proof audit and extensions}\par
+\medskip
+\noindent{\large Status of the two Janson--Knuth conjectures and related results}\par
+\bigskip
+\noindent
+We revisited the three-pass notes in the
+\href{https://github.com/long-mathematics/shellsort-conjectures/blob/252ac1b/reports/shellsort-conjectures.pdf}{original collection},
+including the limiting cost and the arithmetic separation of noncoprime tables.
+This is an internal, AI-assisted review. We found no substantive error in those
+arguments. The proofs still need outside review. We make no priority claim.
+
+\hd{Which parameters are covered?}
+\noindent
+On a uniform permutation of $n$ keys, $I_3$ counts exchanges during the
+final insertion pass after sorting at gaps $h,g$. For coprime $h,g$ set
+\[
+ \psi=\tfrac12\sum_{d=1}^{g-1}
+ \E|\Bin(h-1,d/g)-\lfloor hd/g\rfloor|,\qquad D_n=n\psi-\E I_3.
+\]
+The first conjecture of \href{https://arxiv.org/pdf/cs/9608105}{Janson and Knuth, Section 10}
+is $|D_n|=O(g^3h^{3/2})$. The second asks whether $D_n\ge0$.
+The original proof of the first survives this audit. The second remains
+unresolved in general. For $n>h>g>1$, any one row below suffices for the sign.
+Here $b=n\bmod h$ and all congruences in the table are modulo $g$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}ll@{}}
+\hline
+\textbf{Sufficient condition}&\textbf{Argument in this supplement}\\ \hline
+$h\ge100\,000$ & Large gaps, PDF pp.~3--5\\
+$h\equiv1$ and $b\equiv0$ or $1$ & Complete cycles, pp.~6--8\\
+$h\equiv-1$ and $b=0$ & Uniform deletion, p.~9\\
+$g=2$ & Included in the complete cycles case\\
+$g=3$ & Integer certificate, pp.~10--13\\
+$(h,g)=(5,4)$ or $(7,4)$ & Integer certificate, pp.~14--15\\
+$n\le22$ & Earlier exact enumeration of 852 triples\\
+$h\le11$, sufficiently large $n$ & Fixed-gap limit, pp.~16--17\\ \hline
+\end{tabular}
+\end{center}
+All the nontrivial experimental sizes $h=g^2+1$, $n=g^2h$ of the original
+paper belong to the second row. For example, $(6,5)$ with $b=2$ is outside the
+all-length results. In the decreasing model fewer than $100\,000$ first-gap
+values remain to consider, but $n$ is unbounded. Without decreasing order the
+second gap can also be unbounded. The fixed-gap method gives a finite cutoff
+whenever its limiting constant is strictly positive.
+
+\sub{Beyond three passes.}
+Pages 18--19 concern truncations of one infinite sequence.
+Pages 20--21 concern two interleaved sorted chains and the question of finite
+attainment in Pang Wei's Theorem 7.5. These are separate problems.
+\newpage
+\hd{Audit findings and limitations}
+\noindent
+Each technical note restarts its printed page numbers. The bookmarks use the
+physical page order. Detailed checklists are in
+\href{https://github.com/long-mathematics/shellsort-conjectures/tree/main/audit}{the audit directory}.
+
+\sub{Counting and conditioning.}
+The directed arc counts available slots minus smaller keys. The wrap correction
+has sign $+\ind_{j>j'}$, and counting both inversion endpoints requires division
+by two. We tested 1,869,485 tagged identities through $n=12$ and 2,798,600
+interval counts. For the mean alone, use a common shift across columns.
+Variance and coupling estimates use independent unmarked columns after fixing the
+tag value and its own count. Confusing these two probability laws would break
+the argument.
+
+\sub{Scope of the first conjecture.}
+The original note assumed $n>h>g>1$. Its counting and mixing proof works
+for arbitrary coprime $h,g$ with $n\ge h$, since no estimate there uses $g<h$.
+For $n<h$ the unit bias and variance at most $h/4$ for the real count and the
+binomial comparison give $O(ng\sqrt h)$ directly, which suffices. A pass at gap
+1 leaves no further inversions, and the corresponding benchmarks vanish if
+either gap is 1.
+
+\sub{A tempting stronger statement is false.}
+At $(n,h,g)=(9,5,4)$, condition a uniform tag to have value $t=0$ in the
+continuous model, interpreted by continuity. In direction $d=3$ all smaller
+counts vanish, so the cost is the wrap indicator $\ind_{j>j'}$.
+Here $j'=j-1\bmod4$. Six of the nine tag sites have $j\ne0$.
+The tag-averaged cost is $2/3$ while
+$\E|\Bin(4,3/4)-3|=81/128$. The excess $13/384$ persists for small positive
+$t$. This defeats a comparison at each direction and value separately.
+Pairing complementary directions avoids precisely this obstruction.
+
+\sub{Optimal order and leading coefficient.}
+The displacement, lattice and fourth-moment cases cover the regimes of the
+order lower bound. In the limiting argument, when $g>\sqrt m$ the estimate
+$hg\sqrt m=O(n)$ implies $g=O(\sqrt m)$ because $m\asymp n/h$.
+The discrete variance used in the cross-class calculation is the ideal phase
+average before its finite-size error. The tag in one class counts partners in
+the other class once. No further halving is needed there.
+
+\sub{Numerics versus certificates.}
+A second implementation used exact fractions and downward square roots for all
+400 separation cells. The smallest lower bound was $0.892245691594\ldots$ at
+cell zero, above the earlier $0.8922456312$. This checks the separation argument.
+The value $0.60827$ for the limiting minimum is still numerical. The two
+small-gap certificates in this supplement use integer coefficients.
+The fixed-gap calculation uses a numerical proposal with an exact residual.
+\end{document}
