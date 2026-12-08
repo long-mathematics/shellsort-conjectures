@@ -8,6 +8,16 @@ Our proposed computer-assisted proof of the second Janson–Knuth conjecture cov
 
 These AI-assisted research drafts need external review. See the [decreasing-gap audit](audit/decreasing/README.txt) and [increasing-gap proof and verification guide](audit/increasing/README.txt) for the scope of the internal checks. We make no priority claim.
 
+## Hexagon submissions
+
+Last checked 08 December 2026 at 06:52 UTC. The identifiers below refer to the submitted versions. Hexagon reserves each identifier on receipt. [Moderation](https://hexagonmath.org/about) precedes public release and is separate from peer review.
+
+| Paper and source | Hexagon ID | Received (UTC) | Status |
+|---|---|---|---|
+| [Nonattainment of the Optimal Two-Chain Shellsort Coefficient](https://github.com/long-mathematics/shellsort-conjectures/blob/1a9ee6152752749946a55efdf44721c640708c69/papers/two-chains/two-chains.pdf) · [TeX](https://github.com/long-mathematics/shellsort-conjectures/blob/1a9ee6152752749946a55efdf44721c640708c69/papers/two-chains/main.tex) | `2612.00779v1` | 2026-12-08 06:52:01 | Under review |
+
+The deposits use **CC BY 4.0** and **cs.DS**. Christopher D. Long is the sole contributor. The declarations identify OpenAI Codex, primarily AI-generated text, and no claimed human verification. The uploaded sources matched the committed files, and the private compile previews matched the local PDFs in extracted text and rendered pages at 104 dpi.
+
 ## Three passes
 
 For a uniform permutation of $n$ distinct keys, let $I_3$ count the inversions left after sorting first at gap $h$ and then at gap $g$. For coprime gaps define
